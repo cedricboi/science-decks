@@ -1,0 +1,87 @@
+{
+ "c1-charge-lab": {
+  "key": "charge",
+  "sim": "cl",
+  "q": "?part=charge",
+  "name": "Charge Lab",
+  "game": false,
+  "photo": "balloonhair",
+  "alt": "A balloon held next to a person's hair, with the hair rising towards the balloon",
+  "what": "Rub a balloon, a polythene rod and an acetate rod with cloth and hair. Watch the electrons move, then hang the charged objects side by side and see what they do.",
+  "tasks": [
+   "cl-c1",
+   "cl-c2",
+   "cl-c3",
+   "cl-c4",
+   "cl-own-charge"
+  ]
+ },
+ "c1-flow-lab": {
+  "key": "flow",
+  "sim": "cl",
+  "q": "?part=flow",
+  "name": "Charge Lab",
+  "game": false,
+  "photo": "ammeter",
+  "alt": "A school laboratory ammeter with a scale in amperes",
+  "what": "Close the switch and watch the charges move round the circuit. Count the coulombs that pass a point each second, put meters before and after the lamp, and switch between conventional current and electron flow.",
+  "tasks": [
+   "cl-f1",
+   "cl-f2",
+   "cl-f3",
+   "cl-f4",
+   "cl-own-flow"
+  ]
+ },
+ "c2-emf-lab": {
+  "key": "emf",
+  "sim": "cb",
+  "q": "?part=emf",
+  "name": "Circuit Bench",
+  "game": false,
+  "photo": "multimeter",
+  "alt": "A digital multimeter measuring the voltage of a cell",
+  "what": "Put a voltmeter across cells of different sizes, then across a lamp. Watch how much work is done on each coulomb of charge as it goes round the circuit.",
+  "tasks": [
+   "cb-e1",
+   "cb-e2",
+   "cb-e3",
+   "cb-e4",
+   "cb-own-emf"
+  ]
+ },
+ "c2-wire-lab": {
+  "key": "wire",
+  "sim": "cb",
+  "q": "?part=wire",
+  "name": "Circuit Bench",
+  "game": false,
+  "photo": "nichrome",
+  "alt": "Nichrome resistance wire stretched across a heater frame",
+  "what": "Slide the clip along a resistance wire and swap in thicker wires. Read the voltmeter and the ammeter, and work out the resistance each time.",
+  "tasks": [
+   "cb-w1",
+   "cb-w2",
+   "cb-w3",
+   "cb-w4",
+   "cb-own-wire"
+  ]
+ },
+ "c2-workshop": {
+  "key": "workshop",
+  "sim": "ww",
+  "q": "",
+  "name": "Wire Workshop",
+  "game": true,
+  "photo": "resistors",
+  "alt": "Rows of small electronic resistors with coloured bands",
+  "what": "Orders come in for heaters, dimmers and chargers. Cut and choose the wire that gives each job the right current. Three levels, three spare fuses :D",
+  "tasks": [
+   "ww-l1",
+   "ww-l2",
+   "ww-l3",
+   "ww-safe",
+   "ww-own"
+  ]
+ }
+}

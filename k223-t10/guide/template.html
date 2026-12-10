@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__: Revision guide</title>
+<meta name="claude:search" content="A one-page revision guide for a secondary physics topic on electric charge, current, e.m.f., p.d. and resistance. Students read the main points and sentences to learn, tap answers to practice questions with feedback, try two guided calculations, and tick what they can do. Night-sky look with photos.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bricolage-grotesque@5/800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito-sans@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/nunito-sans@5/800.css">
+<style>
+:root{--ink:#F4F6FF;--soft:#C9D0E6;--mute:#9AA3C2;--amber:#F2B84B;--lav:#AEB6FF;--good:#7EE0A8;--bad:#FF9A9A;--glass:rgba(14,19,48,.78);--line:rgba(174,182,255,.22);
+--h:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--b:"Nunito Sans","Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;color:var(--ink);font:400 18px/1.55 var(--b);background:#060A1E url(__SKY__) center/cover fixed;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(6,10,30,.55),rgba(6,10,30,.82));z-index:-1}
+.wrap{max-width:980px;margin:0 auto;padding:0 clamp(16px,4vw,40px) 80px}
+.hero{padding:clamp(40px,8vh,84px) 0 24px}
+.kick{font:800 14px/1 var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin:0 0 14px}
+h1{font:800 clamp(34px,6vw,58px)/1.05 var(--h);margin:0 0 16px;letter-spacing:-.01em}
+.hero p{max-width:640px;color:var(--soft);margin:0 0 10px}
+.prog{display:flex;align-items:center;gap:14px;margin-top:22px;max-width:520px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--lav);border-radius:99px;transition:width .4s}
+.prog span{font:700 15px var(--b);color:var(--soft);white-space:nowrap}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px clamp(16px,4vw,40px);margin:0 calc(-1*clamp(16px,4vw,40px));background:rgba(6,10,30,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav a{flex:none;color:var(--ink);text-decoration:none;font:700 16px var(--b);padding:10px 16px;border-radius:99px;border:1px solid var(--line);background:rgba(255,255,255,.05);min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{background:rgba(174,182,255,.18)}
+.sec{margin-top:36px;background:var(--glass);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,4vw,40px)}
+.sec>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:8px}
+.num{font:800 15px var(--b);letter-spacing:.14em;text-transform:uppercase;color:var(--lav)}
+h2{font:800 clamp(26px,4vw,36px)/1.12 var(--h);margin:0;flex:1 1 320px}
+h4{font:800 22px/1.2 var(--h);margin:34px 0 12px}
+h5{font:800 19px/1.25 var(--h);margin:0 0 6px}
+.lead{color:var(--soft);margin:0 0 14px}
+.pts{padding-left:22px;margin:0}
+.pts li{margin:0 0 10px}
+.pts b,.ft b{color:var(--amber)}
+.frame{margin:22px 0;padding:18px 22px;border-radius:18px;background:rgba(174,182,255,.12);border:1px solid rgba(174,182,255,.4)}
+.fl{margin:0 0 6px;font:700 14px var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
+.ft{margin:0;font:700 20px/1.45 var(--b)}
+figure{margin:0}
+.ph img{display:block;width:100%;height:auto;border-radius:14px;background:#0b1030}
+.ph figcaption{font:700 16px/1.35 var(--b);margin-top:8px}
+.cr{display:block;font-size:12.5px;color:var(--mute);margin-top:3px}
+.phgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:22px 0 0}
+.phgrid .ph img{aspect-ratio:4/3;object-fit:cover}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.cards:has(> :nth-child(3):last-child){grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:18px;padding:14px}
+.card .ph img{aspect-ratio:3/2;object-fit:cover}
+.card .ph figcaption{display:none}
+.card h5{margin-top:12px}
+.card p{margin:0;color:var(--soft);font-size:17px}
+.factors{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:12px 0}
+.fac{border-left:4px solid var(--lav);padding:6px 0 6px 14px}
+.fac p{margin:0;color:var(--soft)}
+.flask{display:grid;grid-template-columns:minmax(160px,240px) 1fr;gap:20px;align-items:start}
+.flask .ph img{aspect-ratio:auto}
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+thead th{font:800 14px var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--lav)}
+.watch{margin-top:30px;border-radius:18px;padding:18px 20px;background:rgba(255,154,154,.07);border:1px solid rgba(255,154,154,.3)}
+.watch h4{margin:0 0 10px}
+.mk{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mk p{margin:0}
+.mk span{display:block;font:800 13px var(--b);letter-spacing:.08em;text-transform:uppercase;margin-bottom:2px}
+.no{color:#FFC9C9}.no span{color:var(--bad)}
+.no{text-decoration:line-through;text-decoration-color:rgba(255,154,154,.7)}
+.no span{text-decoration:none}
+.yes span{color:var(--good)}
+.q{margin:16px 0;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.stem{font:700 19px/1.45 var(--b);margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.op{font:600 17px/1.4 var(--b);text-align:left;color:var(--ink);background:rgba(20,26,64,.9);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;min-height:48px;cursor:pointer}
+.op:hover{border-color:var(--lav)}
+.op.right{border-color:var(--good);background:rgba(126,224,168,.14)}
+.op.wrong{border-color:var(--bad);background:rgba(255,154,154,.12)}
+.fb{margin:10px 0 0;font-size:17px;min-height:0}
+.fb.good{color:var(--good)}.fb.bad{color:#FFC1C1}
+textarea{width:100%;font:400 17px/1.45 var(--b);color:var(--ink);background:rgba(6,10,30,.6);border:1px solid var(--line);border-radius:12px;padding:12px;resize:vertical}
+button.show,button.show2,.chk{margin-top:12px;font:800 17px var(--b);color:#12163A;background:var(--amber);border:0;border-radius:99px;padding:12px 22px;min-height:48px;cursor:pointer}
+button.show2{background:var(--lav)}
+.model,.wa{margin-top:14px;padding:14px 16px;border-radius:14px;background:rgba(126,224,168,.08);border:1px solid rgba(126,224,168,.3)}
+.ml{margin:0 0 8px;font:800 14px var(--b);letter-spacing:.06em;text-transform:uppercase;color:var(--good)}
+.model ol,.wa ol,.chain ol{margin:0;padding-left:22px}
+.model li,.wa li{margin:6px 0}
+.model label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--lav);margin-top:2px}
+.score{margin:10px 0 0;font-weight:800;color:var(--good)}
+.cmds{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.cmd{padding:16px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.cmd h5{color:var(--amber)}
+.cmd p{margin:0 0 8px;font-size:17px}
+.eg span,.ans span{display:block;font:800 12.5px var(--b);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.ans{color:var(--good)}
+.chains{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.chain{padding:16px;border-radius:18px;background:rgba(174,182,255,.08);border:1px solid var(--line)}
+.chain li{margin:6px 0;font-size:17px}
+.m,.mk2{color:var(--lav);font-weight:800;white-space:nowrap}
+.tip{margin:10px 0 0;font-size:16px;color:var(--soft)}
+.tip::before{content:"Tip. ";font-weight:800;color:var(--lav)}
+.worked{margin:14px 0;padding:18px 20px;border-radius:18px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.rules{margin-top:26px;padding:18px 20px;border-radius:18px;border:1px solid rgba(242,184,75,.4);background:rgba(242,184,75,.07)}
+.rules ol{margin:0;padding-left:22px}.rules li{margin:6px 0}
+.cando{margin-top:30px;padding:18px 20px;border-radius:18px;background:rgba(126,224,168,.07);border:1px solid rgba(126,224,168,.3)}
+.cando h4{margin:0 0 10px}
+.cando label{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer;min-height:44px}
+.gcalc{margin-top:30px;padding:clamp(16px,3vw,26px);border-radius:22px;background:rgba(174,182,255,.07);border:1px solid var(--line)}
+.gcalc h4{margin-top:0}
+.gc-wrap{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:center;justify-content:center;background:#FBF6EA;border-radius:20px;padding:16px 18px;color:#15151B;margin-bottom:16px}
+.gc-read{flex:1 1 250px;max-width:360px;font:700 18px var(--b);color:#15151B}
+.gc-read caption{caption-side:top;text-align:left;font:800 14px var(--b);letter-spacing:.06em;text-transform:uppercase;color:#5B5F73;padding-bottom:6px}
+.gc-read th{color:#3E4258;font-size:14px;border-bottom:2px solid #15151B}
+.gc-read td{border-bottom:1px solid rgba(21,21,27,.2);font-size:20px}
+.gc-calc{background:#12163A;border-radius:16px;padding:12px;display:grid;gap:10px;flex:1 1 220px;max-width:280px}
+.gc-out{display:block;background:#EEF3E4;color:#15151B;border-radius:10px;padding:8px 12px;font:700 26px/1.2 ui-monospace,Menlo,Consolas,monospace;text-align:right;min-height:44px;overflow:hidden}
+.gc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.gc-keys button{min-height:44px;border-radius:12px;border:0;background:#2A3066;color:#fff;font:800 20px var(--b);cursor:pointer}
+.gc-keys button.eq{grid-column:1/-1;background:var(--lav);color:#12163A}
+.gc-steps{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.gc-step{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:opacity .3s}
+.gc-step.wait{opacity:.38;pointer-events:none}
+.gc-step.done{border-color:rgba(126,224,168,.5)}
+.gc-in{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.gc-in input{font:700 20px var(--b);width:150px;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:rgba(6,10,30,.6);color:var(--ink);min-height:48px}
+.gc-in .chk{margin-top:0}
+.gc-done{margin:12px 0 0;color:var(--good);font-weight:700}
+.end{margin-top:22px;padding:18px 20px;border-radius:18px;background:rgba(242,184,75,.08);border:1px solid rgba(242,184,75,.35);font-weight:700}
+.end p{margin:0}
+footer{margin-top:40px;color:var(--mute);font-size:14px;text-align:center}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+@media (max-width:640px){.mk{grid-template-columns:1fr}.flask{grid-template-columns:1fr}.flask .ph{max-width:220px}body{font-size:17px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+@media print{body{background:#fff;color:#111;font-size:12pt}body::before,nav,.prog,textarea,button,.gc-calc{display:none!important}
+.sec,.q,.card,.watch,.cando,.chain,.cmd,.frame,.worked,.rules,.gcalc{background:#fff;border-color:#bbb;color:#111;break-inside:avoid}
+.model,.wa{display:block!important}.ph figcaption,.ft,.stem{color:#111}.cr,.lead,.card p,.fac p,.tip{color:#444}.pts b,.ft b,.cmd h5{color:#7a4e00}.num,.fl{color:#333}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<p class="kick">Topic 10 · Revision guide</p>
+<h1>Electric Charge and Current of Electricity</h1>
+<p>Let's revise! Start with how to answer questions, then go through each part: the main points, the sentence to learn, the mistakes to avoid, and questions to try.</p>
+<p>Come back to this page whenever you revise. Your ticks are saved on this device.</p>
+<div class="prog"><div class="bar"><i id="pbar"></i></div><span id="ptxt">0 of __TOTAL__ "I can" ticked</span></div>
+</header>
+<nav aria-label="Parts of the topic">__NAV__</nav>
+__ANSWER__
+__SECS__
+__MIXED__
+<footer>Science (Physics) K223 · Topic 10 revision guide · Photos from Wikimedia Commons and NASA, credited under each photo</footer>
+</div>
+<script>
+(function(){
+var KEY='k223-t10-revision',S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var icans=[].slice.call(document.querySelectorAll('.ican'));
+function prog(){var n=icans.filter(function(c){return c.checked}).length;document.getElementById('pbar').style.width=(100*n/icans.length)+'%';document.getElementById('ptxt').textContent=n+' of '+icans.length+' "I can" ticked'}
+icans.forEach(function(c){c.checked=!!S[c.dataset.k];c.addEventListener('change',function(){S[c.dataset.k]=c.checked;save();prog()})});prog();
+/* choice questions: tap any option to see why it is right or wrong */
+document.addEventListener('click',function(e){var b=e.target.closest('.op');if(!b)return;var box=b.closest('.q,.gc-step');var fb=box.querySelector('.fb');
+ box.querySelectorAll('.op').forEach(function(o){o.classList.remove('right','wrong')});var ok=b.dataset.ok==='1';b.classList.add(ok?'right':'wrong');
+ fb.textContent=(ok?'':'Not quite. ')+b.dataset.fb;fb.className='fb '+(ok?'good':'bad');if(ok&&box.classList.contains('gc-step'))stepDone(box)});
+/* written questions: show the model answer, then tick the points you wrote */
+document.addEventListener('click',function(e){var b=e.target.closest('button.show,button.show2');if(!b)return;var m=b.nextElementSibling;m.hidden=!m.hidden;
+ b.textContent=m.hidden?(b.classList.contains('show')?'Show the model answer':'Show how to answer it'):'Hide the answer'});
+document.addEventListener('change',function(e){if(!e.target.classList.contains('pt'))return;var m=e.target.closest('.model');var all=m.querySelectorAll('.pt'),n=[].filter.call(all,function(c){return c.checked}).length;
+ m.querySelector('.score').textContent='You have '+n+' of '+all.length+' marks.'});
+/* guided calculation */
+/* each guided calculation unlocks its own steps (Topic 10 has two) */
+[].forEach.call(document.querySelectorAll('.gc-steps'),function(ol){[].forEach.call(ol.querySelectorAll('.gc-step'),function(s,i){if(i)s.classList.add('wait')})});
+function stepDone(s){s.classList.add('done');var n=s.nextElementSibling;if(n&&n.classList.contains('gc-step'))n.classList.remove('wait');var d=s.querySelector('.gc-done');if(d)d.hidden=false}
+document.addEventListener('click',function(e){var b=e.target.closest('.chk');if(!b)return;var s=b.closest('.gc-step'),inp=s.querySelector('input'),fb=s.querySelector('.fb');
+ var x=parseFloat(String(inp.value).replace(/[^0-9.\-]/g,''));if(isNaN(x)){fb.textContent='Key in a number first.';fb.className='fb bad';return}
+ var a=parseFloat(inp.dataset.ans),t=parseFloat(inp.dataset.tol),w={};try{w=JSON.parse(inp.dataset.w||'{}')}catch(er){}
+ if(Math.abs(x-a)<=t){fb.textContent='Correct.';fb.className='fb good';stepDone(s);return}
+ var msg='Not quite. Look at the readings again.';for(var k in w){if(Math.abs(x-parseFloat(k))<0.0011){msg='Not quite. '+w[k]}}fb.textContent=msg;fb.className='fb bad'});
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target.matches('.gc-in input')){e.preventDefault();e.target.parentNode.querySelector('.chk').click()}});
+/* calculator */
+document.addEventListener('click',function(e){var b=e.target.closest('.gc-calc [data-ck]');if(!b)return;var box=b.closest('.gc-calc'),out=box.querySelector('output'),k=b.dataset.ck,S2=box.__s||(box.__s={a:null,op:null,cur:'',fresh:false});
+ function show(v){out.textContent=v===''?'0':v}
+ function calc(){var x=parseFloat(S2.a),y=parseFloat(S2.cur);if(isNaN(x)||isNaN(y))return null;var r=S2.op==='÷'?(y===0?NaN:x/y):S2.op==='×'?x*y:S2.op==='−'?x-y:x+y;if(isNaN(r))return 'Error';return String(Math.round(r*1e6)/1e6)}
+ if(k==='C'){S2.a=null;S2.op=null;S2.cur='';S2.fresh=false;show('');return}
+ if(/[0-9.]/.test(k)){if(S2.fresh){S2.cur='';S2.fresh=false}if(k==='.'&&S2.cur.indexOf('.')>=0)return;if(S2.cur.length>=10)return;S2.cur+=k;show(S2.cur);return}
+ if(k==='='){if(S2.op&&S2.cur!==''){var r=calc();if(r!==null){show(r);S2.cur=r==='Error'?'':r;S2.a=null;S2.op=null;S2.fresh=true}}return}
+ if(S2.cur===''&&S2.a===null)return;if(S2.op&&S2.cur!==''&&!S2.fresh&&S2.a!==null){var r2=calc();if(r2!==null&&r2!=='Error'){S2.a=r2;show(r2)}}else if(S2.cur!=='')S2.a=S2.cur;S2.op=k;S2.cur='';S2.fresh=false});
+})();
+</script>
+</body>
+</html>

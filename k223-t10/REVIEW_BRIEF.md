@@ -1,0 +1,25 @@
+# Review brief: independent check of one finished deck
+
+You are an independent reviewer. You did not build this deck and you must not trust the builder's report. Mr Cedric, a Singapore secondary science teacher, will teach from it. Your job is to find every problem a student, the teacher or a head of department would notice, and to report it precisely. Do not fix anything yourself unless the lead's message says so.
+
+`$SKILL` is the lesson-gold-standard skill folder and `$KIT` its `kit/` folder (or the workspace copy the lead names).
+
+Read first: `$SKILL/SKILL.md` (the rules the deck must meet, all of it), `$KIT/template/VOICE.md`, `$KIT/template/COMMON_MISTAKES.md`, and the anchor tables in `$KIT/STANDARD.md`. Then the deck's coverage.md, questions.md and REPORT.md, then the deck itself.
+
+## What to check (press the slides in a real browser, do not just read code)
+
+1. **Layout.** Every slide at 1024x768 and 1277x633, every step and the state after an answer. Use contact sheets of about 12 thumbnails each to save cost, and full-size screenshots only where a sheet looks wrong (playwright at /opt/npm-tools/node_modules/playwright, chrome at /usr/bin/google-chrome; show one slide by hiding the others: `document.querySelectorAll('section.slide').forEach(x=>x.hidden=x.id!==id)`), and the present.js pictures. Look for squeezed layouts, cards touching the bottom bar, a word alone on a line, a cue covering a label, overlapping text, empty bands under headings, pictures too small or badly cropped.
+2. **Science.** Every statement, number, unit, graph and model. Recompute every value-carrying figure (a scale, graph or reading must agree with the numbers shown). Check against the syllabus outcomes for the level.
+3. **Coverage.** Check coverage.md against the built deck and list any textbook item or workbook activity with no slide.
+4. **Questions** against SKILL.md, section 8: each tied to an outcome or misconception, exam format, MOE textbook phrasing, feedback for every wrong option, prior-knowledge questions labelled, no disclaimers, G1 questions answerable from the slide, explore before predict.
+5. **Wording** against SKILL.md, section 9 and VOICE.md. For each slide, compare every heading, question, option, key idea, feedback line and summary line with the three registers and the ten patterns. Report each line that breaks one, quoting the line, the pattern number and a rewrite in the teacher's wording. Run voicecheck.js yourself and include its last line.
+6. **Pictures** against SKILL.md, section 12: every question has a supporting picture that matches it exactly, no ChatGPT question photos (comic art is fine), credits present, a real photo beside every simplified diagram of a real object on the same slide or the slide before.
+7. **Structure** against SKILL.md, sections 6, 7, 10 and 11: the plain cover with no sign-in line, the deck's topicId matching its Hub entry, the Contents slide, Part titles written as questions, two or more clashes with commit, reveal and payoff, at least one comic per part (placeholders with prompts embedded are expected), at least one video per part, homework pages, exit ticket with photos, How sure, ending, no simulation, game or model written into the deck (each has its brief and its lab slide), and every calculation a guided calculation, never the Worked example frame.
+8. **Checks.** Run the deck's play script (with barcheck) and checks1.js at 1024x768, 1180x820, 1277x633 and 1280x720 yourself, and the play script once in WebKit with touch on at 1024x768, through testq.sh, one browser test at a time, and report the result lines.
+9. **Simulations.** The teacher builds these himself. Open every simulation, game or interactive the deck links to, with touch, at 1180x820, 1024x768 and 820x1180. Check each iPad rule (1 to 37) and scaffolding rule (S1 to S26) in SKILL.md section 10. Pretend to be a student who has never seen it: can you say the aim, find the first action and see its result in the first minute? Answer the four review questions (orientation, confidence, understanding, independence) for each stage, and report every place you hesitated.
+10. **Notes pages** against SKILL.md, section 6, "Notes pages": notes cards from `template/notes-cards/` (never the typed Notes table), a question as the heading, one instruction line, a real photo beside a numbered drawing, tap chips, a tick or cross per card with a "Correct." reason or a "Not yet." hint question, each card a Hub question, and the page fitting before and after Check at all four sizes.
+11. **Every item in COMMON_MISTAKES.md.**
+
+## What to hand back
+
+Write REVIEW.md in the deck's build folder: a numbered list of findings, most serious first, each with the slide id, what is wrong, why it matters, a measurement where there is one, and the exact fix you recommend. Then a scores table (out of 10: science accuracy, questioning, wording, layout, pictures, overall) and a one-line verdict: SHIP, SHIP AFTER FIXES, or REBUILD PARTS. Your final message to the lead: the verdict and the count of findings by seriousness.
