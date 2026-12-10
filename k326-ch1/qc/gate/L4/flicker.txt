@@ -1,0 +1,8 @@
+ok  k4-starter         controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k4-inst            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k4-react           controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k4-osc             controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k4-fact            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k4-exit            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+script errors: none
+FLICKER FREE

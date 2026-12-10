@@ -1,0 +1,7 @@
+ok  k2-starter         controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k2-prefix          controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k2-ladder          controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k2-mag             controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k2-exit            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+script errors: none
+FLICKER FREE

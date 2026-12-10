@@ -1,0 +1,4 @@
+welcome:1/2  k5-starter:2/4  mode-investigate:0/7  sx-contents:2/3  sx-k5-p1:1/2  k5-thermo:2/3  k5-range:2/4  k5-mass:2/4  sx-k5-key-range:2/3  k5-comic-scale:4/5  sx-k5-hw1:1/2  sx-k5-p2:1/2  sx-k5-clash:3/4  sx-k5-vid:4/5  k5-vol:2/4  sx-k5-key-choose:2/3  sx-k5-pay:5/6  k5-arcade:2/4  k5-qsort:3/5  sx-k5-hw2:1/2  k5-notes:6/8  k5-exit:2/4  sx-k5-sure:3/4  sx-k5-end:0/0
+slides reached 24 of 24
+script errors: none
+PRESENT OK

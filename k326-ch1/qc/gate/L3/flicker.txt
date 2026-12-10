@@ -1,0 +1,7 @@
+ok  k3-starter         controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k3-inst            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k3-dp              controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k3-sf              controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k3-exit            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+script errors: none
+FLICKER FREE

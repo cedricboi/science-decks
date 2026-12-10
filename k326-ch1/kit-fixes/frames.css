@@ -1,0 +1,177 @@
+/* ===== Locked frames (18 Nov 2026, Compare added 23 Nov 2026). The eighteen slide layouts the Studio can add. Every size is set here, so a teacher can
+   change the words and the pictures but not the format. Units are relative to the slide (cqw, cqh), so a frame keeps its
+   proportions on an iPad, a laptop and a projector. See FORMATS.md for where each frame comes from. ===== */
+body.newlook .slide.sx-made:not(#sx0){position:fixed !important;left:0 !important;right:0 !important;top:0 !important;bottom:56px !important;width:auto !important;height:auto !important;max-width:none !important;margin:0 !important;padding:0 !important;overflow:hidden;z-index:1;container-type:size}
+body.newlook .slide.sx-made:not(#sx0)>.slide-meta,body.newlook .slide.sx-made:not(#sx0)>.bridge,body.newlook .slide.sx-made:not(#sx0)>.kind-pill{display:none !important}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame{position:absolute;inset:0;box-sizing:border-box;color:var(--nl-ink);font-family:var(--nl-body)}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame *{box-sizing:border-box}
+/* the type scale: four sizes and a label, never more */
+body.newlook .slide.sx-made:not(#sx0) .sx-frame .sx-kick{margin:0;font:800 clamp(14px,1.32cqw,20px)/1.2 var(--nl-body) !important;letter-spacing:.24em;text-transform:uppercase;color:var(--nl-soft) !important}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame h1{margin:0 !important;padding:0 !important;font:800 clamp(28px,min(3.7cqw,7cqh),58px)/1.04 var(--nl-display) !important;letter-spacing:-.025em !important;color:#fff !important;text-wrap:balance;max-width:24ch}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame .sx-body{margin:0;font:600 clamp(18px,min(1.8cqw,3.6cqh),28px)/1.38 var(--nl-body) !important;color:#DDE2F4 !important;max-width:34ch}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame .sx-cap{margin:0;font:700 clamp(15px,min(1.4cqw,2.8cqh),22px)/1.3 var(--nl-body) !important;color:#D2D7EE !important;text-align:center}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame .sx-credit{position:absolute;right:1.6cqw;bottom:1.4cqh;margin:0;font:600 12px/1.2 var(--nl-body);color:rgba(198,205,230,.7);z-index:4}
+body.newlook .slide.sx-made:not(#sx0) .sx-frame b.sx-new,body.newlook .slide.sx-made:not(#sx0) .sx-frame .sx-new{color:var(--nl-amber) !important;font-weight:inherit}
+/* pictures: a photo stands on the night sky, a drawing sits on a light card */
+body.newlook .slide.sx-made:not(#sx0) .sx-pic{position:relative;margin:0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center}
+body.newlook .slide.sx-made:not(#sx0) .sx-pic img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;border-radius:18px;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 24px 60px rgba(0,0,0,.45)}
+body.newlook .slide.sx-made:not(#sx0) .sx-pic[data-card="1"]{background:#F6F1E6;border-radius:24px;padding:2.4cqh 2cqw;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+body.newlook .slide.sx-made:not(#sx0) .sx-pic[data-card="1"] img{box-shadow:none;border-radius:6px}
+body.newlook .slide.sx-made:not(#sx0) .sx-pic .sx-empty{width:100%;height:100%;min-height:24cqh;display:grid;place-items:center;border:2px dashed rgba(238,241,248,.35);border-radius:22px;color:var(--nl-soft);font:700 clamp(15px,1.4cqw,20px) var(--nl-body);text-align:center;padding:2cqw;background:rgba(255,255,255,.03)}
+/* entrances: one style, gentle, 300 to 900 ms */
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-kick{animation:sx-fade .6s ease-out .1s backwards}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) h1{animation:sx-rise .9s cubic-bezier(.16,.84,.24,1) .2s backwards}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-body,body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-points{animation:sx-rise .8s cubic-bezier(.16,.84,.24,1) .45s backwards}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-pic{animation:sx-bloom 1s cubic-bezier(.16,.84,.24,1) .15s backwards}
+@keyframes sx-fade{from{opacity:0}to{opacity:1}}
+@keyframes sx-rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes sx-bloom{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){body.newlook .slide.sx-made:not(#sx0) *{animation:none !important}}
+
+/* 1. TITLE: a big picture behind huge words (story beats, hooks, the hook returning) */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title .sx-bg{position:absolute;inset:0;margin:0;overflow:hidden}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title .sx-bg img{max-width:none;max-height:none;border-radius:0;box-shadow:none;width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.9) contrast(1.05);animation:sx-drift 26s ease-in-out infinite alternate}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title .sx-bg .sx-empty{position:absolute;inset:8cqh 4cqw 40cqh;width:auto;height:auto}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title .sx-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,5,14,.45) 0%,rgba(4,5,14,.08) 26%,rgba(4,5,14,.86) 58%,rgba(4,5,14,.97) 100%)}
+@keyframes sx-drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title .sx-col{position:absolute;left:4.1cqw;right:18cqw;bottom:13cqh;display:flex;flex-direction:column;gap:2.2cqh;z-index:2}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-title h1{font-size:clamp(40px,min(7.4cqw,13cqh),132px) !important;line-height:.98 !important;letter-spacing:-.035em !important;max-width:13ch;filter:drop-shadow(0 3px 22px rgba(0,0,0,.6))}
+
+/* 2. SPLIT: picture left, words right (explain, a concept, a photo with a question) */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-split{display:grid;grid-template-columns:minmax(0,55fr) minmax(0,45fr);gap:max(40px,4.7cqw);align-items:center;padding:12cqh 4.1cqw 7cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-split .sx-pic{height:100%;max-height:78cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-split .sx-col{display:flex;flex-direction:column;gap:2.4cqh;justify-content:center;min-width:0}
+
+/* 3. STAGE: heading top left, one wide picture or model, caption attached underneath (learn, zoom, compare) */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage{display:flex;flex-direction:column;gap:max(32px,4.2cqh);padding:10cqh 4.1cqw 5cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage .sx-head{display:flex;flex-direction:column;gap:1.2cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage h1{max-width:30ch}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage .sx-fig{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;gap:16px}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage .sx-pic{flex:1;min-height:0;width:100%}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage .sx-pic:has(img){width:fit-content;max-width:100%}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-stage .sx-pic:has(img) img{height:100%;width:auto}
+
+/* 4. TALK: think alone, then talk, under a giant translucent timer, with the time above */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk{padding:10cqh 4.1cqw 5cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-q{position:absolute;left:50%;transform:translateX(-50%);width:min(92cqw,30ch);top:10cqh;margin:0;text-align:center;font:800 clamp(22px,min(2.6cqw,5cqh),40px)/1.18 var(--nl-display) !important;color:#fff !important;z-index:3;text-wrap:balance}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring{position:absolute;left:50%;top:60%;width:min(64cqh,56cqw);aspect-ratio:1;transform:translate(-50%,-50%) !important;border:0 !important;padding:0 !important;background:none !important;box-shadow:none !important;outline:0;cursor:pointer;color:inherit;min-height:0 !important;height:auto !important;border-radius:50% !important}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring circle{fill:none;stroke-width:4.5}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring .tr{fill:rgba(142,151,255,.05);stroke:rgba(238,241,248,.08)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring .ar{stroke:rgba(221,226,255,.3);stroke-linecap:round;transition:stroke-dashoffset 1s linear}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring .tm{position:absolute;left:0;right:0;top:13%;text-align:center;font:800 clamp(26px,min(4cqw,6.4cqh),52px)/1 var(--nl-display);color:#fff;text-shadow:0 0 40px rgba(142,151,255,.6)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring .tl{position:absolute;left:0;right:0;top:calc(13% + min(6.4cqh,4cqw) + 8px);text-align:center;font:800 clamp(13px,1.32cqw,18px) var(--nl-body);letter-spacing:.26em;color:var(--nl-soft)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-mid{position:absolute;left:50%;top:calc(60% - min(64cqh,56cqw)*.1);width:min(46cqh,40cqw);transform:translateX(-50%);text-align:center;display:flex;flex-direction:column;gap:1.6cqh;align-items:center;pointer-events:none;z-index:2}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-mid h1{text-align:center;max-width:16ch}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-mid .sx-body{text-align:center}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring.run .ar{stroke:rgba(221,226,255,.75)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-talk .sx-ring.done .tm{color:var(--nl-amber)}
+
+/* 5. KEY IDEA: the idea as a large banner, the new word in amber, then two or three points (notes students come back to) */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-key{display:flex;flex-direction:column;justify-content:center;gap:4cqh;padding:10cqh 4.1cqw 7cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-key h1{font-size:clamp(32px,min(4.6cqw,8.6cqh),72px) !important;max-width:22ch}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-key .sx-points{list-style:none;margin:0;padding:0;max-width:min(100%,82cqw);display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2.6cqw;counter-reset:sxp}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-key .sx-points li{counter-increment:sxp;position:relative;display:flex;gap:16px;align-items:flex-start;padding:20px 24px;border-radius:22px;background:var(--nl-glass);border:1px solid var(--nl-line);font:600 clamp(17px,min(1.8cqw,3.6cqh),28px)/1.36 var(--nl-body);color:#DDE2F4}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-key .sx-points li::before{content:counter(sxp);flex:none;display:grid;place-items:center;width:1.9em;height:1.9em;margin-top:-.15em;border-radius:50%;border:2px solid rgba(238,241,248,.4);font:800 .8em var(--nl-display);color:#fff}
+
+/* 6. PART: the opening of a new part of the lesson; the warp into a new galaxy plays on the way in */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-part{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2cqh;padding:10cqh 4.1cqw 9cqh;background:radial-gradient(ellipse 60% 50% at 70% 40%,rgba(142,151,255,.14),rgba(7,10,28,0) 70%)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-part .sx-num{font:800 clamp(60px,min(14cqw,26cqh),220px)/.85 var(--nl-display);letter-spacing:-.05em;color:transparent;-webkit-text-stroke:2px rgba(174,182,255,.75)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-part h1{font-size:clamp(40px,min(7cqw,12cqh),120px) !important;max-width:16ch}
+
+/* 7. COMPARE (23 Nov 2026): two pictures side by side. The second one stays hidden until it is asked for, by its own
+   amber button or by the first press of Next. Before and after, then and now. From the Round 4 draft "Compare". */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare{display:flex;flex-direction:column;justify-content:flex-start;gap:max(20px,3cqh);padding:10cqh 4.1cqw 3.4cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-head{display:flex;flex-direction:column;gap:1.2cqh}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare h1{max-width:44ch}
+/* the two pictures share one height, worked out by fitFrame in studio-run.js (--ph on the pair, --pw on each side), so they stay level and nothing is cropped */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-pair{flex:0 0 auto;display:grid;grid-template-columns:auto auto auto;justify-content:center;align-items:start;gap:max(18px,2.4cqw);--ph:min(34cqw,50cqh)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-side{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:max(10px,1.6cqh);width:var(--pw,min(34cqw,50cqh))}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-side .sx-pic{flex:none;width:100%;height:var(--ph)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-side .sx-pic img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-side .sx-pic .sx-empty{min-height:0}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-side .sx-cap{font:800 clamp(18px,min(2cqw,4cqh),30px)/1.1 var(--nl-display) !important;letter-spacing:-.02em;color:#fff !important;max-width:100%}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-arrow{align-self:start;margin-top:calc(var(--ph)/2 - .5em);font:800 clamp(26px,3.2cqw,48px)/1 var(--nl-display);color:rgba(238,241,248,.55)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-second .sx-pic img{clip-path:inset(0 round 18px);transition:filter 1.4s ease-out}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-second .sx-cap{transition:opacity .5s ease-out .9s}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-after{align-self:center;max-width:44ch;text-align:center;min-height:1.38em;transition:opacity .5s ease-out 1.3s,transform .5s cubic-bezier(.16,.84,.24,1) 1.3s}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-reveal{position:absolute;left:50%;top:calc(var(--ph)/2);transform:translate(-50%,-50%);z-index:3;display:inline-flex;align-items:center;justify-content:center;min-height:clamp(48px,7.4cqh,60px);padding:0 clamp(20px,2.4cqw,32px);border-radius:999px;background:linear-gradient(180deg,#FFD58A,var(--nl-amber,#F2B84B));color:#12163A;font:800 clamp(16px,min(1.5cqw,3cqh),21px)/1.15 var(--nl-body);text-align:center;cursor:pointer;white-space:nowrap;max-width:94%;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:opacity .3s ease-out,visibility .3s}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-f-compare .sx-reveal{animation:sx-fade .5s ease-out 1.2s backwards}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-f-compare .sx-arrow{animation:sx-fade .5s ease-out .6s backwards}
+body.newlook .slide.sx-made:not(#sx0):not([hidden]) .sx-f-compare .sx-side .sx-cap{animation:sx-fade .5s ease-out .7s backwards}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-compare .sx-reveal:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* before the second picture is asked for */
+html:not(.sx-on) body.newlook .slide.sx-made:not(#sx0):not(.sx-seen) .sx-f-compare .sx-second .sx-pic img{filter:blur(22px) brightness(.55)}
+html:not(.sx-on) body.newlook .slide.sx-made:not(#sx0):not(.sx-seen) .sx-f-compare .sx-second .sx-cap{opacity:0;animation:none}
+html:not(.sx-on) body.newlook .slide.sx-made:not(#sx0):not(.sx-seen) .sx-f-compare .sx-after{opacity:0;transform:translateY(12px);visibility:hidden}
+/* after it */
+html:not(.sx-on) body.newlook .slide.sx-made:not(#sx0).sx-seen .sx-f-compare .sx-reveal{opacity:0;visibility:hidden;pointer-events:none}
+/* the bottom Next is quiet while the slide's own button is the next press */
+html:not(.sx-on) body.newlook:has(.slide.sx-made:not([hidden]):not(.sx-seen) .sx-f-compare .sx-reveal) footer.footer .next{background:transparent !important;border:1px solid rgba(238,241,248,.28) !important;color:rgba(238,241,248,.7) !important;box-shadow:none !important}
+@media (prefers-reduced-motion:reduce){body.newlook .slide.sx-made:not(#sx0) .sx-f-compare *{transition:none !important}}
+
+/* 8 to 18. THE LIVE FRAMES (23 Nov 2026): Labels, Line-up, Big number, This or that, Steps, Worked example, Spot the mistake,
+   Notes table, Timeline, Video, How sure. They come from the reviewed Round 4 boards (round4/live_frames.py). Each is a
+   1280 x 664 stage that studio-run.js scales to the slide (--k), so the layout is the reviewed one at every screen size.
+   What a press changes is kept in a table inside the frame, and studio-run.js paints it. */
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live{overflow:hidden}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-stage{position:absolute;left:50%;top:50%;width:1280px;height:664px;transform:translate(-50%,-50%) scale(var(--k,1));color:#EEF1F8;font-family:var(--nl-body)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-stage h1{font:800 46px/1.05 var(--nl-display) !important;letter-spacing:-.025em !important;animation:sxl-rise .8s cubic-bezier(.16,.84,.24,1) .2s backwards}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-stage h2{font-family:var(--nl-display)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-stage h1.sx-vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;animation:none}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-pic{animation:none}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-pic img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;border-radius:0;box-shadow:none}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-pic .sx-empty{min-height:0;border-radius:inherit;font:700 16px var(--nl-body);padding:10px}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live>.sx-bg{position:absolute;inset:0;margin:0;overflow:hidden}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live>.sx-bg img{filter:saturate(.9) contrast(1.05);animation:sxl-drift 6s ease-out backwards}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live>.sx-bg .sx-empty{position:absolute;inset:8cqh 4cqw 46cqh;width:auto;height:auto}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live>.sx-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,14,.55) 0%,rgba(4,5,14,.25) 24%,rgba(4,5,14,.88) 58%,rgba(4,5,14,.97) 100%)}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live [role=button]{display:inline-flex;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live [role=button]:focus-visible{outline:3px solid #fff;outline-offset:3px}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live input,body.newlook .slide.sx-made:not(#sx0) .sx-f-live textarea{min-height:0 !important;box-shadow:none !important;outline-offset:2px;font-family:var(--nl-body) !important}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live ::placeholder{color:#B4BAD6;opacity:1}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .onlight::placeholder{color:#5A6185}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .go{transition:opacity .3s,filter .3s}
+html:not(.sx-on) body.newlook .slide.sx-made:not(#sx0) .sx-f-live[data-empty="1"] .go{opacity:.5 !important;filter:saturate(.4);pointer-events:none !important}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live .sx-video iframe.sx-yt{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
+body.newlook .slide.sx-made:not(#sx0) .sx-f-live[data-live=labels] [data-s^=dot]{touch-action:none}
+html.sx-on body.newlook .slide.sx-made:not(#sx0) .sx-f-live[data-live=labels] [data-s^=dot]{cursor:grab}
+html:not(.sx-on) body.newlook:has(.slide.sx-made:not([hidden]) .sx-f-live[data-wait="1"]) footer.footer .next{background:transparent !important;border:1px solid rgba(238,241,248,.28) !important;color:rgba(238,241,248,.7) !important;box-shadow:none !important}
+@keyframes sxl-fade{from{opacity:0}}
+@keyframes sxl-rise{from{opacity:0;transform:translateY(22px)}}
+@keyframes sxl-lift{from{opacity:0;transform:translateY(18px)}}
+@keyframes sxl-bloom{from{opacity:0;transform:scale(.96)}}
+@keyframes sxl-lineup{from{transform:translateY(108%)}}
+@keyframes sxl-lineup2{from{transform:translateY(150%)}}
+@keyframes sxl-drift{from{transform:scale(1.05)}}
+@keyframes sxl-draw{from{stroke-dashoffset:var(--len)}}
+@keyframes sxl-growx{from{transform:scaleX(0)}}
+@keyframes sxl-pop{from{opacity:0;transform:scale(.6)}}
+@keyframes sxl-halo{0%,60%,100%{box-shadow:0 0 0 0 rgba(221,226,255,0)}30%{box-shadow:0 0 0 9px rgba(221,226,255,.16)}}
+@keyframes sxl-glow{0%,55%,100%{box-shadow:0 0 0 0 rgba(242,184,75,0)}28%{box-shadow:0 0 0 7px rgba(242,184,75,.12),0 8px 22px rgba(242,184,75,.32)}}
+@media (prefers-reduced-motion:reduce){body.newlook .slide.sx-made:not(#sx0) .sx-f-live *{transition:none !important}}
+
+/* things added with the Studio on any slide: they sit on a layer over the slide and scale with it */
+body.newlook .slide .sx-layer{position:absolute;inset:0;container-type:size;pointer-events:none;z-index:30}
+body.newlook .slide .sx-layer>*{position:absolute;pointer-events:auto;margin:0;box-sizing:border-box}
+body.newlook .sx-layer .sx-it-text{font:600 clamp(16px,1.8cqw,28px)/1.38 var(--nl-body);color:#DDE2F4}
+body.newlook .sx-layer .sx-it-head{font:800 clamp(24px,3.2cqw,50px)/1.05 var(--nl-display);letter-spacing:-.02em;color:#fff}
+body.newlook .sx-layer .sx-it-label{font:800 clamp(12px,1.15cqw,17px)/1.2 var(--nl-body);letter-spacing:.24em;text-transform:uppercase;color:var(--nl-soft)}
+body.newlook .sx-layer .sx-it-pic img{display:block;width:auto;max-width:100%;height:auto;max-height:var(--mh,80cqh);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+body.newlook .sx-layer .sx-it-ring{border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 6px rgba(255,255,255,.12),0 0 24px rgba(255,255,255,.35)}
+body.newlook .sx-layer .sx-it-arrow svg{display:block;width:100%;height:auto;overflow:visible}
+body.newlook .sx-layer .sx-it-link{display:inline-flex;align-items:center;gap:.5em;padding:.7em 1.3em;border-radius:999px;border:1px solid var(--nl-line);background:rgba(12,16,44,.8);color:#fff;font:800 clamp(14px,1.3cqw,20px) var(--nl-body);text-decoration:none}
+body.newlook .sx-layer .sx-it-timer{border:0 !important;background:none !important;box-shadow:none !important;padding:0 !important;cursor:pointer;color:#fff;min-height:0 !important;height:auto !important;border-radius:50% !important;transform:none !important}
+body.newlook .sx-layer .sx-it-timer svg{display:block;width:100%;height:auto}
+body.newlook .sx-layer .sx-it-timer b{position:absolute;inset:0;display:grid;place-items:center;font:800 clamp(16px,2.2cqw,34px) var(--nl-display)}
+body.newlook .sx-hidden{display:none !important}
+/* per-slide transitions the Studio can choose when the format is unlocked */
+body.newlook .slide.sx-in-fade{animation:sx-fade .7s ease-out}
+body.newlook .slide.sx-in-rise{animation:sx-rise .8s cubic-bezier(.16,.84,.24,1)}
+body.newlook .slide.sx-in-zoom{animation:sx-zoom .8s cubic-bezier(.16,.84,.24,1)}
+body.newlook .slide.sx-in-slide{animation:sx-across .7s cubic-bezier(.16,.84,.24,1)}
+@keyframes sx-zoom{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes sx-across{from{opacity:0;transform:translateX(8vw)}to{opacity:1;transform:none}}
+body.newlook.sx-plainsky{background:#070A1C !important}
+body.newlook .slide>.sx-slidebg{position:absolute;inset:0;z-index:0;pointer-events:none}
+body.newlook .slide.sx-made:not(#sx0) .sx-pic[data-card="1"] .sx-empty{color:#3E4675;border-color:rgba(35,48,138,.35);background:transparent}

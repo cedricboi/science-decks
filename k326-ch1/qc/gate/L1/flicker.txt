@@ -1,0 +1,10 @@
+ok  k1-starter         controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k1-qty             controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k1-base            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k1-prefix          controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  precision          controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  meet-instruments   controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k1-timer           controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k1-exit            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+script errors: none
+FLICKER FREE

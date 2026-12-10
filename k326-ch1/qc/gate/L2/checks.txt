@@ -1,0 +1,125 @@
+=== 1024x768 ===
+ok   welcome | hard to read: none | old style: none | alignment: n/a
+ok   k2-starter | hard to read: none | old style: none | alignment: ok | gap under heading: 36px
+ok   mode-investigate | hard to read: none | old style: none | alignment: n/a
+ok   sx-contents | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p1 | hard to read: none | old style: none | alignment: n/a
+ok   k2-prefix | hard to read: none | old style: none | alignment: ok | gap under heading: 36px
+ok   k2-ladder | hard to read: none | old style: none | alignment: ok | gap under heading: 32px
+ok   sx-k2-key-prefix | hard to read: none | old style: none | alignment: n/a
+ok   k2-psort | hard to read: none | old style: none | alignment: n/a | gap under heading: 32px
+ok   k2-calc1 | hard to read: none | old style: none | alignment: ok | gap under heading: 32px
+ok   k2-calc2 | hard to read: none | old style: none | alignment: ok | gap under heading: 32px
+ok   sx-k2-hw1 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p2 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-clash | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-vidfold | hard to read: none | old style: none | alignment: n/a
+ok   k2-zoom | hard to read: none | old style: none | alignment: n/a | gap under heading: 32px
+ok   sx-k2-key-mag | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-pay | hard to read: none | old style: none | alignment: n/a
+ok   k2-mag | hard to read: none | old style: none | alignment: ok | gap under heading: 32px
+ok   sx-k2-vid2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-game | hard to read: none | old style: none | alignment: n/a | gap under heading: 32px
+ok   k2-comic-pizza | hard to read: none | old style: none | alignment: n/a | gap under heading: 32px
+ok   sx-k2-hw2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-notes | hard to read: none | old style: none | alignment: n/a | gap under heading: 45px
+ok   k2-exit | hard to read: none | old style: none | alignment: ok | gap under heading: 32px
+ok   sx-k2-sure | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-end | hard to read: none | old style: none | alignment: n/a
+ok   heading height: label at 86 px, heading at 129/131 px on 12 slides
+script errors: none
+AT STANDARD
+=== 1277x633 ===
+ok   welcome | hard to read: none | old style: none | alignment: n/a
+ok   k2-starter | hard to read: none | old style: none | alignment: ok | gap under heading: 29px
+ok   mode-investigate | hard to read: none | old style: none | alignment: n/a
+ok   sx-contents | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p1 | hard to read: none | old style: none | alignment: n/a
+ok   k2-prefix | hard to read: none | old style: none | alignment: ok | gap under heading: 29px
+ok   k2-ladder | hard to read: none | old style: none | alignment: ok | gap under heading: 26px
+ok   sx-k2-key-prefix | hard to read: none | old style: none | alignment: n/a
+ok   k2-psort | hard to read: none | old style: none | alignment: n/a | gap under heading: 26px
+ok   k2-calc1 | hard to read: none | old style: none | alignment: ok | gap under heading: 26px
+ok   k2-calc2 | hard to read: none | old style: none | alignment: ok | gap under heading: 26px
+ok   sx-k2-hw1 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p2 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-clash | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-vidfold | hard to read: none | old style: none | alignment: n/a
+ok   k2-zoom | hard to read: none | old style: none | alignment: n/a | gap under heading: 26px
+ok   sx-k2-key-mag | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-pay | hard to read: none | old style: none | alignment: n/a
+ok   k2-mag | hard to read: none | old style: none | alignment: ok | gap under heading: 26px
+ok   sx-k2-vid2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-game | hard to read: none | old style: none | alignment: n/a | gap under heading: 26px
+ok   k2-comic-pizza | hard to read: none | old style: none | alignment: n/a | gap under heading: 26px
+ok   sx-k2-hw2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-notes | hard to read: none | old style: none | alignment: n/a | gap under heading: 38px
+ok   k2-exit | hard to read: none | old style: none | alignment: ok | gap under heading: 29px
+ok   sx-k2-sure | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-end | hard to read: none | old style: none | alignment: n/a
+ok   heading height: label at 70 px, heading at 105/106 px on 12 slides
+script errors: none
+AT STANDARD
+=== 1180x820 ===
+ok   welcome | hard to read: none | old style: none | alignment: n/a
+ok   k2-starter | hard to read: none | old style: none | alignment: ok | gap under heading: 37px
+ok   mode-investigate | hard to read: none | old style: none | alignment: n/a
+ok   sx-contents | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p1 | hard to read: none | old style: none | alignment: n/a
+ok   k2-prefix | hard to read: none | old style: none | alignment: ok | gap under heading: 37px
+ok   k2-ladder | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   sx-k2-key-prefix | hard to read: none | old style: none | alignment: n/a
+ok   k2-psort | hard to read: none | old style: none | alignment: n/a | gap under heading: 33px
+ok   k2-calc1 | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   k2-calc2 | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   sx-k2-hw1 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p2 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-clash | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-vidfold | hard to read: none | old style: none | alignment: n/a
+ok   k2-zoom | hard to read: none | old style: none | alignment: n/a | gap under heading: 33px
+ok   sx-k2-key-mag | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-pay | hard to read: none | old style: none | alignment: n/a
+ok   k2-mag | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   sx-k2-vid2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-game | hard to read: none | old style: none | alignment: n/a | gap under heading: 33px
+ok   k2-comic-pizza | hard to read: none | old style: none | alignment: n/a | gap under heading: 33px
+ok   sx-k2-hw2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-notes | hard to read: none | old style: none | alignment: n/a | gap under heading: 45px
+ok   k2-exit | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   sx-k2-sure | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-end | hard to read: none | old style: none | alignment: n/a
+ok   heading height: label at 100 px, heading at 159 px on 12 slides
+script errors: none
+AT STANDARD
+=== 1280x720 ===
+ok   welcome | hard to read: none | old style: none | alignment: n/a
+ok   k2-starter | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   mode-investigate | hard to read: none | old style: none | alignment: n/a
+ok   sx-contents | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p1 | hard to read: none | old style: none | alignment: n/a
+ok   k2-prefix | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   k2-ladder | hard to read: none | old style: none | alignment: ok | gap under heading: 30px
+ok   sx-k2-key-prefix | hard to read: none | old style: none | alignment: n/a
+ok   k2-psort | hard to read: none | old style: none | alignment: n/a | gap under heading: 30px
+ok   k2-calc1 | hard to read: none | old style: none | alignment: ok | gap under heading: 30px
+ok   k2-calc2 | hard to read: none | old style: none | alignment: ok | gap under heading: 30px
+ok   sx-k2-hw1 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-p2 | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-clash | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-vidfold | hard to read: none | old style: none | alignment: n/a
+ok   k2-zoom | hard to read: none | old style: none | alignment: n/a | gap under heading: 30px
+ok   sx-k2-key-mag | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-pay | hard to read: none | old style: none | alignment: n/a
+ok   k2-mag | hard to read: none | old style: none | alignment: ok | gap under heading: 30px
+ok   sx-k2-vid2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-game | hard to read: none | old style: none | alignment: n/a | gap under heading: 30px
+ok   k2-comic-pizza | hard to read: none | old style: none | alignment: n/a | gap under heading: 30px
+ok   sx-k2-hw2 | hard to read: none | old style: none | alignment: n/a
+ok   k2-notes | hard to read: none | old style: none | alignment: n/a | gap under heading: 44px
+ok   k2-exit | hard to read: none | old style: none | alignment: ok | gap under heading: 33px
+ok   sx-k2-sure | hard to read: none | old style: none | alignment: n/a
+ok   sx-k2-end | hard to read: none | old style: none | alignment: n/a
+ok   heading height: label at 79 px, heading at 119/122 px on 12 slides
+script errors: none
+AT STANDARD
+AT STANDARD (all sizes)

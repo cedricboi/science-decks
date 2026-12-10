@@ -1,0 +1,4 @@
+welcome:1/2  k1-starter:2/4  mode-investigate:0/7  sx-contents:4/5  sx-k1-p1:1/2  k1-qty:2/4  k1-comic-oven:4/5  sx-k1-key-qty:2/3  k1-msort:3/5  k1-base:2/4  k1-bsort:3/5  sx-k1-key-base:2/3  sx-k1-vid1:4/5  sx-k1-hw1:1/2  sx-k1-p2:1/2  sx-k1-clash2:3/4  sx-k1-vidfold:4/5  k1-zoom-lab:2/3  sx-k1-key-mag:2/3  sx-k1-pay2:5/6  sx-k1-vid2:4/5  k1-prefix:2/4  k1-calc1:2/4  k1-calc2:2/4  k1-comic-pizza:4/5  k1-game:2/3  sx-k1-hw2:1/2  sx-k1-p3:1/2  sx-k1-clash3:3/4  sx-k1-vidjet:4/5  k1-map-lab:2/3  sx-k1-key-vec:2/3  sx-k1-pay3:5/6  k1-comic-party:4/5  k1-vsort:3/5  sx-k1-vid3:4/5  sx-k1-hw3:1/2  sx-k1-p4:1/2  precision:2/4  k1-comic-hair:4/5  meet-instruments:2/4  k1-bench:2/3  sx-k1-vid4:4/5  sx-k1-key-inst:2/3  k1-timer:2/4  k1-calc3:2/4  k1-arcade:2/3  sx-k1-hw4:1/2  k1-notes:7/9  k1-exit:2/4  sx-k1-sure:3/4  sx-k1-end:0/0
+slides reached 52 of 52
+script errors: none
+PRESENT OK

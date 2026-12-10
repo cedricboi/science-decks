@@ -1,0 +1,680 @@
+/* ===== New look layer for Lesson 5 (17 Nov 2026). Presentation only. All teaching logic stays in the deck. ===== */
+body.newlook{
+  --nl-night:#070A1C;--nl-ink:#EEF1F8;--nl-soft:#C6CDE6;--nl-amber:#F2B84B;--nl-on:#12163A;--nl-line:rgba(238,241,248,.22);--nl-glass:rgba(12,16,44,.84);
+  --nl-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;--nl-body:"Nunito Sans","Segoe UI",system-ui,sans-serif;
+  --bg:#070A1C;--coral:#F2B84B;--coral-btn:#F2B84B;--coral-ink:#F2B84B;--coral-deep:#E39A4E;--blue:#8E97FF;--blue-ink:#AEB6FF;--r:22px;--r-sm:14px;
+  background:radial-gradient(ellipse 80% 60% at 78% 0%,rgba(96,104,255,.30),rgba(7,10,28,0) 70%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(150,90,200,.20),rgba(7,10,28,0) 70%),linear-gradient(180deg,#070A1C,#0C1134) fixed !important;
+  font-family:var(--nl-body) !important;color:var(--nl-ink);
+}
+body.newlook::before,body.newlook::after,body.newlook main.stage::before,body.newlook main.stage::after,body.newlook .slide::before,body.newlook .slide::after{background:none !important;box-shadow:none !important;border:0 !important}
+body.newlook main.stage,body.newlook .slide{background:transparent !important}
+body.newlook button,body.newlook input,body.newlook select,body.newlook textarea{font-family:var(--nl-body) !important}
+/* top bar */
+body.newlook .shell{background:rgba(7,10,28,.72) !important;box-shadow:none !important;border-bottom:1px solid var(--nl-line) !important;backdrop-filter:blur(8px)}
+body.newlook .rd-brand{font:800 26px var(--nl-display) !important;font-style:normal !important;letter-spacing:-.02em !important}
+body.newlook .rd-brand small{transform:none !important;border-radius:999px;background:rgba(238,241,248,.14) !important;color:var(--nl-ink) !important;font:800 13px var(--nl-body) !important}
+body.newlook .shell-actions button{transform:none !important;border-radius:999px !important;border:1px solid var(--nl-line) !important;background:rgba(12,16,44,.7) !important;color:var(--nl-ink) !important;text-transform:none !important}
+/* slide heading and eyebrow */
+body.newlook .slide h1,body.newlook .slide h1 *{background:none !important;box-shadow:none !important;border:0 !important;transform:none !important;text-transform:none !important;font-family:var(--nl-display) !important;font-style:normal !important;color:#fff !important;letter-spacing:-.02em !important}
+body.newlook .slide h1{font-weight:800 !important;font-size:clamp(30px,4.2vw,50px) !important;line-height:1.05 !important;padding:0 !important;margin:6px 0 14px !important;text-shadow:0 2px 30px rgba(0,0,0,.55);display:block !important;width:auto !important}
+body.newlook .kind-pill{background:none !important;color:var(--nl-amber) !important;font:800 15px var(--nl-body) !important;letter-spacing:.2em;text-transform:uppercase;transform:none !important;padding:0 !important;border:0 !important;box-shadow:none !important}
+body.newlook .kind-pill *{color:var(--nl-amber) !important;background:none !important}
+body.newlook .kind-pill img,body.newlook .kind-pill .p5-mode-crop{display:none !important}
+body.newlook .source-ref,body.newlook .bridge{color:var(--nl-soft) !important;font-family:var(--nl-body) !important}
+/* the picture or model card stays light, like a photo on the night sky */
+body.newlook .rl-fig{border:0 !important;border-radius:24px !important;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55) !important;background:#FBF6EA !important}
+body.newlook .rl-cue{background:#FFF1CC !important}
+body.newlook .rl-cue b{transform:none !important;border-radius:999px;background:#12163A !important;color:var(--nl-amber) !important;font:800 12px var(--nl-body) !important;letter-spacing:.12em;padding:4px 10px !important}
+/* the working card becomes night glass */
+body.newlook .rl-card{background:var(--nl-glass) !important;color:var(--nl-ink) !important;border:1px solid var(--nl-line) !important;border-radius:26px !important;box-shadow:0 24px 70px rgba(0,0,0,.55) !important}
+body.newlook .rl-card p,body.newlook .rl-card label,body.newlook .rl-card span,body.newlook .rl-card li{color:var(--nl-ink)}
+body.newlook .rl-card .rl-q{font:800 clamp(20px,2.2vw,26px)/1.2 var(--nl-display) !important;color:#fff !important}
+body.newlook .rl-card .stg-p{font-size:17px;color:var(--nl-soft) !important}
+body.newlook .l-kicker{background:none !important;transform:none !important;color:var(--nl-amber) !important;font:800 14px var(--nl-body) !important;letter-spacing:.2em;padding:0 !important}
+body.newlook .stg-name{background:rgba(242,184,75,.14) !important;border:1px solid rgba(242,184,75,.5) !important;border-radius:16px !important;color:#fff !important}
+body.newlook .stg-name b{color:var(--nl-amber) !important}
+body.newlook .rl-stages span{transform:none !important;border-radius:999px !important;background:rgba(238,241,248,.08) !important;color:var(--nl-soft) !important}
+body.newlook .rl-stages span.on{background:rgba(242,184,75,.18) !important;color:var(--nl-amber) !important;outline:1px solid rgba(242,184,75,.6)}
+body.newlook .rl-stages span *{color:inherit !important;font-family:var(--nl-body) !important;border-color:currentColor !important}
+/* choices, fields and buttons */
+body.newlook .rl-opts button{background:rgba(238,241,248,.06);color:#fff;border:2px solid rgba(238,241,248,.25);border-radius:16px !important;font:700 17px var(--nl-body) !important;min-height:50px;box-shadow:none !important}
+body.newlook .rl-card input,body.newlook .rl-card textarea{background:rgba(7,10,28,.7) !important;color:#fff !important;border:2px solid rgba(238,241,248,.3) !important;border-radius:14px !important}
+body.newlook .rl-card input:focus,body.newlook .rl-card textarea:focus{border-color:var(--nl-amber) !important;outline:none}
+body.newlook button.primary,body.newlook .rl-card button.primary{background:linear-gradient(180deg,#FFD58A,#F2B84B) !important;color:var(--nl-on) !important;border:0 !important;border-radius:999px !important;box-shadow:0 0 0 6px rgba(242,184,75,.16),0 10px 28px rgba(242,184,75,.4) !important;transform:none !important;text-transform:none !important;font:800 17px var(--nl-body) !important}
+body.newlook .rl-card a{color:var(--nl-amber) !important}
+/* the story */
+body.newlook .l-big{font:800 clamp(30px,4.4vw,56px)/1.05 var(--nl-display) !important;color:#fff !important;letter-spacing:-.02em}
+body.newlook .l-sub{font:600 clamp(18px,2vw,26px)/1.35 var(--nl-body) !important;color:var(--nl-soft) !important}
+body.newlook .l-pic img,body.newlook .l-pair img{border-radius:24px !important;border:0 !important;box-shadow:0 24px 70px rgba(0,0,0,.6) !important}
+body.newlook .l-talk{background:rgba(242,184,75,.12) !important;border:1px solid rgba(242,184,75,.5) !important;border-radius:16px !important;color:#fff !important}
+body.newlook .c1-story-back{color:var(--nl-soft) !important}
+/* cover */
+body.newlook .rd-hero,body.newlook .rd-hero-kicker,body.newlook .rd-wave-art,body.newlook .lbx-who{transform:none !important}
+body.newlook .rd-hero-kicker{background:none !important;color:var(--nl-amber) !important;font:800 16px var(--nl-body) !important;letter-spacing:.2em;text-transform:uppercase;padding:0 !important;box-shadow:none !important;border:0 !important}
+body.newlook #welcome h1{font-size:clamp(44px,7vw,86px) !important;line-height:1 !important;margin:10px 0 22px !important}
+body.newlook #welcome h1 *{display:inline !important;padding:0 !important;margin:0 !important;font-size:inherit !important}
+body.newlook .rd-hero-copy > p{border:0 !important;padding:0 !important;font:800 15px var(--nl-body) !important;letter-spacing:.16em;text-transform:uppercase;color:var(--nl-soft) !important}
+body.newlook .l-outcomes li{font:700 clamp(18px,2.2vw,24px)/1.3 var(--nl-body) !important;color:#fff !important;margin:8px 0}
+body.newlook .rd-wave-art{border:0 !important;border-radius:28px !important;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 110px rgba(110,120,255,.25) !important;background:#0c1134 !important}
+body.newlook .rd-art-note{background:rgba(7,10,28,.78) !important;border-radius:999px;transform:none !important}
+body.newlook .rd-hero-actions .primary{font-size:20px !important;padding:14px 28px !important}
+/* "Try to have fun!" removed 6 Dec 2026 at the teacher's request */
+body.newlook .lbx-who button{border-radius:999px !important;border:1px solid var(--nl-line) !important;background:rgba(12,16,44,.7) !important;color:#fff !important}
+/* paper panels become night glass */
+body.newlook .paper,body.newlook .question-pager,body.newlook .l-story-lines,body.newlook .learn-test{background:var(--nl-glass) !important;color:var(--nl-ink) !important;border:1px solid var(--nl-line) !important;border-radius:26px !important;box-shadow:0 24px 70px rgba(0,0,0,.55) !important}
+body.newlook .paper h2,body.newlook .paper p,body.newlook .paper li,body.newlook .paper label,body.newlook .question-pager p,body.newlook .question-pager label,body.newlook .learn-test p,body.newlook .learn-test label{color:var(--nl-ink)}
+body.newlook .paper h2{font:800 22px var(--nl-display) !important;text-transform:none !important;color:#fff !important}
+body.newlook .c1-rounds{background:rgba(238,241,248,.06) !important;border:1px solid var(--nl-line) !important;border-radius:18px !important}
+body.newlook .c1-rounds *{color:var(--nl-ink)}
+body.newlook .paper input,body.newlook .paper textarea,body.newlook .question-pager input,body.newlook .question-pager textarea{background:rgba(7,10,28,.7) !important;color:#fff !important;border:2px solid rgba(238,241,248,.3) !important;border-radius:14px !important}
+body.newlook .l-close{background:rgba(242,184,75,.14) !important;border:1px solid rgba(242,184,75,.5);border-radius:14px;color:#fff !important}
+body.newlook .task-options label,body.newlook .task-options button{background:rgba(238,241,248,.06);color:#fff;border:2px solid rgba(238,241,248,.25) !important;border-radius:16px !important;font:700 16px var(--nl-body) !important}
+body.newlook .quiz-nav button{border-radius:12px !important;background:rgba(238,241,248,.08);color:#fff;border:1px solid var(--nl-line) !important;transform:none !important}
+body.newlook .quiz-nav button.selected{background:var(--nl-amber) !important;color:var(--nl-on) !important}
+body.newlook .pager-foot{border:0 !important}
+body.newlook .pager-foot button,body.newlook .quiz-retry{border-radius:999px !important;transform:none !important;text-transform:none !important;font:800 15px var(--nl-body) !important}
+body.newlook .pager-foot button:not(.primary),body.newlook .quiz-retry{background:rgba(238,241,248,.08) !important;color:#fff !important;border:1px solid var(--nl-line) !important}
+body.newlook .lbv-card{border-radius:16px !important;border:0 !important}
+/* the live instrument lab keeps a light bench under the instrument */
+body.newlook .lab-model{border:0 !important;border-radius:24px !important;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55) !important;background:#FBF6EA !important}
+body.newlook .sim-top{background:#12163A !important}
+body.newlook .c1-lookcue{background:#FFF1CC !important}
+body.newlook .c1-lookcue b{transform:none !important;border-radius:999px;background:#12163A !important;color:var(--nl-amber) !important;font:800 12px var(--nl-body) !important;letter-spacing:.12em;padding:4px 10px !important}
+body.newlook .invest-progress button{transform:none !important;border-radius:999px !important;border:1px solid var(--nl-line) !important;background:rgba(238,241,248,.08) !important;color:var(--nl-soft) !important;font:800 13px var(--nl-body) !important}
+body.newlook .invest-progress button.selected{background:rgba(242,184,75,.18) !important;color:var(--nl-amber) !important;border-color:rgba(242,184,75,.6) !important}
+body.newlook .wb-panel{border:0 !important;border-radius:22px !important;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55) !important}
+body.newlook .l-story-pics{background:transparent !important;border:0 !important}
+body.newlook .l-story-lines *{color:var(--nl-ink)}
+body.newlook .l-credit{color:var(--nl-soft) !important}
+/* feedback keeps its meaning: green for right, coral for not yet */
+body.newlook .rl-fb{border-radius:14px !important;border:0 !important}
+body.newlook .rl-fb.good{background:rgba(143,214,176,.16) !important;color:#B8ECD0 !important}
+body.newlook .rl-fb:not(.good):not(:empty){background:rgba(255,157,144,.14) !important;color:#FFC2B8 !important}
+body.newlook .rl-opts button[aria-pressed="true"],body.newlook .rl-opts button.on,body.newlook .rl-opts button.sel,body.newlook .rl-opts button.selected{border-color:var(--nl-amber) !important;background:rgba(242,184,75,.18) !important;color:#fff !important}
+body.newlook .rl-nav button{border-radius:999px !important}
+/* question blocks inside the pager */
+body.newlook .question{background:transparent !important;border:0 !important;color:var(--nl-ink) !important}
+body.newlook .question h2{font:800 clamp(20px,2.3vw,27px)/1.2 var(--nl-display) !important;color:#fff !important;text-transform:none !important}
+body.newlook .question p,body.newlook .question label,body.newlook .question span,body.newlook .question b,body.newlook .pager-caption,body.newlook .quiz p{color:var(--nl-ink) !important}
+body.newlook .question input,body.newlook .question textarea{background:rgba(7,10,28,.7) !important;color:#fff !important;border:2px solid rgba(238,241,248,.3) !important;border-radius:14px !important}
+body.newlook .question .feedback:not(:empty),body.newlook .question .model-answer:not(:empty){background:rgba(238,241,248,.08) !important;color:var(--nl-ink) !important;border-radius:14px !important;border:1px solid var(--nl-line) !important}
+body.newlook .question .feedback *,body.newlook .question .model-answer *{color:var(--nl-ink) !important}
+body.newlook .hint-text{background:rgba(242,184,75,.14) !important;color:#fff !important;border-radius:14px !important;border:1px solid rgba(242,184,75,.5) !important}
+body.newlook .hint-link{color:var(--nl-amber) !important}
+body.newlook .pager-nav button{border-radius:12px !important;background:rgba(238,241,248,.08) !important;color:#fff !important;border:1px solid var(--nl-line) !important;transform:none !important}
+body.newlook .pager-nav button.selected{background:var(--nl-amber) !important;color:var(--nl-on) !important}
+body.newlook .task-options label{background:rgba(238,241,248,.06) !important;color:#fff !important}
+body.newlook .task-options label *{color:#fff !important}
+body.newlook .c1-tried li,body.newlook .c1-rounds li{background:transparent !important;color:var(--nl-ink) !important;border-color:var(--nl-line) !important}
+/* cover title keeps its word spaces */
+body.newlook #welcome h1 *{display:inline-block !important;margin-right:.24em !important}
+/* bottom bar */
+body.newlook footer.footer{background:rgba(7,10,28,.88) !important;border-top:1px solid var(--nl-line) !important;box-shadow:none !important}
+body.newlook footer.footer .prev,body.newlook footer.footer .next{transform:none !important;border-radius:999px !important;text-transform:none !important;font:800 16px var(--nl-body) !important;box-shadow:none !important}
+body.newlook footer.footer .prev{background:transparent !important;border:1px solid var(--nl-line) !important;color:var(--nl-soft) !important}
+body.newlook footer.footer .next{background:linear-gradient(180deg,#FFD58A,#F2B84B) !important;color:var(--nl-on) !important;border:0 !important}
+body.newlook #fx-rail,body.newlook .fx-seg,body.newlook .fx-fill,body.newlook .fx-tick{transform:none !important}
+body.newlook .fx-seg{border-radius:999px !important;background:rgba(238,241,248,.16) !important;border:0 !important;overflow:hidden}
+body.newlook .fx-fill{background:linear-gradient(90deg,#8E97FF,#F2B84B) !important}
+body.newlook .counter{font:800 15px var(--nl-body) !important;color:var(--nl-soft) !important}
+/* ===== Anchor pass: match the Lesson 5 artboards on the design canvas ===== */
+/* no top bar: only the menu button stays, top right */
+body.newlook .shell{position:fixed !important;top:0;right:0;left:auto !important;width:auto !important;height:auto !important;min-height:0 !important;padding:10px 14px !important;background:none !important;border:0 !important;backdrop-filter:none !important;z-index:20}
+body.newlook .shell .rd-brand,body.newlook .shell .position{display:none !important}
+/* bigger, calmer type */
+body.newlook .slide h1{font-size:clamp(34px,4.8vw,56px) !important}
+body.newlook .rl-card .rl-q{font-size:clamp(22px,2.7vw,31px) !important}
+body.newlook .rl-opts button{min-height:56px;font-size:19px !important;padding:10px 16px !important}
+body.newlook .question h2{font-size:clamp(24px,3vw,36px) !important}
+body.newlook .rl-card,body.newlook .paper,body.newlook .question-pager{padding:22px !important}
+body.newlook .kind-pill{font-size:16px !important}
+/* cover: the real mirror fills the slide */
+body.newlook #welcome{position:relative;background:linear-gradient(90deg,rgba(7,10,28,.95) 0%,rgba(7,10,28,.82) 46%,rgba(7,10,28,.25) 100%),url(__MIRROR__) 60% 40%/cover no-repeat !important}
+body.newlook #welcome .rd-wave-art,body.newlook #welcome > .slide-meta,body.newlook #welcome > .bridge{display:none !important}
+body.newlook #welcome .rd-hero{display:block !important;padding:clamp(40px,9vh,90px) 0 0 clamp(24px,5vw,64px) !important;max-width:680px}
+body.newlook #welcome h1{font-size:clamp(46px,7.6vw,80px) !important}
+body.newlook .l-outcomes{list-style:none !important;counter-reset:nlo;padding:0 !important;margin:10px 0 0 !important}
+body.newlook .l-outcomes li{counter-increment:nlo;display:flex !important;align-items:center;gap:14px}
+body.newlook .l-outcomes li::before{content:counter(nlo);flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--nl-amber);color:var(--nl-amber);font:800 19px var(--nl-display)}
+body.newlook #welcome .identity,body.newlook #welcome .lbx-who{margin-left:clamp(24px,5vw,64px) !important}
+body.newlook #welcome::after{content:"Photo: NASA, public domain";position:absolute;right:18px;bottom:12px;font:600 13px var(--nl-body);color:rgba(238,241,248,.7);background:none !important}
+/* story: one beat per tap over a full picture, words bottom left */
+body.newlook .c1-story-nav{background:none !important;border:0 !important;margin-top:20px !important;gap:16px}
+body.newlook .c1-story-nav .primary{font-size:20px !important;padding:14px 28px !important}
+/* bottom strip like the designs */
+body.newlook .fx-seg{height:8px !important}
+body.newlook footer.footer .next{min-width:52px;height:48px}
+/* anchor pass, fixes */
+body.newlook main.stage{padding-top:0 !important;margin-top:0 !important}
+body.newlook .slide:not(#welcome):not(#mode-investigate){padding-top:34px !important}
+body.newlook .rl-card .rl-q{font-size:clamp(20px,2.4vw,27px) !important}
+body.newlook .rl-opts button{min-height:50px;font-size:18px !important;padding:8px 16px !important}
+body.newlook #mode-investigate,body.newlook #welcome{position:fixed !important;left:0 !important;right:0 !important;top:0 !important;bottom:56px !important;width:auto !important;height:auto !important;margin:0 !important;max-width:none !important;z-index:1}
+body.newlook .slide:not(#welcome):not(#mode-investigate){padding-top:26px !important}
+body.newlook .slide:not(#welcome) h1{font-size:clamp(30px,4.2vw,46px) !important}
+/* ===== Pictures that are the main focus sit in the centre (17 Nov, teacher's note) ===== */
+/* ===== The slides after the story: depth, motion and models that sit on the night sky ===== */
+body.newlook{background:radial-gradient(ellipse 80% 60% at 78% 0%,rgba(96,104,255,.22),rgba(7,10,28,0) 70%),linear-gradient(180deg,rgba(7,10,28,.55),rgba(7,10,28,.86)),url(__SKY__) center/cover no-repeat fixed,#070A1C !important}
+@keyframes nl-rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes nl-bloom{from{opacity:0;transform:scale(.94) translateY(18px)}to{opacity:1;transform:none}}
+@keyframes nl-glow{50%{box-shadow:0 0 0 12px rgba(242,184,75,.10),0 10px 28px rgba(242,184,75,.4)}}
+body.newlook .slide:not([hidden]) > .slide-meta{animation:nl-rise .6s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .slide:not([hidden]) > h1{animation:nl-rise .8s .08s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .slide:not([hidden]) .rl-fig,body.newlook .slide:not([hidden]) .lab-model,body.newlook .slide:not([hidden]) .wb-panel{animation:nl-bloom .9s .22s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .slide:not([hidden]) .rl-card,body.newlook .slide:not([hidden]) .paper,body.newlook .slide:not([hidden]) .question-pager{animation:nl-bloom .9s .36s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .rl-card button.primary,body.newlook .question button.primary{animation:nl-glow 2.6s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){body.newlook *{animation:none !important}}
+/* ruler drawings: light lines on night glass, colours kept */
+body.newlook .rl-fig{background:rgba(12,16,44,.72) !important;border:1px solid var(--nl-line) !important}
+body.newlook .rl-fig .rl-svgwrap svg{filter:invert(.93) hue-rotate(180deg) saturate(1.25)}
+body.newlook .rl-cue{background:transparent !important;color:var(--nl-ink) !important;border-bottom:1px solid var(--nl-line)}
+body.newlook .rl-cue span{color:var(--nl-ink) !important;font:700 18px var(--nl-body) !important}
+body.newlook .rl-cue b{background:var(--nl-amber) !important;color:var(--nl-on) !important}
+body.newlook .rl-fig p,body.newlook .rl-fig figcaption{color:var(--nl-soft) !important}
+/* one clear place to work: the question is the biggest thing in its card */
+body.newlook .rl-card .rl-q{margin-top:10px !important}
+body.newlook .rl-opts{gap:10px !important}
+body.newlook .rl-opts button:hover{border-color:rgba(242,184,75,.7)}
+/* the inverted rulers were hard to read in their enlarged views, so the rulers go back on a light card */
+body.newlook .rl-fig{background:#FBF6EA !important;border:0 !important}
+body.newlook .rl-fig .rl-svgwrap svg{filter:none !important}
+body.newlook .rl-cue{background:#FFF1CC !important;color:#15151B !important;border-bottom:0 !important}
+body.newlook .rl-cue span{color:#15151B !important}
+body.newlook .rl-cue b{background:#12163A !important;color:var(--nl-amber) !important}
+body.newlook .rl-fig p,body.newlook .rl-fig figcaption{color:#15151B !important}
+/* ===== Instruction styles chosen 17 Nov: talk B+C, step dots + all together, one at a time, look and touch ===== */
+/* talk: a timer you start and boxes for what the pair decided */
+body.newlook .l-talk.nl-talk{display:grid !important;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;margin-top:22px !important;padding:18px 22px !important;max-width:760px;background:rgba(12,16,44,.84) !important;border:1px solid var(--nl-line) !important;border-radius:26px !important;box-shadow:0 24px 70px rgba(0,0,0,.55);transform:none !important}
+body.newlook .nl-ring{position:relative;width:118px;height:118px;border:0 !important;border-radius:50% !important;background:transparent !important;padding:0;cursor:pointer;display:grid;place-items:center;transform:none !important;box-shadow:none !important}
+body.newlook .nl-ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+body.newlook .nl-ring circle{fill:rgba(7,10,28,.7);stroke:rgba(238,241,248,.16);stroke-width:9}
+body.newlook .nl-ring circle + circle{fill:none;stroke:var(--nl-amber);stroke-linecap:round;transition:stroke-dashoffset .9s linear}
+body.newlook .nl-ring b{position:relative;font:800 32px/1 var(--nl-display);color:#fff;font-variant-numeric:tabular-nums}
+body.newlook .nl-ring i{position:absolute;left:0;right:0;bottom:22px;text-align:center;font:800 11px var(--nl-body);font-style:normal;letter-spacing:.14em;text-transform:uppercase;color:var(--nl-soft)}
+body.newlook .nl-ring.run circle + circle{stroke:#8FD6B0}
+body.newlook .nl-ring.done b{color:#FF9D90}
+body.newlook .nl-th{margin:0 !important;font:800 26px/1.1 var(--nl-display) !important;color:#fff !important}
+body.newlook .nl-ts{margin:6px 0 0 !important;font:700 19px/1.3 var(--nl-body) !important;color:var(--nl-soft) !important}
+body.newlook .nl-slots{display:grid;gap:10px;margin-top:12px}
+body.newlook .nl-slots label{display:flex;align-items:center;gap:12px}
+body.newlook .nl-slots label span{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--nl-amber);color:var(--nl-amber);font:800 16px var(--nl-display)}
+body.newlook .nl-slots input{flex:1;min-width:0;height:50px;padding:0 16px;border-radius:14px !important;border:2px solid rgba(238,241,248,.3) !important;background:rgba(7,10,28,.7) !important;color:#fff !important;font:700 19px var(--nl-body) !important}
+body.newlook .nl-slots input:focus{border-color:var(--nl-amber) !important;outline:none}
+/* steps: three quiet dots, no words */
+body.newlook .rl-stages{display:flex !important;align-items:center;gap:9px !important;margin-bottom:14px !important}
+body.newlook .rl-stages span{width:10px !important;height:10px !important;min-width:0 !important;padding:0 !important;border-radius:50% !important;background:rgba(238,241,248,.3) !important;outline:0 !important;font-size:0 !important;overflow:hidden;box-shadow:none !important}
+body.newlook .rl-stages span *{display:none !important}
+body.newlook .rl-stages span.on{width:34px !important;border-radius:5px !important;background:var(--nl-amber) !important}
+body.newlook .rl-card > .l-kicker{display:none !important}
+body.newlook .stg-name{background:none !important;border:0 !important;padding:0 !important;margin:14px 0 !important;font:800 clamp(22px,2.6vw,29px)/1.2 var(--nl-display) !important;color:#fff !important}
+/* instrument questions: one at a time, named above the question */
+body.newlook #meet-instruments .rl-stages span:not(.on){display:none !important}
+body.newlook #meet-instruments .rl-stages span.on{width:auto !important;height:auto !important;background:none !important;border-radius:0 !important;font:800 15px var(--nl-body) !important;letter-spacing:.2em;text-transform:uppercase;color:var(--nl-amber) !important;overflow:visible}
+body.newlook #meet-instruments .rl-stages span.on b{display:inline !important;font:inherit !important;color:inherit !important}
+body.newlook #meet-instruments .rl-stages::after{content:"\00B7  " attr(data-nl);font:800 15px var(--nl-body);letter-spacing:.2em;text-transform:uppercase;color:var(--nl-soft)}
+body.newlook #meet-instruments .rl-fig{background:rgba(12,16,44,.6) !important;border:1px solid var(--nl-line) !important}
+body.newlook #meet-instruments .rl-fig img{border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.6)}
+body.newlook #meet-instruments .rl-fig p,body.newlook #meet-instruments .rl-fig figcaption,body.newlook #meet-instruments .rl-fig small{color:var(--nl-soft) !important}
+/* where to look: a ring of light and a short caption, no label */
+body.newlook .rl-cue,body.newlook .c1-lookcue{background:transparent !important;border:0 !important;display:flex !important;align-items:center;gap:12px;padding:14px 18px 6px !important}
+body.newlook .rl-cue b,body.newlook .c1-lookcue b{flex:none;width:18px !important;height:18px !important;padding:0 !important;font-size:0 !important;border-radius:50% !important;background:transparent !important;border:3px solid var(--nl-amber) !important;box-shadow:0 0 0 6px rgba(242,184,75,.22),0 0 18px rgba(242,184,75,.7);animation:nl-glow 2.4s ease-in-out infinite;transform:none !important}
+body.newlook .rl-cue span,body.newlook .c1-lookcue{font:800 19px/1.25 var(--nl-display) !important}
+body.newlook #meet-instruments .rl-cue span{color:#fff !important}
+/* all together: every step on one page, arriving one at a time */
+body.newlook .nl-all{margin-top:14px;height:50px;padding:0 22px;border-radius:999px !important;border:1px solid rgba(242,184,75,.6) !important;background:rgba(242,184,75,.14) !important;color:var(--nl-amber) !important;font:800 16px var(--nl-body) !important;cursor:pointer;transform:none !important;text-transform:none !important}
+body.newlook .nl-sum{position:fixed;left:0;right:0;top:0;bottom:56px;z-index:15;padding:clamp(24px,5vh,54px) clamp(24px,6vw,72px);overflow:auto;background:linear-gradient(180deg,rgba(7,10,28,.9),rgba(7,10,28,.97)),url(__SKY__) center/cover no-repeat}
+body.newlook .nl-sum .nl-eye{margin:0 0 10px;font:800 16px var(--nl-body);letter-spacing:.2em;text-transform:uppercase;color:var(--nl-amber)}
+body.newlook .nl-sum h2{margin:0 0 22px;font:800 clamp(30px,4.6vw,52px)/1.05 var(--nl-display);letter-spacing:-.02em;color:#fff;text-transform:none}
+body.newlook .nl-sum ol{list-style:none;margin:0;padding:0;display:grid;gap:12px;max-width:900px;counter-reset:nls}
+body.newlook .nl-sum li{counter-increment:nls;display:flex;align-items:center;gap:16px;padding:14px 20px;border-radius:20px;background:rgba(12,16,44,.84);border:1px solid var(--nl-line);font:700 clamp(18px,2.2vw,24px)/1.3 var(--nl-body);color:#fff;animation:nl-rise .7s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(.35s + var(--i) * .55s)}
+body.newlook .nl-sum li::before{content:counter(nls);flex:none;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(238,241,248,.12);font:800 18px var(--nl-display);color:var(--nl-soft)}
+body.newlook .nl-sum li.idea{border-color:rgba(242,184,75,.6);background:rgba(242,184,75,.12);font-family:var(--nl-display);font-weight:800}
+body.newlook .nl-sum li.idea::before{background:var(--nl-amber);color:var(--nl-on)}
+body.newlook .nl-sum .nl-close{margin-top:22px;height:56px;padding:0 28px}
+body.newlook #meet-instruments .rl-svgwrap{display:grid;place-items:center}
+body.newlook #meet-instruments .rl-fig img{height:54vh !important;width:auto !important;max-width:100% !important;max-height:none !important}
+/* ===== Pictures and drawings: a photo stands on the night sky, a drawing keeps a light card it can be read on ===== */
+body.newlook .rl-fig,body.newlook #meet-instruments .rl-fig{background:#FBF6EA !important;border:0 !important}
+body.newlook .rl-fig p,body.newlook .rl-fig figcaption,body.newlook #meet-instruments .rl-fig p{color:#15151B !important}
+body.newlook .rl-fig .rl-cue span,body.newlook #meet-instruments .rl-cue span{color:#15151B !important}
+body.newlook .rl-fig:has(svg image),body.newlook #meet-instruments .rl-fig:has(svg image){background:transparent !important;box-shadow:none !important;border:0 !important;overflow:visible !important;display:flex !important;flex-direction:column-reverse;justify-content:center;align-items:center;gap:10px}
+body.newlook .rl-fig:has(svg image) .rl-svgwrap{width:100%;display:grid;place-items:center}
+body.newlook .rl-fig:has(svg image) svg.rl-svg{width:100% !important;height:min(60vh,520px) !important;max-height:none !important;filter:drop-shadow(0 24px 50px rgba(0,0,0,.65))}
+body.newlook .rl-fig:has(svg image) .rl-cue{padding:0 !important;justify-content:center}
+body.newlook .rl-fig:has(svg image) .rl-cue span,body.newlook #meet-instruments .rl-fig:has(svg image) .rl-cue span{color:#fff !important;font-size:21px !important}
+body.newlook .rl-fig:has(svg image) .stg-credit{fill:#C6CDE6 !important}
+/* ===== All together, second design: the picture, the big idea, then each thing they worked out ===== */
+body.newlook .nl-sum{display:flex;flex-direction:column;gap:clamp(12px,2.2vh,20px);padding:clamp(20px,4vh,40px) clamp(24px,5vw,60px)}
+body.newlook .nl-sumhead{display:flex;align-items:flex-end;justify-content:space-between;gap:20px}
+body.newlook .nl-sum h2{margin:0 !important;font-size:clamp(24px,3.2vw,36px) !important;color:var(--nl-soft) !important}
+body.newlook .nl-sum .nl-close{margin:0 !important;flex:none;height:50px !important}
+body.newlook .nl-hero{margin:0;padding:clamp(16px,3vh,26px) clamp(20px,3vw,34px);border-radius:26px;background:linear-gradient(100deg,rgba(242,184,75,.2),rgba(142,151,255,.14));border:1px solid rgba(242,184,75,.55);font:800 clamp(26px,3.9vw,46px)/1.12 var(--nl-display);letter-spacing:-.02em;color:#fff;animation:nl-bloom .9s .15s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .nl-hero b{color:var(--nl-amber)}
+body.newlook .nl-split{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,52fr) minmax(0,48fr);gap:clamp(14px,2.4vw,26px);align-items:center}
+body.newlook .nl-vis{border-radius:22px;background:#FBF6EA;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;animation:nl-bloom .9s .3s cubic-bezier(.16,.84,.24,1) backwards}
+body.newlook .nl-vis svg{display:block;width:100% !important;height:auto !important;max-height:46vh !important;filter:none !important}
+body.newlook .nl-vis.photo{background:transparent;box-shadow:none;padding:0}
+body.newlook .nl-vis.photo svg{max-height:34vh !important;filter:drop-shadow(0 16px 30px rgba(0,0,0,.6)) !important}
+body.newlook .nl-sum ol{list-style:none;margin:0;padding:0;max-width:none;counter-reset:none}
+body.newlook .nl-sum .nl-facts{display:grid;gap:12px;align-content:center}
+body.newlook .nl-sum .nl-facts li,body.newlook .nl-sum .nl-gal p{font:700 clamp(18px,2.1vw,24px)/1.3 var(--nl-body);color:#fff}
+body.newlook .nl-sum .nl-facts li{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:18px;background:rgba(12,16,44,.84);border:1px solid var(--nl-line);animation:nl-rise .7s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(.4s + var(--i) * .5s)}
+body.newlook .nl-sum .nl-facts li::before{content:"\2713";counter-increment:none;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(143,214,176,.2);color:#8FD6B0;font:800 18px var(--nl-body)}
+body.newlook .nl-sum .nl-gal{flex:1;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(12px,2vw,20px);align-items:stretch}
+body.newlook .nl-sum .nl-gal li{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:12px;padding:16px;border-radius:24px;background:rgba(12,16,44,.84);border:1px solid var(--nl-line);text-align:center;animation:nl-bloom .8s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(.3s + var(--i) * .55s)}
+body.newlook .nl-sum .nl-gal li::before{display:none !important}
+body.newlook .nl-sum .nl-gal .nl-vis{width:100%;animation:none}
+body.newlook .nl-sum .nl-gal p{margin:0}
+body.newlook .nl-vis.photo svg{height:36vh !important;max-height:none !important}
+body.newlook .nl-sum .nl-gal li{justify-content:center}
+/* ===== Alignment: the picture and the working card line up with each other ===== */
+body.newlook .rl-lab{align-items:stretch !important}
+body.newlook .rl-lab > .rl-fig,body.newlook .rl-lab > .rl-card{align-self:stretch !important;margin-top:0 !important;margin-bottom:0 !important}
+body.newlook .rl-lab:has(.rl-fig svg image){align-items:center !important}
+body.newlook .rl-lab:has(.rl-fig svg image) > .rl-fig,body.newlook .rl-lab:has(.rl-fig svg image) > .rl-card{align-self:center !important}
+body.newlook .rl-lab > .rl-fig:not(:has(svg image)){display:flex !important;flex-direction:column}
+body.newlook .rl-lab > .rl-fig:not(:has(svg image)) .rl-svgwrap{flex:1;display:grid;align-items:center}
+/* ===== Photo captions: tight under the photo, or pinned to the part they describe ===== */
+body.newlook .rl-fig:has(svg image){position:relative;gap:14px !important}
+body.newlook .rl-fig:has(svg image) svg.rl-svg{height:auto !important;max-height:62vh !important}
+body.newlook .rl-fig:has(svg image) .rl-cue{background:rgba(7,10,28,.82) !important;border:1px solid var(--nl-line) !important;border-radius:999px !important;padding:8px 18px !important;width:auto !important;align-self:center}
+body.newlook .rl-fig:has(svg image) .rl-cue.nl-callout{position:absolute !important;transform:translateX(-50%);margin:0 !important;white-space:nowrap;z-index:3;border:2px solid var(--nl-amber) !important;background:rgba(7,10,28,.94) !important;box-shadow:0 10px 30px rgba(0,0,0,.6),0 0 24px rgba(242,184,75,.35)}
+body.newlook .rl-fig:has(svg image) .rl-cue.nl-callout b{display:none !important}
+body.newlook .rl-fig:has(svg image) .rl-cue.nl-callout::before{content:"";position:absolute;left:calc(50% + var(--nl-stem,0px));top:-18px;width:3px;height:18px;margin-left:-1.5px;background:var(--nl-amber);border-radius:2px}
+body.newlook .rl-fig:has(svg image) .rl-cue.nl-callout span{font-size:19px !important}
+/* ===== Instrument Arcade (page 9): night glass panels with light words, no white boxes ===== */
+body.newlook .arcade p,body.newlook .arcade > div > p{color:var(--nl-ink) !important}
+body.newlook .arcade-title{font:800 28px/1 var(--nl-display) !important;color:#fff !important;text-transform:none !important;letter-spacing:-.01em}
+body.newlook .arcade-sub{color:var(--nl-soft) !important;font:600 16px var(--nl-body) !important}
+body.newlook .arcade-score{background:rgba(238,241,248,.08) !important;border:1px solid var(--nl-line) !important;border-radius:16px !important;box-shadow:none !important;transform:none !important}
+body.newlook .arcade-score *{color:var(--nl-soft) !important;font-family:var(--nl-body) !important}
+body.newlook .arcade-score b{color:#fff !important;font:800 24px var(--nl-display) !important}
+body.newlook .arcade-bar{background:rgba(238,241,248,.16) !important;border:0 !important;border-radius:999px !important;overflow:hidden}
+body.newlook .arcade-bar i{background:linear-gradient(90deg,#8E97FF,#F2B84B) !important}
+body.newlook .arcade-bar u{background:#fff !important}
+body.newlook .arcade-object{background:rgba(242,184,75,.12) !important;border:2px solid rgba(242,184,75,.6) !important;border-radius:24px !important;box-shadow:none !important;transform:none !important}
+body.newlook .arcade-object *{color:#fff !important;font-family:var(--nl-display) !important}
+body.newlook .arcade-object > :first-child{color:var(--nl-amber) !important;font-family:var(--nl-body) !important}
+body.newlook .arcade-tools button{border-radius:18px !important;transform:none !important;box-shadow:none !important;font-family:var(--nl-body) !important}
+body.newlook .arcade-tools button:not(.right):not(.wrong):not(.ok):not(.bad):not(.correct):not(.good):not(.hit):not(.miss){background:rgba(238,241,248,.06) !important;color:#fff !important;border:2px solid rgba(238,241,248,.25) !important}
+body.newlook .arcade-tools button:not(.right):not(.wrong):not(.ok):not(.bad):not(.correct):not(.good):not(.hit):not(.miss) *{color:#fff !important}
+body.newlook .arcade-tools button:not(.right):not(.wrong):not(.ok):not(.bad):not(.correct):not(.good):not(.hit):not(.miss) small{color:var(--nl-soft) !important}
+body.newlook .arcade .actions button{border-radius:999px !important;transform:none !important;text-transform:none !important;background:rgba(238,241,248,.08) !important;color:#fff !important;border:1px solid var(--nl-line) !important;font:800 15px var(--nl-body) !important;box-shadow:none !important}
+body.newlook .c1-takeaway{background:rgba(242,184,75,.12) !important;border:1px solid rgba(242,184,75,.5) !important;border-radius:18px !important;box-shadow:none !important}
+body.newlook .c1-takeaway *{color:#fff !important}
+body.newlook .arcade::before,body.newlook .arcade-head::before,body.newlook .arcade-round::before{color:var(--nl-soft) !important;font-family:var(--nl-body) !important}
+body.newlook .arcade-head{border-color:var(--nl-line) !important}
+/* last leftovers of the old style, found by checks.js */
+body.newlook .wb-title{font:800 14px var(--nl-body) !important;letter-spacing:.16em !important;text-transform:uppercase !important;font-style:normal !important}
+body.newlook .rl-hint{background:transparent !important;border-color:rgba(242,184,75,.6) !important;color:var(--nl-amber) !important;box-shadow:none !important;border-radius:999px !important;font-family:var(--nl-body) !important}
+/* ===== No "Who are you?" box (18 Nov). It shows only when the deck requires sign-in ===== */
+body.newlook:not(.nl-showbox) .lbx,body.newlook:not(.nl-showbox) div:has(> .lbx){visibility:hidden !important}
+/* 23 Nov: no guest notice. Opened from a folder (the teacher presenting), the cover has no sign-in line. */
+html.nl-local.nl-guest-on body.newlook .lbx-who{display:none !important}
+/* 6 Dec 2026: no sign-in line on the cover, ever. Students arrive signed in from the student hub; the sign-in box still opens over the lesson when a live lesson requires it */
+body.newlook .lbx-who{display:none !important}
+body.newlook.nl-showbox .lbx{border-radius:26px !important;box-shadow:0 30px 80px rgba(0,0,0,.6) !important;border:0 !important}
+/* ===== Polish pass, 18 Nov 2026: composition, fit, and the last old controls ===== */
+/* a short slide sits in the middle of the screen, not at the top with an empty lower half */
+body.newlook .slide:not([hidden]):not(#welcome):not(#mode-investigate){display:flex !important;flex-direction:column;justify-content:center;min-height:calc(100vh - 124px);box-sizing:border-box}
+/* every lab and concept slide fits one iPad screen */
+body.newlook .slide:not(#welcome) h1{font-size:clamp(28px,3.7vw,42px) !important;margin:4px 0 12px !important}
+body.newlook .rl-fig:not(:has(svg image)) svg.rl-svg{max-height:43vh !important;width:auto !important;max-width:100% !important;margin:0 auto;display:block}
+body.newlook .rl-card{padding:18px 20px !important}
+body.newlook .rl-card .stg-p{margin:2px 0 6px !important;font-size:16px !important;line-height:1.35 !important}
+body.newlook .stg-name{margin:6px 0 10px !important;font-size:clamp(20px,2.3vw,25px) !important}
+body.newlook .rl-card .rl-q{font-size:clamp(20px,2.3vw,25px) !important;margin:6px 0 8px !important}
+body.newlook .rl-opts{gap:8px !important}
+body.newlook .rl-opts button{min-height:46px;padding:6px 16px !important}
+body.newlook .rl-stages{margin-bottom:8px !important}
+/* investigation steps: quiet dots, like every other slide */
+body.newlook .invest-progress{gap:9px !important;align-items:center;margin-bottom:10px !important}
+body.newlook .invest-progress button{width:10px !important;height:10px !important;min-width:0 !important;min-height:0 !important;padding:0 !important;border-radius:50% !important;font-size:0 !important;background:rgba(238,241,248,.3) !important;border:0 !important;overflow:hidden}
+body.newlook .invest-progress button.selected{width:34px !important;border-radius:5px !important;background:var(--nl-amber) !important}
+body.newlook .invest-progress button.c1-step-done{background:#8FD6B0 !important}
+/* the live model's own controls: rounded, readable, amber when chosen */
+body.newlook .lab-model button{border-radius:12px !important;font:800 15px/1.15 var(--nl-body) !important;min-height:46px;border:2px solid #12163A !important;transform:none !important;box-shadow:none !important;text-transform:none !important}
+body.newlook .lab-model button[aria-pressed="true"],body.newlook .lab-model button.selected,body.newlook .lab-model button.on,body.newlook .lab-model button.active,body.newlook .lab-model button.nl-sel{background:#12163A !important;color:var(--nl-amber) !important;border-color:#12163A !important}
+body.newlook .lab-model label,body.newlook .lab-model output,body.newlook .lab-model b{font-family:var(--nl-body) !important}
+body.newlook .lab-model input[type=range],body.newlook .rl-fig input[type=range]{accent-color:#12163A}
+/* whiteboard: the same light card as the drawings, with rounded tools */
+body.newlook .wb-panel{background:#FBF6EA !important}
+body.newlook .wb-panel button{border-radius:999px !important;border:1.5px solid #12163A !important;background:#fff !important;color:#12163A !important;font:700 14px var(--nl-body) !important;box-shadow:none !important;transform:none !important;min-height:40px;text-transform:none !important}
+body.newlook .wb-panel canvas{border-radius:14px !important;border:1.5px solid rgba(18,22,58,.35) !important}
+/* the exit ticket and the game are large enough to read from a desk */
+body.newlook .quiz.paper{zoom:1.22}
+body.newlook .arcade.paper{zoom:1.1}
+html body.newlook .c1-simux .c1-seg button[aria-pressed="true"],html body.newlook .c1-seg button[aria-pressed="true"]{background:#12163A !important;color:#F2B84B !important;border-color:#12163A !important}
+html body.newlook .c1-simux .c1-seg button[aria-pressed="true"] *{color:#F2B84B !important}
+html body.newlook .c1-simux .c1-seg button,html body.newlook .c1-seg button{font-size:15px !important;line-height:1.15 !important;border-radius:12px !important;min-height:46px}
+/* ===== The label and the heading sit at the same height on every slide (18 Nov). Only the content below is centred ===== */
+body.newlook .slide:not([hidden]):not(#welcome):not(#mode-investigate){justify-content:flex-start !important;padding-top:26px !important}
+body.newlook .slide:not(#welcome):not(#mode-investigate) > .slide-meta{margin-top:0 !important;min-height:22px}
+body.newlook .slide:not(#welcome):not(#mode-investigate) > h1 + *{margin-top:clamp(14px,2.6vh,28px) !important}
+body.newlook .slide:not(#welcome):not(#mode-investigate) > :last-child{margin-bottom:auto !important}
+/* 18 Nov: no empty band between the heading and the content. The content starts just under the heading and grows to fill the screen */
+/* ===== Spotlight layout for lab and question slides (chosen 18 Nov, option C). The model is lit and large, the question floats over its edge ===== */
+/* a wide model (a ruler): model across the top, the question floats over its lower edge */
+body.newlook .rl-lab.nl-wide{display:grid !important;grid-template-columns:minmax(0,1fr) !important;gap:0 !important;justify-items:center;align-items:start !important;position:relative}
+body.newlook .rl-lab.nl-wide > .rl-fig{align-self:start !important;width:min(100%,1120px) !important;border-radius:30px !important;padding-bottom:34px !important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 120px 30px rgba(255,236,190,.3),0 40px 90px rgba(0,0,0,.7) !important}
+body.newlook .rl-lab.nl-wide > .rl-fig svg.rl-svg{max-height:calc(100vh - 470px) !important;width:100% !important;height:auto !important}
+body.newlook .rl-lab.nl-wide > .rl-card{align-self:start !important;width:min(88%,880px) !important;margin-top:-30px !important;text-align:center}
+body.newlook .rl-lab.nl-wide .rl-stages{justify-content:center}
+body.newlook .rl-lab.nl-wide .rl-card input{margin:0 auto}
+body.newlook .rl-lab.nl-wide .rl-opts{display:grid !important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px !important}
+/* a tall model (two rulers with enlarged views, a chart): the drawing fills its lit card, the question floats over its right edge */
+body.newlook .rl-lab.nl-tall{display:grid !important;grid-template-columns:minmax(0,61fr) minmax(0,39fr) !important;gap:0 !important;align-items:center !important;position:relative}
+body.newlook .rl-lab.nl-tall > .rl-fig{align-self:center !important;border-radius:30px !important;box-shadow:0 0 0 1px rgba(255,255,255,.6),0 0 120px 30px rgba(255,236,190,.3),0 40px 90px rgba(0,0,0,.7) !important;padding:0 26px 10px 0 !important}
+body.newlook .rl-lab.nl-tall > .rl-fig svg.rl-svg{max-height:56vh !important;width:100% !important;height:auto !important}
+body.newlook .rl-lab.nl-tall > .rl-card{align-self:center !important;margin:0 0 0 -30px !important}
+/* the floating question card, both shapes */
+body.newlook .rl-lab.nl-wide > .rl-card,body.newlook .rl-lab.nl-tall > .rl-card{position:relative;z-index:2;background:rgba(10,13,38,.96) !important;border:1px solid rgba(242,184,75,.45) !important;border-radius:28px !important;box-shadow:0 30px 80px rgba(0,0,0,.75),0 -1px 0 rgba(242,184,75,.5) !important;padding:20px 24px !important}
+body.newlook .rl-lab.nl-wide .rl-card .stg-p{display:none !important}
+body.newlook .rl-lab.nl-wide .rl-card > .rl-q,body.newlook .rl-lab.nl-tall .rl-card > .rl-q{font-size:clamp(22px,2.7vw,30px) !important}
+body.newlook .rl-lab.nl-wide .rl-fb,body.newlook .rl-lab.nl-tall .rl-fb{text-align:left}
+body.newlook .rl-lab.nl-tall > .rl-card{padding:16px 20px !important}
+body.newlook .rl-lab.nl-tall .rl-card > .rl-q{font-size:clamp(20px,2.4vw,26px) !important;margin:4px 0 8px !important}
+body.newlook .rl-lab.nl-tall .rl-opts button{min-height:42px;padding:4px 14px !important}
+body.newlook .rl-lab.nl-tall .stg-name{font-size:clamp(19px,2.1vw,23px) !important;margin:4px 0 8px !important}
+
+body.newlook .rl-lab.nl-wide .rl-nav{justify-content:center !important}
+body.newlook .slide:not(#welcome):not(#mode-investigate) > h1 + .paper{margin-top:0 !important}
+body.newlook .l-story-dots i{transform:none !important;border-radius:999px !important;width:9px !important;height:9px !important;background:rgba(255,255,255,.28) !important;border:0 !important}
+body.newlook .l-story-dots i.on{width:26px !important;background:rgba(255,255,255,.9) !important}
+body.newlook .rl-lab.nl-wide .rl-act{display:flex !important;justify-content:center !important;align-items:center;gap:16px}
+
+/* ===== A photo slide (18 Nov): the photo fills the height under the heading and sits beside the question as one centred pair. No empty band above, no empty half ===== */
+body.newlook .rl-lab.nl-photo{display:grid !important;grid-template-columns:auto minmax(320px,min(38vw,520px)) !important;justify-content:center !important;column-gap:clamp(28px,4vw,64px) !important;align-items:center !important}
+body.newlook .rl-lab.nl-photo > .rl-fig{width:auto !important;justify-content:center !important;padding:0 !important;margin:0 !important}
+body.newlook .rl-lab.nl-photo > .rl-fig .rl-svgwrap{width:auto !important}
+/* 6 Dec 2026: on screens taller than 768 (iPad Air 1180 x 820) the heading sits lower and a two-line photo cue needs room, so the photo gives back up to 80 px */
+body.newlook .rl-lab.nl-photo > .rl-fig svg.rl-svg{aspect-ratio:var(--nlar,1) !important;height:min(calc(100vh - 395px - clamp(0px, (100vh - 768px) * 1.4, 80px)),calc((min(100vw,1360px) - min(38vw,520px) - 150px) / var(--nlar,1))) !important;width:auto !important;max-width:none !important;max-height:none !important}
+body.newlook .rl-lab.nl-photo > .rl-card{margin:0 !important}
+body.newlook .rl-fig .nl-credit{font:600 12px var(--nl-body);color:#AEB6D6;text-align:center;margin-top:-4px}
+body.newlook .question-pager::before{color:#C6CDE6 !important;border-bottom-color:rgba(255,255,255,.18) !important;font-size:16px !important}
+body.newlook .rl-nav button:not(.primary){color:#C9D0E6 !important}
+body.newlook .c1-play{width:92px !important;height:92px !important;border-radius:50% !important;transform:translate(-50%,-50%) !important;background:rgba(7,10,28,.72) !important;border:2px solid rgba(255,255,255,.85) !important;box-shadow:0 12px 40px rgba(0,0,0,.5) !important;backdrop-filter:blur(4px)}
+body.newlook .c1-play::after{left:36px !important;top:28px !important;border-width:18px 0 18px 28px !important}
+body.newlook .c1-video-poster:hover .c1-play{background:rgba(7,10,28,.9) !important;transform:translate(-50%,-50%) scale(1.06) !important}
+
+/* ===== Story slide, Title sequence look (18 Nov 2026, Round 3 of the Cinematic Drafts canvas) =====
+   A big picture fills the slide behind huge words. The words rise out of masks one at a time, like film titles.
+   The camera moves between beats: the picture pushes in, shifts or crossfades instead of jumping. Engine untouched. */
+body.newlook #mode-investigate.ts{padding:0 !important;overflow:hidden;background:#04050E !important}
+body.newlook #mode-investigate.ts > .slide-meta,body.newlook #mode-investigate.ts > h1,body.newlook #mode-investigate.ts > .bridge{display:none !important}
+body.newlook #mode-investigate.ts .l-story-stage{position:absolute !important;inset:0 !important;display:block !important;margin:0 !important;max-width:none !important;max-height:none !important;min-height:0 !important;width:auto !important;height:auto !important;transform:none !important;clip-path:none !important;aspect-ratio:auto !important}
+body.newlook #mode-investigate.ts .l-story-stage::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;opacity:.09;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body.newlook #mode-investigate.ts .l-story-pics{position:absolute !important;inset:0 !important;width:auto !important;height:auto !important;max-width:none !important;max-height:none !important;margin:0 !important;border:0 !important;border-radius:0 !important;background:#04050E !important;transform:none !important;clip-path:none !important;aspect-ratio:auto !important;overflow:hidden}
+body.newlook #mode-investigate.ts .l-story-pics::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(4,5,14,.45) 0%,rgba(4,5,14,0) 20%,rgba(4,5,14,.35) 46%,rgba(4,5,14,.95) 84%) !important;display:block !important}
+body.newlook #mode-investigate.ts .l-pic{position:absolute !important;inset:0 !important;display:block !important;margin:0 !important;padding:0 !important;width:auto !important;height:auto !important;max-width:none !important;max-height:none !important;opacity:0;visibility:hidden;transform:scale(1.14);transform-origin:50% 50%;
+ transition:opacity 1.1s ease,transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.4s ease,visibility 0s linear 1.1s;animation:none !important;clip-path:none !important;aspect-ratio:auto !important}
+body.newlook #mode-investigate.ts .l-pic.on{opacity:1;visibility:visible;transform:scale(1.02);transition:opacity 1.1s ease,transform 2.4s cubic-bezier(.2,.7,.2,1),filter 1.4s ease,visibility 0s}
+body.newlook #mode-investigate.ts .l-pic > img{width:100% !important;height:100% !important;max-width:none !important;max-height:none !important;object-fit:cover !important;border-radius:0 !important;border:0 !important;box-shadow:none !important;aspect-ratio:auto !important;clip-path:none !important}
+body.newlook #mode-investigate.ts .l-pic[data-pic="hst"] > img{object-position:56% 42% !important;animation:nl-ts-drift 26s ease-in-out infinite alternate}
+@keyframes nl-ts-drift{from{transform:scale(1)}to{transform:scale(1.06)}}
+/* the camera, beat by beat */
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="0"]:not([hidden])) .l-pic[data-pic="hst"]{transform-origin:56% 46%;transform:scale(1.02)}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="4"]:not([hidden])) .l-pic[data-pic="hst"]{transform-origin:48% 66%;transform:scale(1.42);filter:brightness(.8)}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="1"]:not([hidden])) .l-pic[data-pic="before"]{transform-origin:50% 45%;transform:scale(1.0)}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="2"]:not([hidden])) .l-pic[data-pic="before"]{transform-origin:30% 40%;transform:scale(1.28);filter:brightness(.5)}
+/* the hair drawing carries values: it is scaled as a whole, never stretched */
+body.newlook #mode-investigate.ts .l-pic-svg{background:radial-gradient(ellipse 70% 60% at 50% 30%,rgba(60,70,160,.35),rgba(4,5,14,0) 70%)}
+body.newlook #mode-investigate.ts .l-pic-svg svg{position:absolute;left:50%;top:6vh;transform:translateX(-50%);width:min(76vw,800px) !important;height:auto !important;max-height:44vh;max-width:none !important}
+/* before and after: the screen splits in two */
+body.newlook #mode-investigate.ts .l-pic.l-pair{display:flex !important;gap:0 !important;padding:0 !important;flex-direction:row !important}
+body.newlook #mode-investigate.ts .l-pair > div{flex:1 1 50% !important;min-width:0;height:100%;position:relative;aspect-ratio:auto !important;max-height:none !important;overflow:hidden}
+body.newlook #mode-investigate.ts .l-pair > div + div{border-left:2px solid rgba(255,255,255,.75)}
+body.newlook #mode-investigate.ts .l-pair img{width:100% !important;height:100% !important;object-fit:cover !important;border-radius:0 !important;box-shadow:none !important}
+body.newlook #mode-investigate.ts .l-pair span{position:absolute;left:clamp(16px,2.4vw,28px);top:clamp(52px,8vh,64px);padding:0 !important;background:none !important;border:0 !important;font:800 15px var(--nl-body) !important;letter-spacing:.28em;text-transform:uppercase;color:#fff !important;text-shadow:0 2px 12px rgba(0,0,0,.9);transform:none !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="6"]:not([hidden])) .l-pic.l-pair{transform:scale(1.05);filter:brightness(.38)}
+/* the words */
+body.newlook #mode-investigate.ts .l-story-lines{position:absolute !important;left:clamp(24px,5.5vw,64px) !important;right:clamp(24px,5.5vw,64px) !important;top:auto !important;bottom:clamp(64px,9vh,80px) !important;width:auto !important;height:auto !important;min-height:0 !important;max-width:none !important;margin:0 !important;padding:0 !important;z-index:4;background:none !important;border:0 !important;box-shadow:none !important;transform:none !important;overflow:visible !important;clip-path:none !important}
+body.newlook #mode-investigate.ts .l-beat{position:static !important;margin:0 !important;padding:0 !important;background:none !important;border:0 !important;width:auto !important;max-width:none !important;transform:none !important}
+body.newlook #mode-investigate.ts .l-kicker{display:block !important;margin:0 0 14px !important;padding:0 !important;background:none !important;transform:none !important;font:800 17px var(--nl-body) !important;letter-spacing:.28em !important;text-transform:uppercase;color:#C6CDE6 !important}
+body.newlook #mode-investigate.ts .l-big{margin:0 !important;font:800 clamp(44px,7.6vw,96px)/.98 var(--nl-display) !important;letter-spacing:-.035em !important;color:#fff !important;max-width:14ch;text-shadow:0 4px 40px rgba(0,0,0,.6);transform:none !important}
+body.newlook #mode-investigate.ts .l-big.nl-long{font-size:clamp(34px,5.3vw,66px) !important;line-height:1.02 !important;max-width:21ch;letter-spacing:-.025em !important}
+body.newlook #mode-investigate.ts:has(.l-beat:not([hidden]) .nl-talk) .l-big.nl-long{font-size:clamp(30px,4.3vw,52px) !important}
+body.newlook #mode-investigate.ts .l-sub{margin:16px 0 0 !important;font:700 clamp(19px,2.4vw,27px)/1.35 var(--nl-body) !important;color:#E8EBF8 !important;max-width:44ch;text-shadow:0 2px 14px rgba(0,0,0,.8)}
+body.newlook #mode-investigate.ts .nl-w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+body.newlook #mode-investigate.ts .nl-w > i{display:inline-block;font-style:normal}
+body.newlook #mode-investigate.ts .l-beat:not([hidden]) .nl-w > i{animation:nl-ts-word .9s cubic-bezier(.16,.84,.24,1) backwards;animation-delay:calc(var(--k) * 60ms + .3s)}
+@keyframes nl-ts-word{from{transform:translateY(108%)}to{transform:none}}
+body.newlook #mode-investigate.ts .l-beat:not([hidden]) > .l-kicker{animation:nl-ts-fade .8s ease .1s backwards}
+body.newlook #mode-investigate.ts .l-beat:not([hidden]) > .l-sub,body.newlook #mode-investigate.ts .l-beat:not([hidden]) > .l-talk,body.newlook #mode-investigate.ts .l-beat:not([hidden]) > .l-later,body.newlook #mode-investigate.ts .l-beat:not([hidden]) > button{animation:nl-ts-rise .7s cubic-bezier(.16,.84,.24,1) .9s backwards}
+@keyframes nl-ts-fade{from{opacity:0}to{opacity:1}}
+@keyframes nl-ts-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* talk inside the story: a see-through card, the timer ring in white, amber kept for what to press */
+body.newlook #mode-investigate.ts .l-talk.nl-talk{max-width:640px !important;margin-top:22px !important;background:rgba(10,12,26,.62) !important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid rgba(238,241,248,.18) !important}
+body.newlook #mode-investigate.ts .nl-ring circle + circle{stroke:rgba(221,226,255,.9)}
+body.newlook #mode-investigate.ts .nl-slots label span{border-color:#C6CDE6;color:#C6CDE6}
+body.newlook #mode-investigate.ts .l-later{margin:14px 0 0 !important;color:#C6CDE6 !important;font:700 19px var(--nl-body) !important}
+body.newlook #mode-investigate.ts .l-beat > button{margin-top:18px !important}
+body.newlook #mode-investigate.ts .l-story-dots{position:absolute !important;left:clamp(24px,5.5vw,64px) !important;bottom:30px !important;top:auto !important;z-index:4}
+body.newlook #mode-investigate.ts .l-credit{position:absolute !important;right:18px;bottom:12px;z-index:4;margin:0 !important;font:600 13px var(--nl-body) !important;color:rgba(238,241,248,.7) !important;background:none !important}
+@media (prefers-reduced-motion:reduce){body.newlook #mode-investigate.ts .l-pic,body.newlook #mode-investigate.ts .l-pic > img,body.newlook #mode-investigate.ts .nl-w > i,body.newlook #mode-investigate.ts .l-beat > *{animation:none !important;transition:none !important}}
+body.newlook #mode-investigate.ts .l-pic-svg svg{left:0 !important;right:0 !important;margin:0 auto !important;transform:none !important;display:block}
+body.newlook #mode-investigate.ts .l-hair rect[data-mm="0.0022"]{fill:#8E97FF}
+body.newlook #mode-investigate.ts .l-hair .l-hair-val{fill:#FFFFFF}
+body.newlook #mode-investigate.ts .nl-ring{background:transparent !important}
+body.newlook #mode-investigate.ts .nl-ring b{color:#FFFFFF !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="6"]:not([hidden])) .l-pair span{opacity:0}
+/* the timer's numbers had kept the old teal TALK tag behind them (found by the critic on 18 Nov), on every talk card */
+body.newlook .nl-ring b{background:none !important;clip-path:none !important;transform:none !important;padding:0 !important;box-shadow:none !important;border:0 !important;border-radius:0 !important}
+body.newlook .nl-slots input::placeholder{color:#AEB6D6;opacity:1}
+/* story, after the critic: the shadow is drawn around the whole line, so no box shows where a word mask clips it */
+body.newlook #mode-investigate.ts .l-big{text-shadow:none !important;filter:drop-shadow(0 3px 22px rgba(0,0,0,.6));text-wrap:balance}
+body.newlook #mode-investigate.ts .l-sub{text-wrap:pretty}
+/* the hair drawing in the house typeface, its scale note readable */
+body.newlook #mode-investigate.ts .l-hair text{font-family:var(--nl-body) !important}
+body.newlook #mode-investigate.ts .l-hair .l-hair-note{fill:#C6CDE6 !important;font-style:normal !important}
+/* before and after: labels clear of the guest line, the seam stops above the words */
+body.newlook #mode-investigate.ts .l-pair span{top:76px !important;font-size:18px !important}
+body.newlook #mode-investigate.ts .l-pair > div + div{border-left:0 !important}
+body.newlook #mode-investigate.ts .l-pair > div + div::before{content:"";position:absolute;left:0;top:0;width:2px;height:58%;z-index:1;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,0))}
+/* today's question goes back over the mirror, as in the approved design */
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="6"]:not([hidden])) .l-pic.l-pair{opacity:0 !important;visibility:hidden !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="6"]:not([hidden])) .l-pic[data-pic="hst"]{opacity:1 !important;visibility:visible !important;transform-origin:50% 40%;transform:scale(1.12);filter:brightness(.42)}
+/* one amber thing per beat: an amber "next part" button inside the story, the footer Next quiet while the story runs */
+body.newlook #mode-investigate.ts .l-story-lines .nl-beatnext{position:fixed !important;right:clamp(24px,5.5vw,64px) !important;bottom:76px !important;left:auto !important;top:auto !important;z-index:6;display:inline-flex !important;align-items:center;gap:10px;width:auto !important;min-width:0 !important;max-width:none !important;height:58px !important;margin:0 !important;padding:0 28px !important;border:0 !important;border-radius:999px !important;background:linear-gradient(180deg,#FFD58A,#F2B84B) !important;color:#12163A !important;font:800 21px var(--nl-body) !important;letter-spacing:0 !important;text-transform:none !important;cursor:pointer;box-shadow:0 0 0 7px rgba(242,184,75,.18),0 12px 34px rgba(242,184,75,.45) !important;transform:none !important;animation:nl-ts-rise .7s cubic-bezier(.16,.84,.24,1) 1.1s backwards}
+body.newlook #mode-investigate.ts .l-story-lines .nl-beatnext.quiet{background:rgba(10,12,26,.55) !important;border:1.5px solid rgba(238,241,248,.4) !important;color:#E8EBF8 !important;box-shadow:none !important}
+body.newlook #mode-investigate.ts .l-story-lines .nl-beatnext[hidden]{display:none !important}
+body.newlook #mode-investigate.ts .l-credit{bottom:auto !important;top:64px !important;right:18px !important}
+body.newlook:has(#mode-investigate.ts:not([hidden])) footer.footer .next{background:transparent !important;border:1px solid rgba(238,241,248,.28) !important;color:rgba(238,241,248,.7) !important;box-shadow:none !important}
+/* second critic pass: the button stacks under the words (same place as Start investigating on the last beat) */
+body.newlook #mode-investigate.ts .l-story-lines .nl-beatnext{position:static !important;margin-top:22px !important}
+body.newlook #mode-investigate.ts .l-credit{top:auto !important;bottom:12px !important;right:18px !important}
+body.newlook #mode-investigate.ts .l-sub{max-width:52ch;text-wrap:balance}
+body.newlook #mode-investigate.ts .l-pic-svg svg{margin:0 !important;left:clamp(24px,5.5vw,64px) !important;right:auto !important;max-height:38vh;top:7vh}
+body.newlook #mode-investigate.ts .l-hair .l-hair-note{fill:#E8EBF8 !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="4"]:not([hidden])) .l-pic[data-pic="hst"]{filter:brightness(.6)}
+body.newlook #mode-investigate.ts .l-pair > div + div::before{height:46%}
+body.newlook #mode-investigate.ts .nl-ring i{font-size:13px !important}
+body.newlook #mode-investigate.ts .l-story-lines .nl-beatnext{align-self:flex-start !important;justify-self:start !important;width:fit-content !important;display:inline-flex !important}
+/* ===== Segment transition (18 Nov 2026): the symposium warp jump, arriving in a new galaxy for each part of the lesson =====
+   Cinema bars close in, the stars streak to warp speed, a flash, and the camera falls into a different galaxy while the
+   part number slams down. Plays only when moving forward into the first slide of a part. Tap or any key skips it. */
+#nl-warp{position:fixed;inset:0;z-index:100000;background:#020309;opacity:0;pointer-events:none;transition:opacity .35s ease;overflow:hidden;cursor:pointer}
+#nl-warp.on{opacity:1;pointer-events:auto}
+#nl-warp.out{opacity:0;transition:opacity .7s ease}
+#nl-warp canvas{position:absolute;inset:0;width:100%;height:100%}
+#nl-warp .bar{position:absolute;left:0;right:0;height:11vh;background:#000;z-index:3;transition:transform .45s cubic-bezier(.7,0,.2,1)}
+#nl-warp .bar.t{top:0;transform:translateY(-100%)}#nl-warp .bar.b{bottom:0;transform:translateY(100%)}
+#nl-warp.on .bar{transform:none}#nl-warp.out .bar.t{transform:translateY(-100%)}#nl-warp.out .bar.b{transform:translateY(100%)}
+#nl-warp .flash{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 50% 50%,#fff 0%,rgba(200,210,255,.85) 18%,rgba(120,130,255,0) 60%);opacity:0}
+#nl-warp .flash.go{animation:nl-wflash .7s ease-out forwards}
+@keyframes nl-wflash{0%{opacity:0}12%{opacity:1}100%{opacity:0}}
+#nl-warp .ttl{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:4;text-align:center;color:#fff;pointer-events:none}
+#nl-warp .lab{font:800 clamp(14px,1.6vw,18px) var(--nl-body,'Nunito Sans',sans-serif);letter-spacing:.32em;text-transform:uppercase;color:#C6CDE6;opacity:0}
+#nl-warp .num{font:800 clamp(110px,22vh,220px)/.9 var(--nl-display,'Bricolage Grotesque',sans-serif);letter-spacing:-.04em;color:#fff;text-shadow:0 0 50px rgba(160,170,255,.8),0 0 120px rgba(120,130,255,.5);opacity:0;transform:scale(2.6)}
+#nl-warp .nm{font:800 clamp(40px,8vh,84px)/1 var(--nl-display,'Bricolage Grotesque',sans-serif);letter-spacing:-.03em;margin-top:.12em}
+#nl-warp .nm span{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+#nl-warp .nm i{display:inline-block;font-style:normal;transform:translateY(110%)}
+#nl-warp.ttl-in .lab{opacity:1;transition:opacity .5s ease .25s}
+#nl-warp.ttl-in .num{animation:nl-wslam .55s cubic-bezier(.3,1.4,.5,1) forwards}
+#nl-warp.ttl-in .nm i{transform:none;transition:transform .8s cubic-bezier(.16,.84,.24,1) .35s}
+#nl-warp.shake{animation:nl-wshake .35s linear}
+@keyframes nl-wslam{0%{opacity:0;transform:scale(2.6)}60%{opacity:1;transform:scale(.96)}100%{opacity:1;transform:scale(1)}}
+@keyframes nl-wshake{0%,100%{transform:none}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}}
+#nl-warp .skip{position:absolute;right:20px;bottom:calc(11vh + 14px);z-index:5;font:700 14px var(--nl-body,'Nunito Sans',sans-serif);color:rgba(238,241,248,.55)}
+body.nl-warping .slide *{animation-play-state:paused !important}
+@media (prefers-reduced-motion:reduce){#nl-warp .num,#nl-warp .nm i{animation:none !important;transition:none !important;transform:none !important;opacity:1 !important}}
+
+#nl-warp .ttl::before{content:"";position:absolute;left:50%;top:50%;width:min(80vw,760px);height:min(60vh,460px);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(2,3,9,.62),rgba(2,3,9,0));z-index:-1}
+#nl-warp .lab{text-shadow:0 1px 10px rgba(2,3,9,.95),0 0 24px rgba(2,3,9,.9)}
+/* ===== Story: hold together at every screen shape (18 Nov, after "why does it look so messy") =====
+   Type scales with the smaller of width and height, so short wide screens (1280x720, 1920x1080) do not overflow
+   and big screens do not leave the words stranded. Two beats with a lot on them split into two columns. */
+body.newlook #mode-investigate.ts .l-big{font-size:clamp(40px,min(7.4vw,11vh),132px) !important}
+body.newlook #mode-investigate.ts .l-big.nl-long{font-size:clamp(30px,min(5.2vw,7.4vh),92px) !important}
+body.newlook #mode-investigate.ts:has(.l-beat:not([hidden]) .nl-talk) .l-big.nl-long{font-size:clamp(28px,min(4.2vw,6.2vh),72px) !important}
+body.newlook #mode-investigate.ts .l-sub{font-size:clamp(18px,min(2.3vw,3.4vh),34px) !important}
+body.newlook #mode-investigate.ts .l-kicker{font-size:clamp(15px,min(1.6vw,2.4vh),22px) !important}
+/* the answer beat: the drawing on the left, the words on the right, nothing on top of each other */
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="3"]:not([hidden])) .l-story-lines{left:54% !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-beat="3"]:not([hidden])) .l-big.nl-long{font-size:clamp(28px,min(3.9vw,7vh),80px) !important;max-width:none}
+body.newlook #mode-investigate.ts .l-pic-svg svg{top:50% !important;left:clamp(24px,5.5vw,64px) !important;width:44vw !important;max-width:none !important;max-height:62vh !important;height:auto !important;margin:0 !important;transform:translateY(-58%) !important}
+/* the last beat: the question on the left, the partner card and the button on the right */
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"]:not([hidden]){display:grid !important;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);column-gap:clamp(24px,4vw,64px);align-items:end}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-kicker{grid-column:1;grid-row:1}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-big{grid-column:1;grid-row:2;align-self:end}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-talk,body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-later,body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > button{grid-column:2}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-talk{grid-row:1 / span 2;align-self:end;margin-top:0 !important;max-width:none !important}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-later{grid-row:3}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > button{grid-row:4;justify-self:start}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] .l-big.nl-long{font-size:clamp(28px,min(3.8vw,6.6vh),76px) !important;max-width:none}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] > .l-talk{width:100% !important;min-width:0 !important;box-sizing:border-box !important}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] .nl-slots,body.newlook #mode-investigate.ts .l-beat[data-beat="6"] .nl-slots label{min-width:0 !important;max-width:100% !important}
+body.newlook #mode-investigate.ts .l-beat[data-beat="6"] .nl-slots input{min-width:0 !important;width:100% !important;box-sizing:border-box}
+
+/* ===== Slide changes in the new look (23 Nov 2026). The deck engine still played its Persona motion: a black and teal
+   slanted title card on entering a part, every block sliding in sideways, a slanted slam on separator headings, a skewed
+   "module complete" toast and a black and teal opening logo. All of it now moves like the rest of the new look:
+   things rise and settle, nothing slants, nothing slides sideways. The warp stays the only big move, at the start of a part. ===== */
+body.newlook #fx-wipe,body.newlook #c1-splash-wipe{display:none !important}
+body.newlook .slide.fx-in{--fx-base:60ms !important}
+body.newlook .slide.sx-made.fx-in>*{animation:none !important}
+@keyframes fxUp{from{opacity:0;transform:translateY(20px)}}
+@keyframes fxUpBack{from{opacity:0;transform:translateY(20px)}}
+@keyframes fxSlam{0%{opacity:0;transform:translateY(22px)}}
+@keyframes fxArt{from{opacity:0;transform:scale(.97)}}
+@keyframes fxGood{0%{opacity:0;transform:scale(.97)}60%{opacity:1;transform:scale(1.01)}}
+/* the finished-part toast sits low on the right, above the bottom strip, so it never covers a slide heading (it used to sit over the exit ticket heading) */
+body.newlook #fx-toast{top:auto !important;bottom:calc(var(--nl-foot,64px) + 18px) !important;right:24px !important;background:rgba(18,22,58,.94) !important;color:#EEF1F8 !important;border:1px solid var(--nl-line,rgba(238,241,248,.18)) !important;border-radius:18px !important;box-shadow:0 20px 50px rgba(0,0,0,.45) !important;transform:translateY(14px) !important;opacity:0;visibility:hidden;transition:transform .5s cubic-bezier(.16,.84,.24,1),opacity .4s ease-out,visibility .4s !important}
+body.newlook #fx-toast.on{transform:none !important;opacity:1;visibility:visible}
+body.newlook #fx-toast .fx-star{background:#DDE2FF !important;width:26px !important;height:26px !important}
+body.newlook #fx-toast small{color:var(--nl-soft,#C6CDE6) !important;font:800 12px/1.2 var(--nl-body,'Nunito Sans',sans-serif) !important;letter-spacing:.2em !important}
+body.newlook #fx-toast b{font:700 17px/1.25 var(--nl-body,'Nunito Sans',sans-serif) !important}
+/* the opening logo: night sky, upright Bricolage, a soft fade out */
+body.newlook #c1-splash{background:radial-gradient(ellipse 80% 62% at 50% 42%,#1B2162 0%,#0B0F2E 55%,#070A1C 100%) !important;transition:opacity .45s ease-out}
+body.newlook:has(#c1-splash-wipe.go) #c1-splash{opacity:0}
+body.newlook #c1-splash svg>rect:first-child{fill:transparent}
+body.newlook #c1-splash .c1s-slash,body.newlook #c1-splash .c1s-glint,body.newlook #c1-splash .c1s-sub rect{display:none}
+body.newlook #c1-splash .c1s-ch{font-family:var(--nl-display,'Bricolage Grotesque',sans-serif);font-style:normal;font-weight:800;letter-spacing:-8px;fill:#fff}
+body.newlook #c1-splash .c1s-sub text{font-family:var(--nl-body,'Nunito Sans',sans-serif);font-style:normal;font-weight:800;letter-spacing:5px;fill:#C6CDE6}
+body.newlook #c1-splash .c1s-brand text{font-family:var(--nl-body,'Nunito Sans',sans-serif);fill:rgba(198,205,230,.7)}
+body.newlook #c1-splash .c1s-bar{fill:#DDE2FF}
+body.newlook #c1-splash .c1s-bar-bg{fill:rgba(238,241,248,.16)}
+body.newlook #c1-splash .c1s-skip{font:700 13px/1 var(--nl-body,'Nunito Sans',sans-serif);color:rgba(198,205,230,.7)}
+@keyframes c1sCh{0%{opacity:0;transform:translateY(26px)}24%{opacity:1;transform:none}}
+@keyframes c1sSub{from{opacity:0;transform:translateY(14px)}}
+/* ===== end of slide changes ===== */
+
+/* ===== One thing per click, for the teacher (23 Nov 2026): a piece that waits for its click, and the way it comes in ===== */
+body.newlook .nl-wait{opacity:0 !important;visibility:hidden !important;transform:translateY(14px) !important;transition:none !important;animation:none !important}
+body.newlook .nl-in{transition:opacity .5s ease-out,transform .5s cubic-bezier(.16,.84,.24,1),visibility 0s !important}
+html.sx-on body.newlook .nl-wait{opacity:1 !important;visibility:visible !important;transform:none !important}
+/* ===== Choose cues (25 Nov 2026): a short pill with a tapping hand sitting on the top edge of anything a student must tap.
+   It takes no space, so no slide grows. Never amber. ===== */
+body.newlook .nl-pick{position:absolute !important;top:0 !important;right:14px;left:auto;z-index:3;transform:translateY(-72%);display:flex !important;align-items:center;gap:6px;width:max-content !important;max-width:none !important;min-height:0 !important;height:auto !important;margin:0 !important;padding:2px 12px 2px 6px !important;border-radius:999px;background:#1B2150 !important;border:1.5px solid rgba(255,255,255,.75) !important;color:#FFFFFF !important;font:800 14px/1.25 var(--nl-body,"Nunito Sans",sans-serif) !important;letter-spacing:.01em;box-shadow:0 4px 14px rgba(0,0,0,.35) !important;transition:opacity .35s ease,visibility 0s linear .35s;pointer-events:none;white-space:nowrap}
+body.newlook .nl-pick span{color:inherit !important}
+body.newlook .nl-pick svg{width:18px !important;height:18px !important;min-width:0 !important;max-width:none !important;margin:0 !important;flex:none;animation:nl-pick-tap 1.1s ease-in-out .4s 3 backwards}
+body.newlook .nl-pick.nl-pick-c{right:auto;left:50%;transform:translate(-50%,-72%)}
+body.newlook .nl-pick.nl-pick-ink{background:#FFFFFF !important;border-color:#12163A !important;color:#12163A !important}
+body.newlook .nl-pick.done{opacity:0;visibility:hidden}
+@keyframes nl-pick-tap{0%{transform:translateY(0)}35%{transform:translateY(3px) scale(.92)}60%{transform:translateY(0)}}
+body.newlook .nl-pick-wait > button,body.newlook .nl-pick-wait > label,body.newlook .nl-pick-wait > .en-bin{animation:nl-pick-ring 1.6s ease-in-out .6s 3 backwards}
+@keyframes nl-pick-ring{0%{box-shadow:0 0 0 0 rgba(255,255,255,0)}45%{box-shadow:0 0 0 4px rgba(255,255,255,.45)}}
+@media (prefers-reduced-motion:reduce){body.newlook .nl-pick svg,body.newlook .nl-pick-wait > *{animation:none !important}}
+body.newlook .en-sort.all .nl-pick{display:none !important}
+body.newlook .nl-pick-host{margin-top:14px !important}
+/* One amber thing per state (26 Nov 2026, from the K326 Lesson 1 review).
+   1. The current question in a pager or a quiz is a white chip with navy ink, like the current story dot. Amber stays for the next press.
+   2. The footer Next is quiet while the slide's own work is still the next press: a starter pager with questions not yet submitted,
+      an exit ticket not yet marked, a sorter with cards left, a points game not yet over. It still works when pressed.
+      These were written per deck with the Energy ids (#en-sorter, #en-patent), so a deck that copied energy.css kept an amber Next on its own sorters and game. */
+body.newlook .pager-nav button.selected,body.newlook .quiz-nav button.selected{background:#FFFFFF !important;color:#12163A !important;border-color:#FFFFFF !important}
+body.newlook .pager-nav button.done:not(.selected),body.newlook .quiz-nav button.done:not(.selected){background:rgba(238,241,248,.2) !important;border-color:rgba(238,241,248,.45) !important}
+body.newlook:has(main section.slide:not([hidden]) .question-pager .pager-nav button:not(.done)) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .quiz.paper:not(.xt-marked)) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .en-sort:not(.all)) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .po:not(.over)) footer.footer .next{background:transparent !important;background-image:none !important;color:rgba(238,241,248,.72) !important;border:1px solid rgba(238,241,248,.3) !important;box-shadow:none !important;animation:none !important}
+/* the cover's Start button is the next press, so the footer Next is quiet there too (26 Nov 2026) */
+body.newlook:has(main section.slide:not([hidden]) .rd-hero-actions .primary) footer.footer .next{background:transparent !important;background-image:none !important;color:rgba(238,241,248,.72) !important;border:1px solid rgba(238,241,248,.3) !important;box-shadow:none !important;animation:none !important}
+/* The working card after an answer (26 Nov 2026, from the K326 Lesson 1 review).
+   1. A model answer was white text on the engine's cream box, so no one could read it. It is a quiet glass panel now, with a small label.
+   2. "See it all together" sits in the row of the step buttons instead of a row of its own, and is a calm glass pill, not a second amber thing.
+      As a row of its own it made a full card taller still, and it was a second amber thing beside the amber Next step button.
+   3. The footer Next is quiet on every slide whose own card, sorter or game carries the next press, before and after the answer. */
+body.newlook .rl-card .rl-model{background:rgba(238,241,248,.08) !important;color:#EEF1F8 !important;border:0 !important;border-left:3px solid rgba(143,214,176,.75) !important;border-radius:12px !important;font-weight:600 !important;padding:10px 14px !important}
+body.newlook .rl-card .rl-model::before{content:"A model answer";display:block;margin-bottom:4px;font:800 12px/1.2 var(--nl-body) !important;letter-spacing:.14em;text-transform:uppercase;color:#C6CDE6}
+body.newlook .rl-card .rl-nav{display:flex !important;flex-wrap:wrap;align-items:center;gap:8px 10px}
+body.newlook .rl-card .rl-nav > span:empty{flex:1 1 auto}
+body.newlook .rl-card .rl-nav .nl-all{margin:0 0 0 auto !important;height:40px !important;min-height:40px !important;padding:0 16px !important;text-decoration:none !important;font:800 15px var(--nl-body) !important;border:1px solid rgba(238,241,248,.38) !important;background:rgba(238,241,248,.08) !important;color:#FFFFFF !important}
+body.newlook .rl-card .rl-nav .nl-all + .primary{margin-left:0 !important}
+body.newlook:has(main section.slide:not([hidden]) .rl-card .rl-nav .primary) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .en-sort) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .po) footer.footer .next{background:transparent !important;background-image:none !important;color:rgba(238,241,248,.72) !important;border:1px solid rgba(238,241,248,.3) !important;box-shadow:none !important;animation:none !important}
+body.newlook .nl-all{border:1px solid rgba(238,241,248,.42) !important;background:rgba(238,241,248,.12) !important;color:#FFFFFF !important;text-decoration:none !important}
+/* Labels and step marks are never amber (26 Nov 2026, from the K326 Lesson 1 review). Amber is kept for the next press and the new word.
+   The small label above the heading (Learn, Investigate, Solve, Test) was amber on engine slides and grey on frame slides, so a deck switched
+   colour from slide to slide. It is the frames' pale grey everywhere now. The current step is a white bar, like the current story dot,
+   and the instrument name above a question ("Rule · 1 of 5") is pale grey. */
+body.newlook .kind-pill,body.newlook .kind-pill *{color:var(--nl-soft) !important}
+body.newlook .rl-stages span.on{background:#FFFFFF !important}
+body.newlook #meet-instruments .rl-stages span.on{background:none !important;color:var(--nl-soft) !important}
+/* the cover: the Start button is its one amber thing. The kicker is pale grey and the question numbers sit in white rings, like the numbered points of a key idea */
+body.newlook .rd-hero-kicker{color:var(--nl-soft) !important}
+body.newlook .l-outcomes li::before{border-color:rgba(238,241,248,.6) !important;color:#FFFFFF !important}
+/* the game and the calipers lab follow the same rule: the object to measure sits in a calm white-rimmed card with a pale grey label, the score bar ends
+   in white, and the current step chip is white. The tools to tap and the footer Next stay the only things that ask for a press. */
+body.newlook .arcade-object{background:rgba(238,241,248,.07) !important;border:2px solid rgba(238,241,248,.55) !important}
+body.newlook .arcade-object > :first-child{color:var(--nl-soft) !important}
+body.newlook .arcade-bar i{background:linear-gradient(90deg,#8E97FF,#FFFFFF) !important}
+body.newlook .c1-step-now,body.newlook button.selected.c1-step-now{background:#FFFFFF !important;color:#12163A !important;border-color:#FFFFFF !important}
+body.newlook .invest-progress button.selected{background:#FFFFFF !important;border-color:#FFFFFF !important;color:#12163A !important}
+/* Waiting buttons and where-to-look marks are never a muddy or second amber (26 Nov 2026, from the critic pass on K326 Lesson 1).
+   1. A Check button that waits for typing was the amber gradient at half opacity, which reads as brown and broken. It is a grey outline until there is something to check.
+   2. The where-to-look ring (the LOOK AT mark beside a picture's caption) is white, like every other "where you are" mark.
+   3. A card with its own Check is the next press, so the footer Next is quiet there on every deck (it was a rule in the K326 deck's own CSS, so Lesson 5 itself still had two amber buttons).
+   4. A comic: "The science behind the joke" is the slide's own press until it is opened, so it is the amber thing and the footer Next is quiet until then. */
+html:not(.sx-on) body.newlook .slide.sx-made .sx-f-live[data-empty="1"] .go,body.newlook .rl-card button.primary:disabled,body.newlook button.primary:disabled{background:transparent !important;background-image:none !important;color:rgba(238,241,248,.6) !important;border:1.5px solid rgba(238,241,248,.35) !important;box-shadow:none !important;opacity:1 !important;filter:none !important}
+body.newlook .rl-cue b{background:transparent !important;color:#FFFFFF !important;border-color:#FFFFFF !important}
+body.newlook:has(main section.slide:not([hidden]) .rl-card [data-rl-check]) footer.footer .next,
+body.newlook:has(main section.slide:not([hidden]) .en-csci-btn[aria-expanded="false"]) footer.footer .next{background:transparent !important;background-image:none !important;color:rgba(238,241,248,.72) !important;border:1px solid rgba(238,241,248,.3) !important;box-shadow:none !important;animation:none !important}
+body.newlook .slide .en-csci-btn[aria-expanded="false"]{background:linear-gradient(180deg,#FFD58A,#F2B84B) !important;color:#12163A !important;border:0 !important}
+
+/* 28 Nov 2026: room for the "Tap one answer" cue, so it never sits on the last line of the question */
+body.newlook .rl-card .rl-opts, body.newlook .question .task-options, body.newlook .quiz-item .task-options{margin-top:16px !important}
+
+/* 28 Nov 2026: every question has a supporting photo (livekit Sorter photo cards and QuizPhotos exit ticket) */
+body.newlook .en-sort-card.has-pic{flex-direction:row !important;justify-content:flex-start !important;align-items:center !important;gap:22px !important;text-align:left !important;width:min(820px,100%) !important;min-height:0 !important;padding:12px 26px 12px 12px !important}
+body.newlook .en-sort-pic{height:clamp(96px,calc(var(--nvh,1vh)*19),170px);width:auto;aspect-ratio:3/2;max-width:45%;object-fit:cover;border-radius:14px;flex:none}
+body.newlook .en-sort-txt{display:flex;flex-direction:column;gap:6px}
+body.newlook .en-sort-card.has-pic b{font-size:clamp(22px,calc(var(--nvw,1vw)*2.6),32px) !important}
+body.newlook .en-sort-credit{margin:-4px 0 0;font:600 11px "Nunito Sans",sans-serif;color:rgba(255,255,255,.62)}
+body.newlook .rl-lab.qz-lab.nl-photo{grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr) !important;column-gap:clamp(20px,calc(var(--nvw,1vw)*2.5),40px) !important;align-items:center !important}
+/* 6 Dec 2026: on iPads (1024 and 1180 wide) the exit ticket gives its card more width, so a long question and four reasoned options end above the bar in Chrome and in Safari (WebKit) */
+@media (max-width:1200px){html body.newlook main section.slide .rl-lab.qz-lab.nl-photo{grid-template-columns:minmax(0,.42fr) minmax(0,1.58fr) !important}}
+body.newlook .rl-lab.qz-lab.nl-photo > .rl-fig{min-width:0 !important;max-width:100% !important}
+body.newlook .rl-lab.qz-lab.nl-photo > .rl-fig .rl-svgwrap{width:100% !important}
+body.newlook .rl-lab.qz-lab.nl-photo > .rl-fig svg.rl-svg{width:100% !important;height:auto !important;max-height:calc(100vh - 410px) !important}
+body.newlook .qz-lab .qz-card .quiz{max-width:none !important;margin:0 !important;background:none !important;border:0 !important;box-shadow:none !important;padding:0 !important}
+body.newlook .qz-lab .qz-card .l-close{font-size:14px;margin:8px 0 0}
+body.newlook .qz-lab .qz-card .quiz-count{display:none !important}
+
+/* QC 11 Dec 2026: the order step in the new look: dark glass slots, light text */
+body.newlook .stg-order li{border:1.5px dashed rgba(238,241,248,.5);background:rgba(255,255,255,.06);border-radius:14px;min-height:36px;padding:3px 12px}
+body.newlook .stg-order li.set{border-style:solid;border-color:#AEB6FF;background:rgba(174,182,255,.16)}
+body.newlook .stg-order li::before{background:#EEF1F8;color:#12163A}
+body.newlook .stg-order li b{color:#EEF1F8;font-size:17px}
+body.newlook .stg-order li span{color:#C9D0E6;font-size:14px}
