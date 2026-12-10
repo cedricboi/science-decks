@@ -1,6 +1,6 @@
 # LSS Chapter 11 Chemical Changes: lesson decks
 
-Seven lesson decks (L1 to L7) and their editable Studio twins, as published on 11 Dec 2026 after QC round 2. These files are byte-for-byte the published artifacts.
+Seven lesson decks (L1 to L7) and their editable Studio twins, as published on 11 Dec 2026 after QC round 3 (sims embedded). These files are byte-for-byte the published artifacts.
 
 | Lesson | Deck | Studio twin |
 |---|---|---|
@@ -15,4 +15,4 @@ Seven lesson decks (L1 to L7) and their editable Studio twins, as published on 1
 - `qc/`: the QC report, the video candidates for preview and the photo to-do.
 - `qc-scripts/`: the round 2 scripts (blur removal, sim guard, engine-task trim, textbook additions, photo swaps) and the WebKit walk and sim guard tests.
 
-The L2 and L3 sims (Atom Accountant, Mass Balance Lab, Reaction Sorter Rush) are not embedded yet.
+Embedded labs: Change Detective and Equation Forge (L1), Atom Accountant and Mass Balance Lab (L2), Reaction Sorter Rush (L3). The L4 to L7 labs are still to build.

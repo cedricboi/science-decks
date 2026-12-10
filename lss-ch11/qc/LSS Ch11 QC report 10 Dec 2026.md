@@ -1,6 +1,6 @@
 # LSS Chapter 11 Chemical Changes: independent QC report
 
-10 December 2026, with round 2 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
+10 December 2026, with rounds 2 and 3 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
 
 ## What this run could not see
 
@@ -8,6 +8,35 @@
 - Screens were seen through the kit's headless checks and contact sheets at 1024x768 and 1277x633, not on a real iPad or the 1080p laptop.
 - The Teacher Hub view was checked only as far as the deck goes: each deck carries its topicId (lss-ch11-l1 to lss-ch11-l7, course physics-6091, same as Heat) and the presenter view opens on every slide. The live Hub link was not tested with a signed-in class.
 - Main PC was out, so the work used the artifacts and the science-decks repo only.
+
+## Round 3: sims embedded (11 December 2026)
+
+### What was changed
+
+- **Sims embedded, byte for byte:** each blob in each deck and twin was decoded and checked against the published sim by sha256.
+  - Change Detective at c1-lab-cd (version 1796928057-7036, replacing the older copy, with a new opening-screen picture).
+  - Atom Accountant at c2-lab-aa (1796926942-93e2).
+  - Mass Balance Lab at c2-lab-mb (1796927593-b3c8).
+  - Reaction Sorter Rush at c3-lab-rr (1796930375-c849).
+  - Equation Forge in L1 is unchanged.
+- **Lab look:** the L2 and L3 "Coming soon" cards were replaced with the Heat lab look: the sim's real opening screen with "Tap to open", the card with its Open button, "Answered: 0 of N" with dots, and an Answers list for the teacher.
+- **Task ids kept:** l2-aa1 to l2-aa3, l2-mb1 to l2-mb4 and l3-rr1 to l3-rr3 are in lesson-tasks, with the question text word for word from each sim. Each sim's letter answers (l1-cd2, l2-aa2, l2-mb3, l3-rr1) are recorded as the full option text.
+- **New sim bridge:**
+  - Closing a lab posts the sim's pause message ({type:'hidden'} for Change Detective, {type:'pause'} for the others). Opening it again posts the resume message ({type:'visible'} or {type:'resume'}).
+  - Leaving the lab slide closes the lab, posts the pause message and unloads (removes) the iframe. Each sim keeps its own saved progress for the next time it is opened.
+  - In L1 to L3 this replaces the round 2 sim guard. L4 to L7 keep the guard until their sims are embedded.
+- **Studio save bug fixed:** in each twin (L1, L2, L3), every style and script of the sim block now has a data-sk number and is registered in the stored source (studio-src). Save editable and Save student copy now keep every lab.
+
+### Checks (all pass)
+
+| Check | Result |
+|---|---|
+| Lab play-through: open, answer through the bridge, Hub record, dot and count, Back, reopen, leave the slide | all 5 labs OK in Chromium 1024x768 and 1277x633, WebKit with touch 1180x820, and the twins at 1280x720. Messages seen by each sim: pause, resume, pause (Change Detective: hidden, visible, hidden), and the iframe is gone after leaving |
+| WebKit full walks with every sim opened and left without closing | L1, L2, L3 decks and twins all clean (29, 25, 26 slides) |
+| WebKit arrow-key walks | L1, L2, L3 clean |
+| Studio save test | Save editable and Save student copy reopen with the full slide count and no errors in all three twins. Every saved file carries every sim, byte for byte, and every lab opens, records an answer and closes in each saved file |
+| Kit suite (checks at both sizes, voice, present, opens, warp, flicker, comics, framefit, storyfit, photofit) | L1, L2, L3 all pass |
+| Published files | L1 to L3 and twins republished to the same links, sha256 matches |
 
 ## Round 2 (11 December 2026)
 
@@ -68,11 +97,11 @@ Round 1 said that moving between slides with the deck's goSlide crashes headless
 
 ## Left for Mr Cedric
 
-1. **L2 and L3 sims.** Atom Accountant (c2-lab-aa), Mass Balance Lab (c2-lab-mb) and Reaction Sorter Rush (c3-lab-rr) are to be embedded once you send their republished versions. Their lab slides were not touched.
+1. **Sims still to build.** The eight labs for L4 to L7. Their slides still show "Coming soon". When each one is embedded, register its blocks in the twin's stored source the same way as in round 3.
 2. **Videos.** Pick from "LSS Ch11 video candidates 11 Dec 2026". It also notes that L4's "Making sodium chloride crystals" video sits in the carbonate part.
 3. **Comics.** Comic art is still stick-figure placeholders. Parts with no comic: L3 3.2. L4 4.2, 4.3. L5 5.1, 5.2, 5.4. L7 7.1, 7.3, 7.4.
 4. **Photos.** See "LSS Ch11 photo to-do". The Tokyo medal photo is soft, the magnesium ribbon crop is small, and three Canva images are still thumbnail size.
-5. **Studio saves drop the sims.** In the L1 twin, Save editable and Save student copy reopen fine, but neither copy has the embedded labs (or the sim guard), because the sim block is not in the twin's saved markup copy. Use the published deck, not a Studio save, for lessons with sims. Worth raising with the sim-embedding chat. I did not check whether the Heat twin does the same.
+5. **Studio saves and sims (fixed in round 3).** Save editable and Save student copy now keep every lab in L1 to L3.
 6. **Homework pages** are plain, with no Activity Book page numbers.
 7. **Hub.** Open each deck from the student hub once to confirm it shows in the Teacher Hub, including the two new L4 questions.
 8. **Guided calculations.** Chapter 11 has no calculations, so none were needed.
