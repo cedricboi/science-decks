@@ -1,6 +1,6 @@
 # LSS Chapter 11 Chemical Changes: independent QC report
 
-10 December 2026, with rounds 2 and 3 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
+10 December 2026, with rounds 2 to 4 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
 
 ## What this run could not see
 
@@ -8,6 +8,23 @@
 - Screens were seen through the kit's headless checks and contact sheets at 1024x768 and 1277x633, not on a real iPad or the 1080p laptop.
 - The Teacher Hub view was checked only as far as the deck goes: each deck carries its topicId (lss-ch11-l1 to lss-ch11-l7, course physics-6091, same as Heat) and the presenter view opens on every slide. The live Hub link was not tested with a signed-in class.
 - Main PC was out, so the work used the artifacts and the science-decks repo only.
+
+## Round 4: Indicator Lab embedded in L5 (11 December 2026)
+
+- **Embedded:** Indicator Lab (version 1796942954-9939) is at c5-lab-il, checked byte for byte against the artifact in the deck, the twin and both Studio saves.
+  - It opens on its default part (the spotting tile), so no `?part=` was needed.
+  - Heat lab look, with the sim's real opening screen.
+  - Task ids l5-il1 to l5-il4 are in lesson-tasks, with the question text word for word from the sim.
+- **Pause and unload:** the round 3 sim bridge replaces the round 2 sim guard in L5. Closing the lab posts {type:'pause'}, reopening it posts {type:'resume'}, and leaving the slide pauses it and unloads its iframe. The sim's blocks are registered in the twin's stored source, so both Studio saves keep the lab.
+- **Checks (all pass):**
+  - Lab play-through (open, answer, Hub record, dot and count, close, reopen, leave) in Chromium 1024x768 and 1277x633, WebKit with touch 1180x820, and the twin at 1280x720. The sim received pause, resume, pause, and its iframe was gone after leaving.
+  - WebKit full walks with the lab opened and left: deck and twin, 28 of 28 slides. Arrow-key walk clean.
+  - Studio save test: both saved copies reopen with 28 slides and no errors, carry the sim byte for byte, and the lab opens and records in each.
+  - Kit suite: L5 passes.
+- **Decisions for Mr Cedric:**
+  1. **pH 2 colour.** The textbook's two Universal Indicator charts disagree. Figure 11.20 prints pH 2 as orange, while Figure 11.23 prints it as red. The sim uses Figure 11.23 (red), which matches the textbook text. Say if you want Figure 11.20's colours instead.
+  2. **Workbook not checked.** The Activity Book pages (2A, pages 83 to 88) were not available, so the lab was checked against the textbook only (pages 72 to 74). Please check its indicator list against the workbook.
+- pH Rescue (c5-lab-pr) is built but not yet sent for embedding. Its slide still shows "Coming soon".
 
 ## Round 3: sims embedded (11 December 2026)
 
@@ -97,11 +114,11 @@ Round 1 said that moving between slides with the deck's goSlide crashes headless
 
 ## Left for Mr Cedric
 
-1. **Sims still to build.** The eight labs for L4 to L7. Their slides still show "Coming soon". When each one is embedded, register its blocks in the twin's stored source the same way as in round 3.
+1. **Sims still to embed or build.** Seven labs for L4 to L7 (pH Rescue is built and waiting). Their slides still show "Coming soon". When each one is embedded, register its blocks in the twin's stored source the same way as in round 3.
 2. **Videos.** Pick from "LSS Ch11 video candidates 11 Dec 2026". It also notes that L4's "Making sodium chloride crystals" video sits in the carbonate part.
 3. **Comics.** Comic art is still stick-figure placeholders. Parts with no comic: L3 3.2. L4 4.2, 4.3. L5 5.1, 5.2, 5.4. L7 7.1, 7.3, 7.4.
 4. **Photos.** See "LSS Ch11 photo to-do". The Tokyo medal photo is soft, the magnesium ribbon crop is small, and three Canva images are still thumbnail size.
-5. **Studio saves and sims (fixed in round 3).** Save editable and Save student copy now keep every lab in L1 to L3.
+5. **Studio saves and sims (fixed in round 3).** Save editable and Save student copy now keep every lab in L1, L2, L3 and L5.
 6. **Homework pages** are plain, with no Activity Book page numbers.
 7. **Hub.** Open each deck from the student hub once to confirm it shows in the Teacher Hub, including the two new L4 questions.
 8. **Guided calculations.** Chapter 11 has no calculations, so none were needed.

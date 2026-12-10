@@ -18,9 +18,10 @@ INFO = {
  'aa': ('Atom Accountant', 'c2-lab-aa'),
  'mb': ('Mass Balance Lab', 'c2-lab-mb'),
  'rr': ('Reaction Sorter Rush', 'c3-lab-rr'),
+ 'il': ('Indicator Lab', 'c5-lab-il'),
 }
-DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr']}
-NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr']}   # lab slides still showing "Coming soon"
+DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il']}
+NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il']}   # lab slides still showing "Coming soon"
 
 def optlist(q):
     o = q.get('opts')
@@ -33,6 +34,10 @@ def correct_text(q):
     o = optlist(q); a = q.get('ans')
     if a is None or a == '': a = q.get('model')
     if isinstance(a, int): return o[a]
+    raw = q.get('opts')
+    if raw and isinstance(raw[0], list):
+        for k, t in raw:
+            if k == a: return t
     return o['ABCD'.index(a)]
 
 def tasks(k):

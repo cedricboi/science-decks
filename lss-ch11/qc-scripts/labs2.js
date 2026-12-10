@@ -4,7 +4,7 @@ const pw=require('playwright');const path=require('path');
 const c=await b.newContext({viewport:{width:W,height:H},hasTouch:br==='webkit'});await c.route(/script\.google\.com|googleusercontent|youtube|ytimg/,r=>r.fulfill({status:200,body:'{"ok":true}'}));
 const p=await c.newPage();const errs=[];let crashed=false;p.on('pageerror',e=>errs.push(String(e).slice(0,120)));p.on('crash',()=>crashed=true);
 await p.goto('file://'+path.resolve(f)+'?present=0');await p.waitForTimeout(4000);
-const labs=await p.evaluate(()=>[...document.querySelectorAll('.stage>.slide .h10-simhost')].map(h=>({sid:h.closest('.slide').id,k:h.dataset.sim,qs:[...h.querySelectorAll('[data-q]')].map(l=>l.dataset.q)})));
+const labs=await p.evaluate(()=>[...document.querySelectorAll('.stage>.slide .h10-simhost:not(.c11-soon)')].map(h=>({sid:h.closest('.slide').id,k:h.dataset.sim,qs:[...h.querySelectorAll('[data-q]')].map(l=>l.dataset.q)})));
 const T=await p.evaluate(()=>JSON.parse(document.getElementById('lesson-tasks').textContent));
 const ids=await p.evaluate(()=>[...document.querySelectorAll('.stage>.slide')].map(s=>s.id));
 let fail=0;
