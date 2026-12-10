@@ -1,0 +1,5 @@
+opens on: welcome
+parts: Why did every dosimeter read 3.6? | Why is range as important as precision? | Why can a beaker not measure volume well? | Which instrument measures each quantity?
+story buttons: The reading | Your turn | What went wrong? | What was the true value? | How did it end? | See today’s question | 
+script errors: none
+OPENS OK

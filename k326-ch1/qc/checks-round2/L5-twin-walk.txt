@@ -1,0 +1,45 @@
+{
+ "deck": "twin.html",
+ "browser": "chromium",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k5-thermo",
+   "key": "thermo",
+   "loaded": 2094,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "k5-range",
+   "framesAfterLeave": [],
+   "reloaded": 2094,
+   "ok": true
+  },
+  {
+   "slide": "k5-arcade",
+   "key": "arcade",
+   "loaded": 1384,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "k5-qsort",
+   "framesAfterLeave": [],
+   "reloaded": 1384,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

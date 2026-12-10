@@ -1,0 +1,5 @@
+opens on: welcome
+parts: Why were the first pictures from Hubble blurred? | What does the precision of an instrument actually mean? | How many digits should an answer have? | How precise is each instrument?
+story buttons: The first pictures | Your turn | What went wrong? | Why was it missed? | How did it end? | See today’s question | 
+script errors: none
+OPENS OK

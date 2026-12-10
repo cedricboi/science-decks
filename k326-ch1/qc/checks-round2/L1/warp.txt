@@ -1,0 +1,1 @@
+{"direct":"warp shown, on=true, canvas=1","segs":["mode-investigate","sx-k1-p1","sx-k1-p2","sx-k1-p3","sx-k1-p4","k1-notes"],"partIdx":4,"partId":"sx-k1-p1","prevId":"sx-contents","n":53,"landed":"k1-starter","warpFired":true,"errors":[]}

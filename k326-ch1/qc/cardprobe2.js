@@ -1,0 +1,10 @@
+const pw=require('playwright'),path=require('path');
+(async()=>{const [deck,sid,root,sz,pick]=process.argv.slice(2);const [W,H]=sz.split('x').map(Number);
+const b=await pw.chromium.launch();const c=await b.newContext({viewport:{width:W,height:H}});await c.route(/^https?:/,r=>r.abort());const p=await c.newPage();
+await p.goto('file://'+path.resolve(deck));await p.waitForTimeout(3000);
+await p.evaluate(id=>{document.querySelectorAll('section.slide').forEach(x=>x.hidden=x.id!==id)},sid);await p.waitForTimeout(800);
+const card=p.locator('#'+root+' .rl-card');const opts=card.locator('.rl-opts button');await opts.nth(+pick).click();await p.waitForTimeout(200);
+const chk=card.locator('button',{hasText:/^Check/});if(await chk.count())await chk.first().click();await p.waitForTimeout(600);
+const r=await p.evaluate(root=>{const lab=document.getElementById(root);const card=lab.querySelector('.rl-card');const out={gtc:getComputedStyle(lab).gridTemplateColumns,foot:document.querySelector('footer.footer').getBoundingClientRect().top,card:[Math.round(card.getBoundingClientRect().top),Math.round(card.getBoundingClientRect().bottom)],kids:[]};
+ [...card.children].forEach(e=>{const b=e.getBoundingClientRect();out.kids.push([e.tagName+'.'+String(e.className).split(' ').join('.'),Math.round(b.top),Math.round(b.height)])});return out},root);
+console.log(JSON.stringify(r));await p.screenshot({path:'/tmp/probe.png'});await b.close()})();

@@ -1,0 +1,27 @@
+{
+ "deck": "twin.html",
+ "browser": "chromium",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k4-pend",
+   "key": "pendulum",
+   "loaded": 1853,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "k4-fact",
+   "framesAfterLeave": [],
+   "reloaded": 1853,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

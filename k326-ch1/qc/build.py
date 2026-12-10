@@ -35,6 +35,8 @@ def glue_calcfig(s):
         t=re.sub(r"('\d[\d.]*(?: \d{3})*) ([a-zA-Zµ°]+')",lambda k:k.group(1).replace(' ','\\u00a0')+'\\u00a0'+k.group(2),t)
         return t
     return re.sub(r"CalcFig\(\{[^)]*\}\)",f,s)
+import round2
+L5B=round2.bridge_from(open(O+'K326-Ch1-L5.html',encoding='utf-8').read()).replace(OPEN_OLD,OPEN_NEW)
 for n in '12345':
     s=open(O+'K326-Ch1-L%s.html'%n,encoding='utf-8').read()
     s=blur(s); assert not re.search(r'@keyframes[^{]*\{[^@]*?blur\(',s[:0])
@@ -47,6 +49,7 @@ for n in '12345':
         if deck!=n: continue
         c=s.count(old); assert c==cnt, ('patch count',n,old[:80],c)
         s=s.replace(old,new)
+    s=round2.run(s,n,L5B)
     open(Wd+'K326-Ch1-L%s.html'%n,'w',encoding='utf-8').write(s)
     r=subprocess.run(['python3','/home/claude/qc/tools/retwin.py',Wd+'K326-Ch1-L%s.html'%n,O+'K326-Ch1-L%s-studio.html'%n,Wd+'K326-Ch1-L%s-studio.html'%n],capture_output=True,text=True)
     print(n,len(s),r.stdout.strip(),r.stderr[-300:])

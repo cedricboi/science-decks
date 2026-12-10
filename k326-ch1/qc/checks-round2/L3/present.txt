@@ -1,0 +1,4 @@
+welcome:1/2  k3-starter:2/4  mode-investigate:0/7  sx-contents:2/3  sx-k3-p1:1/2  k3-bench:2/4  sx-k3-key-prec:2/3  k3-inst:2/4  sx-k3-vid1:4/5  k3-use:2/4  k3-isort:3/5  k3-comic-hair:4/5  k3-calc1:2/4  sx-k3-hw1:1/2  sx-k3-p2:1/2  k3-dp:2/4  k3-sf:2/4  sx-k3-key-digits:2/3  k3-calc2:2/4  sx-k3-hw2:1/2  k3-notes:7/9  k3-exit:2/4  sx-k3-sure:3/4  sx-k3-end:0/0
+slides reached 24 of 24
+script errors: none
+PRESENT OK

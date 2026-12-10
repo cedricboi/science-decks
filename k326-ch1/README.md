@@ -30,3 +30,16 @@ Build sources and the final QC of 11 December 2026 for the five K326 Chapter 1 l
 3. **Revision sheet.** Text under 12 px raised to 12 px. The page-2 prefix table was split into two side-by-side tables so page 2 fits A4 again.
 4. **Story facts.** Hubble (polished 1979 to 1981), Chernobyl (about 20 000 roentgen per hour, more than 5000 times the 3.6 dosimeter reading) and Columbus (Japan about 4400 km west of the Canary Islands, the number 56⅔) corrected against sources.
 5. **Slides.** Wording and question fixes from the Heat comparison, the voice check and the wrong-answer bar check, all listed in `qc/patches.py`.
+
+## QC round 2 (11 December 2026)
+
+`qc/round2.py` is called by `qc/build.py` after the round 1 patches. It:
+
+- embeds the Pendulum Lab (`k4-pend`) and the Three Thermometers Lab (`k5-thermo`), from `sims-round2/`, and adds their tasks to each deck's task list and manifest;
+- makes every lab pause when the student goes back to the slides, resume when it opens again, and unload when the student leaves the lab slide;
+- adds the missing textbook content (What is Physics, the Merlion, derived quantities, the definition of length, using calipers and a micrometer, the trailing zero, a counted number in significant figures, the pendulum example);
+- gives every three-option question a fourth option with hint-question feedback (`FOUR`);
+- adds `heatfit.css` (the Heat deck's question-card block), `polish.css` (the polish pass) and a small script that keeps a value with its unit.
+
+`qc/polish/` has the critic brief and both critic reports. `qc/checks-round2/` has every check result.
+Decisions to review are listed in the project doc "K326 Chapter 1 as built (10 Dec 2026)".

@@ -1,0 +1,5 @@
+opens on: welcome
+parts: Why did Columbus think that Asia was so near? | Why do we need prefixes? | How many times larger is the Earth than an atom? | Which power of ten is each prefix?
+story buttons: How did he know? | Your turn | What went wrong? | How big was the mistake? | How did it end? | See today’s question | 
+script errors: none
+OPENS OK

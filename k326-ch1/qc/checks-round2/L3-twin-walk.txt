@@ -1,0 +1,27 @@
+{
+ "deck": "twin.html",
+ "browser": "chromium",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k3-bench",
+   "key": "bench",
+   "loaded": 1460,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k3-key-prec",
+   "framesAfterLeave": [],
+   "reloaded": 1460,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

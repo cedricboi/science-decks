@@ -1,0 +1,6 @@
+FIX  1024x768 sx-contents (key): H1 text wider than its box; LI text wider than its box
+FIX  1277x633 sx-contents (key): LI text wider than its box
+FIX  1180x820 sx-contents (key): H1 text wider than its box; LI text wider than its box
+FIX  1280x720 sx-contents (key): H1 text wider than its box; LI text wider than its box
+checked 40 frame views
+FRAMES DO NOT FIT

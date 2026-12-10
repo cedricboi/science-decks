@@ -1,0 +1,4 @@
+1024x768 nothing off-screen or overlapping
+1277x633 nothing off-screen or overlapping
+1180x820 nothing off-screen or overlapping
+1280x720 nothing off-screen or overlapping

@@ -1,0 +1,7 @@
+ok  k5-starter         controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k5-range           controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k5-mass            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k5-vol             controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+ok  k5-exit            controls pressed 0 | samples 83 | min opacity 1 | frames with a new svg element 0
+script errors: none
+FLICKER FREE

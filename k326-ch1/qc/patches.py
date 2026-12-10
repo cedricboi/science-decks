@@ -71,4 +71,8 @@ PATCHES=[
 ('3','A rod of length 12.5 cm is joined to a rod of length 3.26 cm. The calculator shows 15.76. What is the total length?','A rod of 12.5 cm is joined to a rod of 3.26 cm. The calculator shows 15.76. What is the total length?',2),
 ('5','A student must measure a mass of about 150 g to 0.01 g. Which range and precision of a balance are suitable?','A student must measure about 150 g of salt to 0.01 g. Which balance is suitable?',2),
 ('5','The measuring cylinder is more precise than the beaker. The marks on a beaker are a rough guide.','The measuring cylinder is more precise than the beaker.',1),
+('1','really on board','actually on board',4),
+('1',"'Number of sheets ÷ thickness of the stack':'The two quantities are the wrong way round. The thickness of the stack is shared between the sheets.'","'Number of sheets ÷ thickness of the stack':'The two quantities are the wrong way round. Which quantity is shared among the sheets?'",1),
+('1',"'Thickness of the stack × number of sheets':'Multiplying gives a thickness far bigger than the whole stack. One sheet is thinner than the stack.'","'Thickness of the stack × number of sheets':'One sheet is thinner than the stack. Should you multiply or divide?'",1),
+('1','<p class="stg-p">One sheet is too thin to measure, so we measure a stack of 50 sheets.</p>','<p class="stg-p">One sheet is too thin, so we measure 50 sheets.</p>',1),
 ]

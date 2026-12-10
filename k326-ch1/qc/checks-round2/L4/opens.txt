@@ -1,0 +1,5 @@
+opens on: welcome
+parts: How can a race be won by 0.01 s? | Which instrument measures a time best? | What is the period of a pendulum? | What happens to the period of a pendulum?
+story buttons: The finish | Your turn | The result | How was it measured? | How did it end? | See today’s question | 
+script errors: none
+OPENS OK

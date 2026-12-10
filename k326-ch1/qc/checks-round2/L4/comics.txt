@@ -1,0 +1,5 @@
+1024x768 k4-comic-stop smallest line box 23 px ok
+1366x768 k4-comic-stop smallest line box 31 px ok
+1440x900 k4-comic-stop smallest line box 31 px ok
+1277x633 k4-comic-stop smallest line box 26 px ok
+LETTERING OK

@@ -1,0 +1,4 @@
+welcome:1/2  k4-starter:2/4  mode-investigate:0/7  sx-contents:2/3  sx-k4-p1:1/2  k4-inst:2/4  k4-react:2/4  sx-k4-key-react:2/3  sx-k4-hw1:1/2  sx-k4-p2:1/2  k4-osc:2/4  sx-k4-key-period:2/3  sx-k4-clash:3/4  sx-k4-vid:4/5  k4-pend:2/4  k4-fact:2/4  sx-k4-key-fact:2/3  k4-calc:2/4  sx-k4-pay:5/6  k4-comic-stop:4/5  k4-tsort:3/5  sx-k4-hw2:1/2  k4-notes:7/9  k4-exit:2/4  sx-k4-sure:3/4  sx-k4-end:0/0
+slides reached 26 of 26
+script errors: none
+PRESENT OK

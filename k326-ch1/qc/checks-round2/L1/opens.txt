@@ -1,0 +1,5 @@
+opens on: welcome
+parts: How did a jet run out of fuel at 41 000 feet? | What does every measurement actually need? | How do we write the size of an atom and of the Earth? | When does a measurement need a direction? | Which instrument should we choose, and why? | What have you learnt today?
+story buttons: How much fuel? | Your turn | What happened next? | What went wrong? | How did it end? | See today’s question | 
+script errors: none
+OPENS OK

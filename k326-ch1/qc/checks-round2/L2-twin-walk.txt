@@ -1,0 +1,45 @@
+{
+ "deck": "twin.html",
+ "browser": "chromium",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k2-zoom",
+   "key": "powers",
+   "loaded": 1106,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k2-key-mag",
+   "framesAfterLeave": [],
+   "reloaded": 1106,
+   "ok": true
+  },
+  {
+   "slide": "k2-game",
+   "key": "pilot",
+   "loaded": 1408,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "k2-comic-pizza",
+   "framesAfterLeave": [],
+   "reloaded": 1408,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

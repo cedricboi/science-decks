@@ -1,0 +1,27 @@
+{
+ "deck": "K326-Ch1-L4.html",
+ "browser": "webkit",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k4-pend",
+   "key": "pendulum",
+   "loaded": 1463,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "k4-fact",
+   "framesAfterLeave": [],
+   "reloaded": 1463,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

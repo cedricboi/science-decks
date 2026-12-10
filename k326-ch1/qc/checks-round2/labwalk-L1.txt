@@ -1,0 +1,99 @@
+{
+ "deck": "K326-Ch1-L1.html",
+ "browser": "webkit",
+ "crashed": false,
+ "errs": [],
+ "labs": [
+  {
+   "slide": "k1-zoom-lab",
+   "key": "powers",
+   "loaded": 1092,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k1-key-mag",
+   "framesAfterLeave": [],
+   "reloaded": 1092,
+   "ok": true
+  },
+  {
+   "slide": "k1-game",
+   "key": "pilot",
+   "loaded": 1408,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k1-hw2",
+   "framesAfterLeave": [],
+   "reloaded": 1408,
+   "ok": true
+  },
+  {
+   "slide": "k1-map-lab",
+   "key": "mapwalk",
+   "loaded": 1083,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k1-key-vec",
+   "framesAfterLeave": [],
+   "reloaded": 1083,
+   "ok": true
+  },
+  {
+   "slide": "k1-bench",
+   "key": "bench",
+   "loaded": 1460,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k1-vid4",
+   "framesAfterLeave": [],
+   "reloaded": 1460,
+   "ok": true
+  },
+  {
+   "slide": "k1-arcade",
+   "key": "arcade",
+   "loaded": 1384,
+   "recorded": "qc-walk",
+   "afterBack": [
+    "pause"
+   ],
+   "afterReopen": [
+    "pause",
+    "resume"
+   ],
+   "count": "1",
+   "leftTo": "sx-k1-hw4",
+   "framesAfterLeave": [],
+   "reloaded": 1384,
+   "ok": true
+  }
+ ]
+}
+LABWALK OK

@@ -1,0 +1,17 @@
+1024x768 k1-comic-oven smallest line box 25 px ok
+1024x768 k1-comic-pizza smallest line box 25 px ok
+1024x768 k1-comic-party smallest line box 25 px ok
+1024x768 k1-comic-hair smallest line box 25 px ok
+1366x768 k1-comic-oven smallest line box 33 px ok
+1366x768 k1-comic-pizza smallest line box 33 px ok
+1366x768 k1-comic-party smallest line box 33 px ok
+1366x768 k1-comic-hair smallest line box 33 px ok
+1440x900 k1-comic-oven smallest line box 33 px ok
+1440x900 k1-comic-pizza smallest line box 33 px ok
+1440x900 k1-comic-party smallest line box 33 px ok
+1440x900 k1-comic-hair smallest line box 33 px ok
+1277x633 k1-comic-oven smallest line box 26 px ok
+1277x633 k1-comic-pizza smallest line box 26 px ok
+1277x633 k1-comic-party smallest line box 26 px ok
+1277x633 k1-comic-hair smallest line box 26 px ok
+LETTERING OK
