@@ -1,0 +1,24 @@
+<div class="gcalc" id="gc">
+<h4>What is the power of the lamp, and what does a night of air-conditioning cost?</h4>
+<p class="lead">Use the readings and the calculator. Key in every number yourself.</p>
+<div class="gc-wrap">
+<table class="gc-read"><caption>Readings</caption>
+<thead><tr><th>Quantity</th><th>Value</th></tr></thead>
+<tbody><tr><td>Current through the lamp</td><td>0.50&#160;A</td></tr><tr><td>Voltage across the lamp</td><td>6.0&#160;V</td></tr><tr><td>Air-conditioner</td><td>1.2&#160;kW for 8&#160;h</td></tr><tr><td>Cost of 1 kW h</td><td>$0.2859</td></tr></tbody></table>
+<div class="gc-calc" role="group" aria-label="Calculator"><output class="gc-out" aria-live="polite">0</output>
+<div class="gc-keys"><button type="button" data-ck="7">7</button><button type="button" data-ck="8">8</button><button type="button" data-ck="9">9</button><button type="button" data-ck="÷">÷</button><button type="button" data-ck="4">4</button><button type="button" data-ck="5">5</button><button type="button" data-ck="6">6</button><button type="button" data-ck="×">×</button><button type="button" data-ck="1">1</button><button type="button" data-ck="2">2</button><button type="button" data-ck="3">3</button><button type="button" data-ck="−">−</button><button type="button" data-ck="0">0</button><button type="button" data-ck=".">.</button><button type="button" data-ck="C">C</button><button type="button" data-ck="+">+</button><button type="button" data-ck="=" class="eq">=</button></div></div>
+</div>
+<ol class="gc-steps">
+<li class="gc-step" data-step="1"><p class="stem"><b>Step 1.</b> Which formula is used to calculate the power of the lamp?</p>
+<div class="opts"><button type="button" class="op" data-ok="0" data-fb="Current and voltage are multiplied, not added.">P = I + V</button><button type="button" class="op" data-ok="1" data-fb="Correct. Power = current × voltage.">P = IV</button><button type="button" class="op" data-ok="0" data-fb="Current and voltage are multiplied.">P = V ÷ I</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="2"><p class="stem"><b>Step 2.</b> P = IV = 0.50 × 6.0. Calculate the power of the lamp, in watts (W).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Power in watts" data-ans="3" data-tol="0.001" data-w='{"12":"You divided. Multiply the current by the voltage.","6.5":"You added. Multiply."}'><span>W</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="3"><p class="stem"><b>Step 3.</b> Energy (kW h) = power (kW) × time (h). Calculate the energy used by the air-conditioner, in kilowatt-hours (kW h).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Energy in kilowatt-hours" data-ans="9.6" data-tol="0.001" data-w='{"0.15":"You divided. Multiply the power by the time.","9.2":"You added. Multiply."}'><span>kW h</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="4"><p class="stem"><b>Step 4.</b> Cost = cost of 1 kW h × energy used = 0.2859 × 9.6. Calculate the cost, to the nearest cent, in dollars ($).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Cost in dollars" data-ans="2.74" data-tol="0.002" data-w='{"2.74464":"Round to the nearest cent, two decimal places.","2.75":"2.74464 rounds down to 2.74."}'><span>$</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="5"><p class="stem"><b>Your turn.</b> A 920 W toaster is used with the 230 V mains. Calculate the current passing through it, in amperes (A). I = P ÷ V.</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Current in amperes" data-ans="4" data-tol="0.001" data-w='{"211600":"You multiplied. Divide the power by the voltage.","0.25":"You divided the voltage by the power. I = P ÷ V."}'><span>A</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p>
+<p class="gc-done" hidden>The lamp has a power of 3.0 W, a night of air-conditioning costs $2.74, and the toaster draws 4.0 A.</p></li>
+</ol>
+</div>

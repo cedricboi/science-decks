@@ -1,0 +1,93 @@
+{
+ "eel": {
+  "file": "Electrophorus electricus 3.jpg",
+  "author": "Stan Shebs",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "A live electric eel in an aquarium (side view, whole fish if possible). Lesson 1 cover and story."
+ },
+ "apollo12": {
+  "file": "6903391",
+  "author": "NASA",
+  "license": "public domain",
+  "source": "NASA",
+  "desc": "Apollo 12 Saturn V liftoff, 14 November 1969"
+ },
+ "apollo12crew": {
+  "file": "S69-58881",
+  "author": "NASA",
+  "license": "public domain",
+  "source": "NASA",
+  "desc": "Apollo 12 crew leaving the Manned Spacecraft Operations Building on launch day, 14 November 1969"
+ },
+ "apollo13": {
+  "file": "AS13-59-8500",
+  "author": "NASA",
+  "license": "public domain",
+  "source": "NASA",
+  "desc": "Damaged Apollo 13 Service Module photographed after separation"
+ },
+ "eelhorses": {
+  "file": "FMIB 50441 Fishing for Electrical Eels.jpeg",
+  "author": "Freshwater and Marine Image Bank, University of Washington",
+  "license": "public domain",
+  "source": "Wikimedia Commons",
+  "desc": "Old engraving of fishermen driving horses into a pool of electric eels (Humboldt 1800)."
+ },
+ "torch": {
+  "file": "Leuchtende Taschenlampe.jpg",
+  "author": "kaʁstn Disk/Cat",
+  "license": "public domain",
+  "source": "Wikimedia Commons",
+  "desc": "A torch (flashlight) switched on."
+ },
+ "lampbell": {
+  "file": "Electric circuit with voltmeter and ammeter.JPG",
+  "author": "Meganbeckett27",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "A real school circuit: cells, a lamp in a holder and wires (a bell too if possible)."
+ },
+ "ammeter": {
+  "file": "Ammeter.jpg",
+  "author": "Wikimedia Commons contributor",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "An analogue lab ammeter."
+ },
+ "voltmeter": {
+  "file": "Analog panel (switch) voltmeter M 364.jpg",
+  "author": "ANDREY SHTANKO",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons",
+  "desc": "An analogue lab voltmeter (dial with V)"
+ },
+ "multimeter": {
+  "file": "Digital multimeter.jpg",
+  "author": "Cjp24",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "A digital multimeter with its knob and ports visible."
+ },
+ "cell": {
+  "file": "1.5V AA battery.jpg",
+  "author": "Achiahe",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "AA cells (batteries) showing 1.5 V"
+ },
+ "rheostat": {
+  "file": "Sliding rheostat.jpg",
+  "author": "Stephanie cheks",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "desc": "A sliding rheostat (variable resistor) as used in school labs."
+ },
+ "lampholder": {
+  "file": "Bayonet lightbulb in socket.jpg",
+  "author": "Jnestorius",
+  "license": "CC BY-SA",
+  "source": "Wikimedia Commons",
+  "desc": "A small lamp (bulb) in a lamp holder for school circuits"
+ }
+}
