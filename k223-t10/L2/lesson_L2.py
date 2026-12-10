@@ -17,10 +17,19 @@ OBJ = {'c2-st': 'LOe', 'c2-e': 'LOg', 'c2-r': 'LOh', 'c2-k': 'LOi', 'c2-w': 'LOj
 STAGED = _json.loads(_sp.check_output(['node', _os.path.join(_H, 'tools', 'extract_tasks.js'), _os.path.join(_D, 'content.js')]))
 def staged_ids(slide): return [t['id'] for t in STAGED if ROOT[t['root']] == slide]
 
+# the simulations' own questions (sims/tasks.json, read from each simulation by sims/extract_t10.js), 11 Dec 2026
+SIMT = _json.load(open(_os.path.join(_H, 'sims', 'tasks.json'), encoding='utf-8'))
+SIMOBJ = {'c2-emf-lab': 'LOg', 'c2-wire-lab': 'LOj'}
+def sim_tasks(T):
+    for t in SIMT:
+        if t['slide'] in SIMOBJ:
+            T(t['id'], t['slide'], t['question'], t['options'] or None, t['correct'], t['model'], t['kind'], unit=t.get('unit', ''), obj=SIMOBJ[t['slide']])
+
 def tasks(T):
     for t in STAGED:
         T(t['id'], ROOT[t['root']], t['question'], t['options'] or None, t['correct'], t['model'], t['kind'], why=t['why'], unit=t['unit'],
           obj=next(v for k, v in OBJ.items() if t['id'].startswith(k)))
+    sim_tasks(T)
     T('c2-x1', 'c2-exit', 'A cell has an e.m.f. of 1.5 V. Which statement about the cell is correct?',
       ['The cell does 1.5 J of work to drive each coulomb of charge around a complete circuit.', 'The cell stores 1.5 C of charge for the circuit to use.',
        'The cell gives a current of 1.5 A to any circuit it is in.', 'A larger cell of the same type has an e.m.f. larger than 1.5 V, because it holds more chemicals.'],

@@ -7,7 +7,8 @@ Today every lab is Coming soon, so this embeds the bridge and its style only. Wh
 import base64, hashlib, json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 MARK = '<!-- t10-sims -->'
-SHA = {}   # e.g. {'cl': '...'} once a simulation is handed back
+SHA = {'cl': 'dcecfdb8a81896fc90fbd5f58b416a4b444b6053c7151dd1431f55432b9bfc18',   # Charge Lab, artifact 560cf909-2a57-4f8a-a438-e10bc6cae4b2 v1796940905-57fe
+       'cb': '84d140bb56da3a1a25e671c61930ade7051eba6910796204262317294d6a19a6'}  # Circuit Bench, artifact d51486cb-729c-4af0-bdf1-8ab68f0e61cc v1796936103-cfc2
 LABS = json.load(open(os.path.join(D, 'labs.json'), encoding='utf-8'))
 INST = {L['key']: [L['sim'], L['q'], L['name']] for L in LABS.values()}
 def have(sim): return os.path.exists(os.path.join(D, sim + '.html'))
@@ -16,7 +17,7 @@ def embed(p):
     s = re.sub(re.escape(MARK) + '.*?' + re.escape(MARK), '', s, flags=re.S)
     blobs = ''
     for sim in sorted({v[0] for v in INST.values()}):
-        if not have(sim) or ('data-sim-open="' not in s): continue
+        if not have(sim) or not any('data-sim-open="%s"' % k in s for k, v in INST.items() if v[0] == sim): continue
         raw = open(os.path.join(D, sim + '.html'), 'rb').read()
         assert SHA.get(sim) == hashlib.sha256(raw).hexdigest(), 'add the sha256 of %s.html to SHA' % sim
         blobs += '<script type="text/plain" id="t10-sim-%s">%s</script>' % (sim, base64.b64encode(raw).decode())

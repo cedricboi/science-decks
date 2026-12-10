@@ -47,16 +47,17 @@ async function notesTest(id,picks){await show(id);await bar.check(p,id);
 await staged('c1-starter',['Copper','T:The charge came from the hair because electrons moved from the hair to the balloon.']);
 // story: every beat, then the button to the contents
 await show('mode-investigate');for(let i=0;i<8;i++){const bt=p.locator('#mode-investigate button:visible',{hasText:/./}).filter({hasNotText:/Back|Next/}).last();if(!await bt.count())break;await tap(bt);await p.waitForTimeout(500);await bar.check(p,'story beat '+(i+2))}
+const sim=require('./simtest.js');const ctx={p,show,tap,bar,webkit};
 // part 10.1
 await show('c1-charge');await wrong('c1-charge','The proton');
 await staged('c1-charge',['The electron','coulomb (C)','The comb gains electrons.','T:Electrons moved from the hair to the comb so the hair lost electrons and became positive.']);
-await soonTest('c1-charge-lab',5);
+fails+=await sim.test(ctx,'c1-charge-lab','charge','cl-c1','Charge Lab','Charge bench',5);
 await show('c1-force');await wrong('c1-force','Rod Q is negatively charged.');
 await staged('c1-force',['Rod Q is positively charged.','Unlike charges attract.','T:Both combs gain electrons so both are negative, and like charges repel.']);
 // part 10.2
 await show('c1-current');await wrong('c1-current','2 C of charge passes a point in total.');
 await staged('c1-current',['2 C of charge passes a point every second.','Ions','Both electrons and ions','T:Copper has free electrons that carry charge but plastic has no charges free to move.']);
-await soonTest('c1-flow-lab',5);
+fails+=await sim.test(ctx,'c1-flow-lab','flow','cl-f2','Charge Lab','Flow bench',5);
 await show('c1-dir');await wrong('c1-dir','It flows from both terminals towards the lamp.');
 await staged('c1-dir',['It flows from the + terminal round to the − terminal.','In the opposite direction to the current','T:Conventional current flows from positive to negative but electrons flow from negative to positive.']);
 await show('c1-calc1');await wrong('c1-calc1','Q = I ÷ t');
@@ -65,7 +66,6 @@ await show('c1-calc1');for(const k of ['2','×','1','8','0','0','=']){await tap(
 await show('c1-calc2');await wrong('c1-calc2','I = Q × t');
 await staged('c1-calc2',['I = Q ÷ t',15,60,0.25,20000]);
 await notesTest('c1-notes',[['Electrons'],['Ions'],['Electrons','Ions'],['Amperes']]);
-await unloadTest('c1-flow-lab','flow','cl');
 // clash votes and payoffs (live frames)
 for(const s of ['sx-c1-vote1','sx-c1-vote2']){await show(s);await tap(p.locator('#'+s+' [data-click="set_pick_B"]'));await p.waitForTimeout(500);await bar.check(p,s+' after the vote')}
 for(const s of ['sx-c1-pay1','sx-c1-pay2']){await show(s);await p.fill('#'+s+' textarea','The rule is the other way round, so the statement is wrong.');await p.waitForTimeout(200);await tap(p.locator('#'+s+' [data-s="chk"]'));await p.waitForTimeout(700);await bar.check(p,s+' after Check')}

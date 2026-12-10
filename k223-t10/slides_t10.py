@@ -14,16 +14,41 @@ def sec(id_, kind, mode, inner, cls='slide', extra=''):
     return '<section %sclass="%s" id="%s" data-kind="%s" data-module="%s" data-persona-mode="%s" hidden="">%s</section>\n' % (extra, cls, id_, kind, MOD, mode, inner)
 def staged(id_, root, h1, src, kind='concept', mode='learn', pill='LEARN', art='learn', extra=''):
     return sec(id_, kind, mode, meta(art, pill, src) + '<h1>%s</h1><div class="rl-lab stg" id="%s"><div class="rl-fig"><p class="rl-cue"><b>LOOK AT</b><span></span></p><div class="rl-svgwrap"></div></div><div class="rl-card"></div></div>' % (h1, root), extra=extra)
+SIMT = json.load(open(os.path.join(H, 'sims', 'tasks.json'), encoding='utf-8')) if os.path.exists(os.path.join(H, 'sims', 'tasks.json')) else []
+SHOTALT = {'charge': 'The Charge Lab opening screen: hair, a balloon, two rods and two cloths on a bench, with two empty threads below',
+           'flow': 'The Charge Lab opening screen: a cell, an open switch and a lamp in a circuit, with places for two ammeters',
+           'emf': 'The Circuit Bench opening screen: a shelf of AA, C, D and 9 V cells, a voltmeter and a circuit with an empty cell holder',
+           'wire': 'The Circuit Bench opening screen: three nichrome wires A, B and C on a metre rule, with a power supply, an ammeter and a voltmeter'}
+def ready(L): return os.path.exists(os.path.join(H, 'sims', L['sim'] + '.html')) and any(t['slide'] for t in SIMT if t['id'] in L['tasks'])
+def shot(key):
+    import base64, io
+    from PIL import Image
+    im = Image.open(os.path.join(H, 'sims', 'shot-%s.png' % key)).convert('RGB'); im.thumbnail((960, 960))
+    b = io.BytesIO(); im.save(b, 'WEBP', quality=72); return base64.b64encode(b.getvalue()).decode()
 def lab(id_, h1, src):
     L = LABS[id_]; n = len(L['tasks'])
     dots = ''.join('<li data-q="%s">%d</li>' % (t, i + 1) for i, t in enumerate(L['tasks']))
-    host = ('<div class="h10-simhost h10-soon" data-sim="%s">'
-            '<figure class="h10-simshot h10-simpic"><img data-labph="%s" alt="%s"><figcaption data-labcr="%s"></figcaption></figure>'
-            '<div class="h10-simcard"><p class="h10-simkick">%s</p><p class="h10-simname">%s</p><p>%s</p>'
-            '<p class="h10-simgo h10-soonpill" role="status">Coming soon</p>'
-            '<p>The questions will be at the side of the %s.</p><ol class="h10-simq" aria-label="%d questions">%s</ol></div></div>'
-            % (L['key'], L['photo'], html.escape(L['alt']), L['photo'], 'Play the game' if L['game'] else 'Open the lab', html.escape(L['name']),
-               html.escape(L['what']), 'game' if L['game'] else 'lab', n, dots))
+    thing = 'game' if L['game'] else 'lab'
+    if ready(L):   # the teacher's simulation is in: the Heat lab card with the simulation's real opening screen (11 Dec 2026)
+        by = {t['id']: t for t in SIMT}
+        ans = ''.join('<li><b>%s</b> %s</li>' % (html.escape(by[i]['question']), html.escape(str(by[i]['model'] or by[i]['correct']))) for i in L['tasks'])
+        host = ('<div class="h10-simhost" data-sim="%s">'
+                '<button type="button" class="h10-simshot" data-sim-open="%s" aria-label="Open %s"><img src="data:image/webp;base64,%s" alt="%s"><span>Tap to open</span></button>'
+                '<div class="h10-simcard"><p class="h10-simkick">%s</p><p class="h10-simname">%s</p><p>%s</p>'
+                '<button type="button" class="h10-simgo" data-sim-open="%s">Open %s</button>'
+                '<p>The questions are at the side of the %s.</p><p class="h10-simprog">Answered: <b data-sim-count>0</b> of %d</p><ol class="h10-simq">%s</ol>'
+                '<details class="h10-simans"><summary>Answers</summary><ol>%s</ol></details></div></div>'
+                % (L['key'], L['key'], html.escape(L['name']), shot(L['key']), html.escape(SHOTALT[L['key']]),
+                   'Play the game' if L['game'] else 'Open the lab', html.escape(L['name']), html.escape(L['what']), L['key'], html.escape(L['name']),
+                   thing, n, dots, ans))
+    else:
+        host = ('<div class="h10-simhost h10-soon" data-sim="%s">'
+                '<figure class="h10-simshot h10-simpic"><img data-labph="%s" alt="%s"><figcaption data-labcr="%s"></figcaption></figure>'
+                '<div class="h10-simcard"><p class="h10-simkick">%s</p><p class="h10-simname">%s</p><p>%s</p>'
+                '<p class="h10-simgo h10-soonpill" role="status">Coming soon</p>'
+                '<p>The questions will be at the side of the %s.</p><ol class="h10-simq" aria-label="%d questions">%s</ol></div></div>'
+                % (L['key'], L['photo'], html.escape(L['alt']), L['photo'], 'Play the game' if L['game'] else 'Open the lab', html.escape(L['name']),
+                   html.escape(L['what']), thing, n, dots))
     return sec(id_, 'investigation', 'investigate', meta('investigate', 'LAB', src) + '<h1>%s</h1>' % h1 + host)
 def exit_(id_, h1, src, quiz):
     return sec(id_, 'assessment', 'test', meta('test', 'TEST', src) + '<h1>%s</h1><div class="quiz paper" data-quiz="%s"><p class="l-inst">Your answers are marked after question %d.</p><div class="quiz-items"></div><div class="actions"><button class="primary quiz-submit">Mark my answers</button><button class="quiz-retry">Revise answers</button></div><p class="quiz-status" aria-live="polite"></p></div>' % (h1, ','.join(quiz), len(quiz)))

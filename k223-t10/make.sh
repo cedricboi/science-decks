@@ -2,6 +2,7 @@
 set -e
 L=$1; H=/home/claude/t10; KIT=/home/claude/kit; ENGINE=/home/claude/science-decks/Phy1-L5.html
 cd $H
+timeout 60 node sims/extract_t10.js >/dev/null
 timeout 120 python3 slides_t10.py >/dev/null
 LESSON=$L OUT=$H/$L timeout 120 python3 t10comics.py >/dev/null
 LESSON=$L OUT=$H/$L timeout 120 python3 frames_t10.py >/dev/null

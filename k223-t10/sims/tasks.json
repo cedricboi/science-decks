@@ -1,0 +1,257 @@
+[
+ {
+  "id": "cl-c1",
+  "slide": "c1-charge-lab",
+  "kind": "choice",
+  "question": "A polythene rod is rubbed with a woollen cloth. The rod becomes negatively charged. Which statement about the cloth is correct?",
+  "options": [
+   "The cloth becomes positively charged, because the cloth loses electrons to the rod.",
+   "The cloth becomes negatively charged, because the cloth gains electrons from the rod.",
+   "The cloth has no charge, because only the rod is charged.",
+   "The cloth becomes positively charged, because the cloth gains protons from the rod."
+  ],
+  "correct": "The cloth becomes positively charged, because the cloth loses electrons to the rod.",
+  "model": "A. The cloth becomes positively charged, because the cloth loses electrons to the rod.",
+  "unit": ""
+ },
+ {
+  "id": "cl-c2",
+  "slide": "c1-charge-lab",
+  "kind": "choice",
+  "question": "A negatively charged polythene rod hangs next to a positively charged acetate rod. What happens?",
+  "options": [
+   "The rods repel, because like charges repel.",
+   "The rods attract, because unlike charges attract.",
+   "The rods attract, because like charges attract.",
+   "Nothing happens, because the rods are insulators."
+  ],
+  "correct": "The rods attract, because unlike charges attract.",
+  "model": "B. The rods attract, because unlike charges attract.",
+  "unit": ""
+ },
+ {
+  "id": "cl-c3",
+  "slide": "c1-charge-lab",
+  "kind": "written",
+  "question": "State the unit of electric charge. [1]",
+  "options": [],
+  "correct": "",
+  "model": "coulomb (C)",
+  "unit": ""
+ },
+ {
+  "id": "cl-c4",
+  "slide": "c1-charge-lab",
+  "kind": "choice",
+  "question": "Two balloons are rubbed on hair and hung side by side. Each balloon is then rubbed more, so each gains more electrons. What happens to the gap between the balloons?",
+  "options": [
+   "The gap increases, because the balloons repel more strongly.",
+   "The gap decreases, because the balloons attract more strongly.",
+   "The gap stays the same, because the type of charge stays the same.",
+   "The gap decreases, because the balloons lose their charge."
+  ],
+  "correct": "The gap increases, because the balloons repel more strongly.",
+  "model": "A. The gap increases, because the balloons repel more strongly.",
+  "unit": ""
+ },
+ {
+  "id": "cl-own-charge",
+  "slide": "c1-charge-lab",
+  "kind": "written",
+  "question": "Explain why a balloon rubbed on hair becomes negatively charged while the hair becomes positively charged. [2]",
+  "options": [],
+  "correct": "",
+  "model": "Electrons are transferred from the hair to the balloon. The balloon gains electrons, so the balloon becomes negatively charged. The hair loses electrons, so the hair becomes positively charged.",
+  "unit": ""
+ },
+ {
+  "id": "cl-f1",
+  "slide": "c1-flow-lab",
+  "kind": "number",
+  "question": "Run the circuit with lamp P for 10.0 s. State the charge that passes the counting gate, in coulombs (C). [1]",
+  "options": [],
+  "correct": 2.5,
+  "model": "2.5 C",
+  "unit": "C"
+ },
+ {
+  "id": "cl-f2",
+  "slide": "c1-flow-lab",
+  "kind": "choice",
+  "question": "Ammeter A1 is in the wire before the lamp and ammeter A2 is in the wire after the lamp. Which statement about the readings is correct?",
+  "options": [
+   "A2 reads less than A1, because the lamp uses up some of the current.",
+   "A2 reads the same as A1, because the current is not used up by the lamp.",
+   "A2 reads more than A1, because the lamp adds charge.",
+   "A2 reads zero, because all the charge stops in the lamp."
+  ],
+  "correct": "A2 reads the same as A1, because the current is not used up by the lamp.",
+  "model": "B. A2 reads the same as A1, because the current is not used up by the lamp.",
+  "unit": ""
+ },
+ {
+  "id": "cl-f3",
+  "slide": "c1-flow-lab",
+  "kind": "choice",
+  "question": "Switch on the Electron flow view. In which direction do the electrons flow in the copper wires?",
+  "options": [
+   "From the negative terminal to the positive terminal, in the opposite direction to the conventional current.",
+   "From the positive terminal to the negative terminal, in the same direction as the conventional current.",
+   "From both terminals towards the lamp.",
+   "The electrons do not move."
+  ],
+  "correct": "From the negative terminal to the positive terminal, in the opposite direction to the conventional current.",
+  "model": "A. From the negative terminal to the positive terminal, in the opposite direction to the conventional current.",
+  "unit": ""
+ },
+ {
+  "id": "cl-f4",
+  "slide": "c1-flow-lab",
+  "kind": "choice",
+  "question": "The copper wire in one part of the circuit is replaced by a beaker of salt solution. Which particles carry the charge through the salt solution?",
+  "options": [
+   "Electrons only",
+   "Ions",
+   "Protons",
+   "No particles, because a solution cannot conduct"
+  ],
+  "correct": "Ions",
+  "model": "B. Ions",
+  "unit": ""
+ },
+ {
+  "id": "cl-own-flow",
+  "slide": "c1-flow-lab",
+  "kind": "written",
+  "question": "A current of 0.25 A flows through a lamp for 40 s. Calculate the charge that flows through the lamp. [2]",
+  "options": [],
+  "correct": "",
+  "model": "Q = It = 0.25 × 40 = 10 C",
+  "unit": "C"
+ },
+ {
+  "id": "cb-e1",
+  "slide": "c2-emf-lab",
+  "kind": "number",
+  "question": "Connect the voltmeter across the D cell. State the reading on the voltmeter, in volts (V). [1]",
+  "options": [],
+  "correct": 1.5,
+  "model": "1.5 V",
+  "unit": "V"
+ },
+ {
+  "id": "cb-e2",
+  "slide": "c2-emf-lab",
+  "kind": "choice",
+  "question": "The voltmeter is moved from the AA cell to the D cell. Which statement is correct?",
+  "options": [
+   "Both cells have an e.m.f. of 1.5 V, because the e.m.f. does not depend on the size of the cell.",
+   "The D cell has a larger e.m.f., because the D cell is bigger.",
+   "The AA cell has a larger e.m.f., because the AA cell is newer.",
+   "Neither cell has an e.m.f. until it is in a circuit."
+  ],
+  "correct": "Both cells have an e.m.f. of 1.5 V, because the e.m.f. does not depend on the size of the cell.",
+  "model": "A. Both cells have an e.m.f. of 1.5 V, because the e.m.f. does not depend on the size of the cell.",
+  "unit": ""
+ },
+ {
+  "id": "cb-e3",
+  "slide": "c2-emf-lab",
+  "kind": "choice",
+  "question": "The p.d. across the lamp is 1.5 V. Which statement is correct?",
+  "options": [
+   "1.5 C of charge flows through the lamp every second.",
+   "1.5 J of work is done to drive each coulomb of charge through the lamp.",
+   "1.5 A flows through the lamp.",
+   "The lamp stores 1.5 J of energy."
+  ],
+  "correct": "1.5 J of work is done to drive each coulomb of charge through the lamp.",
+  "model": "B. 1.5 J of work is done to drive each coulomb of charge through the lamp.",
+  "unit": ""
+ },
+ {
+  "id": "cb-e4",
+  "slide": "c2-emf-lab",
+  "kind": "choice",
+  "question": "The cell is run until it is flat. What has happened to the charges in the circuit?",
+  "options": [
+   "The charges are still in the circuit, but the cell can no longer do work to drive them round.",
+   "The charges have all been used up by the lamp.",
+   "The charges have gone back into the cell.",
+   "The charges have leaked out of the wires."
+  ],
+  "correct": "The charges are still in the circuit, but the cell can no longer do work to drive them round.",
+  "model": "A. The charges are still in the circuit, but the cell can no longer do work to drive them round.",
+  "unit": ""
+ },
+ {
+  "id": "cb-own-emf",
+  "slide": "c2-emf-lab",
+  "kind": "written",
+  "question": "State what is meant by the e.m.f. of a cell. [1]",
+  "options": [],
+  "correct": "",
+  "model": "The e.m.f. of a cell is the work done by the cell in driving a unit charge around a complete circuit.",
+  "unit": ""
+ },
+ {
+  "id": "cb-w1",
+  "slide": "c2-wire-lab",
+  "kind": "number",
+  "question": "Set the clip at 0.50 m on wire A. State the current, in amperes (A). [1]",
+  "options": [],
+  "correct": 0.25,
+  "model": "0.25 A",
+  "unit": "A"
+ },
+ {
+  "id": "cb-w2",
+  "slide": "c2-wire-lab",
+  "kind": "number",
+  "question": "Calculate the resistance of 0.50 m of wire A, in ohms (Ω). [2]",
+  "options": [],
+  "correct": 8,
+  "model": "R = V ÷ I = 2.0 ÷ 0.25 = 8.0 Ω",
+  "unit": "Ω"
+ },
+ {
+  "id": "cb-w3",
+  "slide": "c2-wire-lab",
+  "kind": "choice",
+  "question": "The length of wire A between the clips is doubled from 0.50 m to 1.00 m. What happens to the resistance of the wire?",
+  "options": [
+   "The resistance doubles.",
+   "The resistance halves.",
+   "The resistance stays the same.",
+   "The resistance increases by 0.50 Ω."
+  ],
+  "correct": "The resistance doubles.",
+  "model": "A. The resistance doubles.",
+  "unit": ""
+ },
+ {
+  "id": "cb-w4",
+  "slide": "c2-wire-lab",
+  "kind": "choice",
+  "question": "Wire B has twice the cross-sectional area of wire A. Both lengths are 0.50 m. Which statement is correct?",
+  "options": [
+   "Wire B has half the resistance of wire A.",
+   "Wire B has twice the resistance of wire A.",
+   "Both wires have the same resistance.",
+   "Wire B has four times the resistance of wire A."
+  ],
+  "correct": "Wire B has half the resistance of wire A.",
+  "model": "A. Wire B has half the resistance of wire A.",
+  "unit": ""
+ },
+ {
+  "id": "cb-own-wire",
+  "slide": "c2-wire-lab",
+  "kind": "written",
+  "question": "Describe how the resistance of a wire depends on its length and on its cross-sectional area. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The resistance of a wire is directly proportional to its length and inversely proportional to its cross-sectional area. The longer the wire, the larger its resistance. The thicker the wire, the smaller its resistance.",
+  "unit": ""
+ }
+]

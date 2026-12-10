@@ -16,7 +16,9 @@ function build(){ov=document.createElement('div');ov.className='h10-simov';ov.hi
 function unzoom(){if(!ov)return;var z=parseFloat(getComputedStyle(document.documentElement).zoom)||1;ov.style.zoom=z&&Math.abs(z-1)>.001?String(1/z):''}
 addEventListener('resize',function(){if(cur)unzoom()});
 function editing(){var d=document.documentElement,b=document.body;return d.classList.contains('sx-on')||b.classList.contains('sx-on')}
-function unload(k){var f=frames[k];if(!f)return;try{f.src='about:blank';f.removeAttribute('srcdoc');f.remove()}catch(e){}delete frames[k]}
+/* leaving a lab: tell the simulation to pause first (it stops its clock and sound), hide its frame, then blank and remove it */
+function unload(k){var f=frames[k];if(!f)return;delete frames[k];try{f.contentWindow.postMessage({type:'pause'},'*')}catch(e){}try{f.style.visibility='hidden'}catch(e){}
+ setTimeout(function(){try{f.src='about:blank';f.removeAttribute('srcdoc');f.remove()}catch(e){}},150)}
 function open(k){if(!INST[k]||!blob(k))return;if(!ov)build();for(var x in frames)if(x!==k)unload(x);cur=k;ov.querySelector('b').textContent=INST[k][2];var st=ov.querySelector('.h10-simstage');
  if(!frames[k]){var f=document.createElement('iframe');f.name='sim-'+k;f.title=INST[k][2];f.setAttribute('allow','fullscreen; autoplay');f.setAttribute('allowfullscreen','');f.srcdoc=src(k);st.appendChild(f);frames[k]=f}
  unzoom();ov.hidden=false;document.body.classList.add('h10-simopen');setTimeout(function(){try{frames[k].focus()}catch(e){}},60)}

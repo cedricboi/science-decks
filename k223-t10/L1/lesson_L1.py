@@ -18,10 +18,19 @@ OBJ = {'c1-st': 'LOa', 'c1-q': 'LOa', 'c1-f': 'LOb', 'c1-c': 'LOc', 'c1-d': 'LOd
 STAGED = _json.loads(_sp.check_output(['node', _os.path.join(_H, 'tools', 'extract_tasks.js'), _os.path.join(_D, 'content.js')]))
 def staged_ids(slide): return [t['id'] for t in STAGED if ROOT[t['root']] == slide]
 
+# the simulations' own questions (sims/tasks.json, read from each simulation by sims/extract_t10.js), 11 Dec 2026
+SIMT = _json.load(open(_os.path.join(_H, 'sims', 'tasks.json'), encoding='utf-8'))
+SIMOBJ = {'c1-charge-lab': 'LOb', 'c1-flow-lab': 'LOc'}
+def sim_tasks(T):
+    for t in SIMT:
+        if t['slide'] in SIMOBJ:
+            T(t['id'], t['slide'], t['question'], t['options'] or None, t['correct'], t['model'], t['kind'], unit=t.get('unit', ''), obj=SIMOBJ[t['slide']])
+
 def tasks(T):
     for t in STAGED:
         T(t['id'], ROOT[t['root']], t['question'], t['options'] or None, t['correct'], t['model'], t['kind'], why=t['why'], unit=t['unit'],
           obj=next(v for k, v in OBJ.items() if t['id'].startswith(k)))
+    sim_tasks(T)
     # exit ticket: one question per idea, the starter's misconception and the story, all in new contexts
     T('c1-x1', 'c1-exit', 'Two balloons are each rubbed on a woollen jumper and hung side by side. Both balloons become negatively charged. Which statement is correct?',
       ['The balloons move apart, because like charges repel.', 'The balloons move together, because like charges attract.',
