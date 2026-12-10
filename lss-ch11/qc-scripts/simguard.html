@@ -1,0 +1,25 @@
+<script id="lss-sim-guard">
+/* Sim guard (QC 11 Dec 2026). When students move off a lab slide, close the simulation overlay and unload
+   any simulation iframe that the new slide does not open, so a sim left running cannot keep using memory.
+   The sim reloads fresh the next time it is opened. Answers already sent are kept in StudentRecords.
+   Works with the h10 sim embed (.h10-simov, iframe name "sim-KEY", buttons [data-sim-open="KEY"]) and does nothing when no sims are embedded. */
+(function(){
+var D=document;
+function stage(){return D.querySelector('.stage')}
+function current(){var S=stage();if(!S)return null;var k=S.children;for(var i=0;i<k.length;i++){if(k[i].classList&&k[i].classList.contains('slide')&&!k[i].hidden)return k[i]}return null}
+function keysOn(sl){var o={};if(!sl)return o;[].forEach.call(sl.querySelectorAll('[data-sim-open]'),function(b){o[b.getAttribute('data-sim-open')]=1});return o}
+function frames(){return D.querySelectorAll('.h10-simstage iframe')}
+function unload(f){try{if(f.getAttribute('data-guard-off')==='1')return;if(f.hasAttribute('srcdoc')){f.__lssDoc=f.srcdoc;f.removeAttribute('srcdoc')}f.setAttribute('data-guard-off','1');f.src='about:blank'}catch(e){}}
+function reload(f){try{if(f.getAttribute('data-guard-off')!=='1')return;f.removeAttribute('data-guard-off');f.removeAttribute('src');if(f.__lssDoc)f.srcdoc=f.__lssDoc}catch(e){}}
+var last=null;
+function onSlide(){var sl=current();if(!sl||sl===last)return;last=sl;var keep=keysOn(sl);
+ var ov=D.querySelector('.h10-simov');if(ov&&!ov.hidden&&window.h10Sim){try{window.h10Sim.close()}catch(e){ov.hidden=true}}
+ [].forEach.call(frames(),function(f){var k=(f.name||'').replace(/^sim-/,'');if(!keep[k])unload(f)})}
+function onOverlay(){var ov=D.querySelector('.h10-simov');if(!ov||ov.hidden)return;[].forEach.call(frames(),function(f){if(!f.hidden)reload(f)})}
+function start(){var S=stage();if(!S)return;
+ new MutationObserver(onSlide).observe(S,{attributes:true,attributeFilter:['hidden'],subtree:true,childList:true});
+ new MutationObserver(function(){var ov=D.querySelector('.h10-simov');if(ov&&!ov.__lssGuard){ov.__lssGuard=1;new MutationObserver(onOverlay).observe(ov,{attributes:true,attributeFilter:['hidden'],subtree:true})}}).observe(D.body,{childList:true});
+ onSlide()}
+if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>

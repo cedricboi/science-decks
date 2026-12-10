@@ -1,0 +1,12 @@
+const pw=require('playwright');
+(async()=>{const br=process.argv[3]||'webkit';const b=await pw[br].launch();const p=await (await b.newContext({viewport:{width:1024,height:768},hasTouch:true})).newPage();
+let crashed=false;p.on('crash',()=>crashed=true);const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,100)));
+await p.goto('file://'+require('path').resolve(process.argv[2])+'?present=0');await p.waitForTimeout(4000);
+const st=()=>p.evaluate(()=>{const ov=document.querySelector('.h10-simov');return {ov:ov?!ov.hidden:null,frames:[...document.querySelectorAll('.h10-simstage iframe')].map(f=>f.name+':'+(f.hasAttribute('srcdoc')?'loaded':'off')+':'+(f.contentDocument&&f.contentDocument.body?f.contentDocument.body.children.length:'x'))}});
+await p.evaluate(()=>deckGo('c1-lab-cd'));await p.waitForTimeout(1500);
+await p.locator('#c1-lab-cd [data-sim-open]').first().tap();await p.waitForTimeout(3000);console.log('opened',JSON.stringify(await st()));
+await p.evaluate(()=>deckGo('c1-sort'));await p.waitForTimeout(1500);console.log('left',JSON.stringify(await st()));
+await p.evaluate(()=>deckGo('c1-lab-cd'));await p.waitForTimeout(1500);console.log('back (closed)',JSON.stringify(await st()));
+await p.locator('#c1-lab-cd [data-sim-open]').first().tap();await p.waitForTimeout(3000);console.log('reopened',JSON.stringify(await st()));
+await p.locator('.h10-simback').tap();await p.waitForTimeout(800);console.log('back button, same slide',JSON.stringify(await st()));
+console.log('crashed',crashed,'errors',JSON.stringify(errs));await b.close()})();
