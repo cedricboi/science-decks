@@ -1,0 +1,267 @@
+[
+ {
+  "id": "se-r1",
+  "slide": "e1-race-lab",
+  "kind": "choice",
+  "question": "Radio waves and X-rays are sent from Mars to Earth at the same moment. Which statement about their arrival at Earth is correct?",
+  "options": [
+   "The X-rays arrive first, because X-rays have a much higher frequency than radio waves.",
+   "Both arrive at the same time, because all electromagnetic waves travel at the same speed in a vacuum.",
+   "The radio waves arrive first, because radio waves have a longer wavelength.",
+   "The X-rays arrive first, because X-rays carry more energy."
+  ],
+  "correct": "Both arrive at the same time, because all electromagnetic waves travel at the same speed in a vacuum.",
+  "model": "B. Both arrive at the same time, because all electromagnetic waves travel at the same speed in a vacuum."
+ },
+ {
+  "id": "se-r2",
+  "slide": "e1-race-lab",
+  "kind": "number",
+  "question": "State the speed of electromagnetic waves in a vacuum in metres per second (m/s). [1]",
+  "options": [],
+  "correct": 300000000,
+  "model": "3.0 × 10⁸ m/s"
+ },
+ {
+  "id": "se-r3",
+  "slide": "e1-race-lab",
+  "kind": "choice",
+  "question": "Mars moves from 2.05 × 10¹¹ m to 4.0 × 10¹¹ m from Earth. Which statement about the radio signal is correct?",
+  "options": [
+   "The time taken increases and the speed stays the same.",
+   "The time taken stays the same and the speed increases.",
+   "The time taken increases and the speed decreases.",
+   "The time taken and the speed both stay the same."
+  ],
+  "correct": "The time taken increases and the speed stays the same.",
+  "model": "A. The time taken increases and the speed stays the same."
+ },
+ {
+  "id": "se-r4",
+  "slide": "e1-race-lab",
+  "kind": "written",
+  "question": "Describe the direction of vibration of an electromagnetic wave compared with its direction of travel. [1]",
+  "options": [],
+  "correct": "",
+  "model": "The direction of vibration is perpendicular to the direction of travel, so an electromagnetic wave is a transverse wave."
+ },
+ {
+  "id": "se-own-race",
+  "slide": "e1-race-lab",
+  "kind": "written",
+  "question": "A student says gamma rays from a star reach Earth before visible light because gamma rays carry more energy. Explain whether the student is correct. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The student is not correct. All electromagnetic waves travel at the same speed of 3.0 × 10⁸ m/s in a vacuum, so the gamma rays and the visible light reach Earth at the same time."
+ },
+ {
+  "id": "se-o1",
+  "slide": "e1-order-lab",
+  "kind": "written",
+  "question": "Arrange the seven regions in order of increasing frequency.",
+  "options": [],
+  "correct": "",
+  "model": "In order of increasing frequency, the regions are radio waves, microwaves, infrared, visible light, ultraviolet, X-rays and gamma rays."
+ },
+ {
+  "id": "se-o2",
+  "slide": "e1-order-lab",
+  "kind": "choice",
+  "question": "As the frequency of an electromagnetic wave increases, what happens to its wavelength?",
+  "options": [
+   "The wavelength decreases.",
+   "The wavelength increases.",
+   "The wavelength stays the same.",
+   "The wavelength increases, then decreases."
+  ],
+  "correct": "The wavelength decreases.",
+  "model": "A. As the frequency of an electromagnetic wave increases, its wavelength decreases."
+ },
+ {
+  "id": "se-o3",
+  "slide": "e1-order-lab",
+  "kind": "written",
+  "question": "Name the region of the electromagnetic spectrum between microwaves and visible light. [1]",
+  "options": [],
+  "correct": "",
+  "model": "infrared"
+ },
+ {
+  "id": "se-o4",
+  "slide": "e1-order-lab",
+  "kind": "choice",
+  "question": "A TV remote control gives out waves of wavelength 9.4 × 10⁻⁷ m. Which detector shows the signal?",
+  "options": [
+   "the eye",
+   "the phone camera",
+   "the radio",
+   "the X-ray film"
+  ],
+  "correct": "the phone camera",
+  "model": "B. The phone camera."
+ },
+ {
+  "id": "se-own-order",
+  "slide": "e1-order-lab",
+  "kind": "written",
+  "question": "Explain why our eyes cannot see the signal from a TV remote control. [2]",
+  "options": [],
+  "correct": "",
+  "model": "Our eyes can only detect visible light. Infrared radiation has a longer wavelength than visible light, so our eyes cannot detect infrared radiation."
+ },
+ {
+  "id": "rb-s1",
+  "slide": "e2-see-lab",
+  "kind": "choice",
+  "question": "X-rays are passed through a hand onto a detector screen. Which statement explains why the bones show up clearly?",
+  "options": [
+   "The bones absorb more X-rays than the soft tissue.",
+   "The bones give out X-rays of their own.",
+   "The soft tissue absorbs more X-rays than the bones.",
+   "The X-rays travel faster through the soft tissue than through the bones."
+  ],
+  "correct": "The bones absorb more X-rays than the soft tissue.",
+  "model": "A"
+ },
+ {
+  "id": "rb-s2",
+  "slide": "e2-see-lab",
+  "kind": "written",
+  "question": "State the region of the electromagnetic spectrum that makes the security marks on a bank note glow. [1]",
+  "options": [],
+  "correct": "",
+  "model": "ultraviolet"
+ },
+ {
+  "id": "rb-s3",
+  "slide": "e2-see-lab",
+  "kind": "choice",
+  "question": "Ultraviolet radiation and gamma rays can both kill bacteria. Spices are sealed in plastic packs. Which statement is correct?",
+  "options": [
+   "Gamma rays are used, because gamma rays pass through the plastic pack.",
+   "Ultraviolet radiation is used, because ultraviolet radiation passes through the plastic pack.",
+   "Gamma rays are used, because gamma rays heat the spices.",
+   "Ultraviolet radiation is used, because ultraviolet radiation is absorbed by the bacteria only."
+  ],
+  "correct": "Gamma rays are used, because gamma rays pass through the plastic pack.",
+  "model": "A"
+ },
+ {
+  "id": "rb-s4",
+  "slide": "e2-see-lab",
+  "kind": "written",
+  "question": "Suggest why X-rays, and not visible light, are used to check the inside of a suitcase at the airport. [2]",
+  "options": [],
+  "correct": "",
+  "model": "Visible light cannot pass through the suitcase. X-rays pass through the clothes but are absorbed by metal, so metal objects inside the suitcase show up on the image."
+ },
+ {
+  "id": "rb-own-see",
+  "slide": "e2-see-lab",
+  "kind": "written",
+  "question": "Describe how microwaves heat food in a microwave oven. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The water in the food absorbs the microwaves. The energy carried by the microwaves heats the water, so the food becomes hot."
+ },
+ {
+  "id": "rb-c1",
+  "slide": "e2-cells-lab",
+  "kind": "written",
+  "question": "Infrared radiation from a heater falls on the skin for a long time. State the hazard. [1]",
+  "options": [],
+  "correct": "",
+  "model": "Over-exposure to infrared radiation heats living tissue, so infrared radiation can burn the skin."
+ },
+ {
+  "id": "rb-c2",
+  "slide": "e2-cells-lab",
+  "kind": "choice",
+  "question": "Which statement explains why X-rays are more harmful to living cells than infrared radiation?",
+  "options": [
+   "X-rays are ionising radiation that can remove electrons from atoms.",
+   "X-rays travel through living cells much faster than infrared radiation does.",
+   "X-rays have a longer wavelength than infrared radiation.",
+   "X-rays heat the cells more than infrared radiation."
+  ],
+  "correct": "X-rays are ionising radiation that can remove electrons from atoms.",
+  "model": "A"
+ },
+ {
+  "id": "rb-c3",
+  "slide": "e2-cells-lab",
+  "kind": "written",
+  "question": "A radiographer takes many X-ray images every day. Suggest two ways the radiographer avoids over-exposure to X-rays. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The radiographer stands behind a lead screen while the X-rays are on. The radiographer wears a lead apron. (Also accept: leaves the room during the exposure.)"
+ },
+ {
+  "id": "rb-c4",
+  "slide": "e2-cells-lab",
+  "kind": "choice",
+  "question": "Which region of the electromagnetic spectrum from the Sun causes sunburn?",
+  "options": [
+   "infrared radiation",
+   "ultraviolet radiation",
+   "visible light",
+   "microwaves"
+  ],
+  "correct": "ultraviolet radiation",
+  "model": "B"
+ },
+ {
+  "id": "rb-own-cells",
+  "slide": "e2-cells-lab",
+  "kind": "written",
+  "question": "Compare the hazard of over-exposure to microwaves with the hazard of over-exposure to gamma rays. [2]",
+  "options": [],
+  "correct": "",
+  "model": "Over-exposure to microwaves heats living tissue, so microwaves can burn the tissue. Gamma rays are ionising radiation and can remove electrons from atoms, so over-exposure to gamma rays can damage or modify living cells."
+ },
+ {
+  "id": "sd-l1",
+  "slide": "e2-dispatch",
+  "kind": "written",
+  "question": "Level 1 score (sent when level 1 ends)",
+  "options": [],
+  "correct": "",
+  "model": "Points out of 800, plus the time bonus."
+ },
+ {
+  "id": "sd-l2",
+  "slide": "e2-dispatch",
+  "kind": "written",
+  "question": "Level 2 score (sent when level 2 ends)",
+  "options": [],
+  "correct": "",
+  "model": "Points out of 700, plus the time bonus."
+ },
+ {
+  "id": "sd-l3",
+  "slide": "e2-dispatch",
+  "kind": "written",
+  "question": "Level 3 score (sent when level 3 ends)",
+  "options": [],
+  "correct": "",
+  "model": "Points out of 600, plus the time bonus."
+ },
+ {
+  "id": "sd-safe",
+  "slide": "e2-dispatch",
+  "kind": "written",
+  "question": "X-rays, not gamma rays, are used to take an image of a broken arm. Explain why. [2]",
+  "options": [],
+  "correct": "",
+  "model": "X-rays pass through soft tissue but are absorbed by bone, so the bone shows up on the image. Gamma rays pass through the bone as well, so the bone does not show up clearly."
+ },
+ {
+  "id": "sd-own",
+  "slide": "e2-dispatch",
+  "kind": "number",
+  "question": "A microwave oven gives out microwaves of wavelength 0.122 m. Calculate the frequency of the microwaves in hertz (Hz). [2]",
+  "options": [],
+  "correct": 2460000000,
+  "model": "2.5 × 10⁹ Hz (accept 2.46 × 10⁹ Hz). f = v ÷ λ = 3.0 × 10⁸ ÷ 0.122 = 2.46 × 10⁹ Hz."
+ }
+]

@@ -1,0 +1,317 @@
+{
+ "rover": {
+  "file": "PIA24542",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "rover.jpg"
+ },
+ "dsn": {
+  "file": "PIA26147",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "dsn.jpg"
+ },
+ "jezero": {
+  "file": "PIA24744",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "jezero.jpg"
+ },
+ "sun": {
+  "file": "GSFC_20171208_Archive_e002035",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "sun.jpg"
+ },
+ "flare": {
+  "file": "GSFC_20171208_Archive_e001208",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "flare.jpg"
+ },
+ "mars": {
+  "file": "GSFC_20171208_Archive_e000332",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "mars.jpg"
+ },
+ "firstlook": {
+  "file": "PIA24430",
+  "licence": "public domain",
+  "artist": "NASA",
+  "source": "NASA Image and Video Library",
+  "raw": "firstlook.jpg"
+ },
+ "roentgen": {
+  "file": "File:First medical X-ray by Wilhelm Röntgen of his wife Anna Bertha Ludwig's hand - 18951222.jpg",
+  "licence": "Public domain",
+  "artist": ".mw-parser-output .commons-creator-table{background-color:#f0f0ff;box-sizing:bor",
+  "source": "Wikimedia Commons",
+  "raw": "roentgen.jpg"
+ },
+ "humanir": {
+  "file": "File:Human-Infrared.jpg",
+  "licence": "Public domain",
+  "artist": "NASA/IPAC",
+  "source": "Wikimedia Commons",
+  "raw": "humanir.jpg"
+ },
+ "remote": {
+  "file": "File:TV remote control.jpg 01.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Stegodonte",
+  "source": "Wikimedia Commons",
+  "raw": "remote.jpg"
+ },
+ "microwave": {
+  "file": "File:Open microwave oven.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "MichalPL",
+  "source": "Wikimedia Commons",
+  "raw": "microwave.jpg"
+ },
+ "xrayhand": {
+  "file": "File:X-ray of the hand of a 9 year old male - dorsoplantar.jpg",
+  "licence": "Public domain",
+  "artist": "Staff at the Department of Radiology, UC San Diego Health .",
+  "source": "Wikimedia Commons",
+  "raw": "xrayhand.jpg"
+ },
+ "airportir": {
+  "file": "File:Airport Thermographic Camera.jpg",
+  "licence": "CC BY 3.0",
+  "artist": "איתן טל Etan Tal",
+  "source": "Wikimedia Commons",
+  "raw": "airportir.jpg"
+ },
+ "foghorn": {
+  "file": "File:Foghorns.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Drw25 at English Wikipedia",
+  "source": "Wikimedia Commons",
+  "raw": "foghorn.jpg"
+ },
+ "slinky": {
+  "file": "File:01 Slinky.jpg",
+  "licence": "CC BY 4.0",
+  "artist": "Tramonto5",
+  "source": "Wikimedia Commons",
+  "raw": "slinky.jpg"
+ },
+ "uvlamp": {
+  "file": "File:Germicidal Lamp 1.jpg",
+  "licence": "CC BY 2.5",
+  "artist": "Atlant",
+  "source": "Wikimedia Commons",
+  "raw": "uvlamp.jpg"
+ },
+ "radiomast": {
+  "file": "File:Hillmorton radio masts.jpg",
+  "licence": "Public domain",
+  "artist": "G-Man",
+  "source": "Wikimedia Commons",
+  "raw": "radiomast.jpg"
+ },
+ "prism": {
+  "file": "File:Light through prism.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Hankwang at English Wikipedia",
+  "source": "Wikimedia Commons",
+  "raw": "prism.jpg"
+ },
+ "radiotel": {
+  "file": "File:CSIRO ScienceImage 4350 CSIROs Parkes Radio Telescope with moon in the background.jpg",
+  "licence": "CC BY 3.0",
+  "artist": "division, CSIRO",
+  "source": "Wikimedia Commons",
+  "raw": "radiotel.jpg"
+ },
+ "ripples": {
+  "file": "File:Narvijärvi ripples.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "kallerna",
+  "source": "Wikimedia Commons",
+  "raw": "ripples.jpg"
+ },
+ "pir": {
+  "file": "File:Motion detector.jpg",
+  "licence": "Public domain",
+  "artist": "CHG",
+  "source": "Wikimedia Commons",
+  "raw": "pir.jpg"
+ },
+ "endoscope": {
+  "file": "File:Insertion tip of endoscope.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "melvil",
+  "source": "Wikimedia Commons",
+  "raw": "endoscope.jpg"
+ },
+ "sunbed": {
+  "file": "File:Tanning bed, May 2009 (brightened).jpg",
+  "licence": "CC BY 2.0",
+  "artist": "TimOve",
+  "source": "Wikimedia Commons",
+  "raw": "sunbed.jpg"
+ },
+ "weld": {
+  "file": "File:RT Film Making a Radiograph.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Bernoullies",
+  "source": "Wikimedia Commons",
+  "raw": "weld.jpg"
+ },
+ "cobalt": {
+  "file": "File:Cobalt 60 stored under water when not in use.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Swimmaaj",
+  "source": "Wikimedia Commons",
+  "raw": "cobalt.jpg"
+ },
+ "radiotherapy": {
+  "file": "File:Varian TruBeam.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Michael Goodyear",
+  "source": "Wikimedia Commons",
+  "raw": "radiotherapy.jpg"
+ },
+ "uvwater": {
+  "file": "File:Cutaway model of UV disinfection unit used in NEWater water treatment plants.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Z22",
+  "source": "Wikimedia Commons",
+  "raw": "uvwater.jpg"
+ },
+ "phonemast": {
+  "file": "File:Cell tower aerial.jpg",
+  "licence": "CC0",
+  "artist": "Wikideas1",
+  "source": "Wikimedia Commons",
+  "raw": "phonemast.jpg"
+ },
+ "leadshield": {
+  "file": "File:Lead shielding.jpg",
+  "licence": "Public domain",
+  "artist": "Changlc",
+  "source": "Wikimedia Commons",
+  "raw": "leadshield.jpg"
+ },
+ "uvback": {
+  "file": "File:Sunscreen on back under normal and UV light.jpg",
+  "licence": "CC0",
+  "artist": "Photograph by Andrew Steele ( https://andrewsteele.co.uk ), jointly released int",
+  "source": "Wikimedia Commons",
+  "raw": "uvback.jpg"
+ },
+ "sunscreen": {
+  "file": "File:SPF15SunBlock.JPG",
+  "licence": "Public domain",
+  "artist": "Simon Speed",
+  "source": "Wikimedia Commons",
+  "raw": "sunscreen.jpg"
+ },
+ "thermdog": {
+  "file": "File:Infrared dog.jpg",
+  "licence": "Public domain",
+  "artist": "NASA/IPAC",
+  "source": "Wikimedia Commons",
+  "raw": "thermdog.jpg"
+ },
+ "weldxray": {
+  "file": "File:Cologne Germany Examination-of-fitting-xray-01.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "CEphoto, Uwe Aranas",
+  "source": "Wikimedia Commons",
+  "raw": "weldxray.jpg"
+ },
+ "baggage": {
+  "file": "File:VTBS-luggage screening.JPG",
+  "licence": "Public domain",
+  "artist": "User:Mattes",
+  "source": "Wikimedia Commons",
+  "raw": "baggage.jpg"
+ },
+ "banknote": {
+  "file": "File:US $20 under blacklight.jpg",
+  "licence": "Public domain",
+  "artist": "Scott Nazelrod",
+  "source": "Wikimedia Commons",
+  "raw": "banknote.jpg"
+ },
+ "strawberry": {
+  "file": "File:Garden strawberry (Fragaria × ananassa) single2.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Ivar Leidus",
+  "source": "Wikimedia Commons",
+  "raw": "strawberry.jpg"
+ },
+ "xraymachine": {
+  "file": "File:Xraymachine.JPG",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Thomas Bjørkan",
+  "source": "Wikimedia Commons",
+  "raw": "xraymachine.jpg"
+ },
+ "fault": {
+  "file": "File:Electrical fault.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Hotflashhome",
+  "source": "Wikimedia Commons",
+  "raw": "fault.jpg"
+ },
+ "alarm": {
+  "file": "File:Burglar alarm.JPG",
+  "licence": "Public domain",
+  "artist": "self-made",
+  "source": "Wikimedia Commons",
+  "raw": "alarm.jpg"
+ },
+ "fibre2": {
+  "file": "File:A bunch of optic fibres made of plastic.JPG",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Amangeldyurazov",
+  "source": "Wikimedia Commons",
+  "raw": "fibre2.jpg"
+ },
+ "rfid2": {
+  "file": "File:13.56MHz RFID tags.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Anonymous Agent",
+  "source": "Wikimedia Commons",
+  "raw": "rfid2.jpg"
+ },
+ "grill": {
+  "file": "File:Grilling.jpg",
+  "licence": "CC BY 2.5",
+  "artist": "Brian Chu",
+  "source": "Wikimedia Commons",
+  "raw": "grill.jpg"
+ },
+ "heater": {
+  "file": "File:Oil Heater 5293.jpg",
+  "licence": "CC BY 3.0",
+  "artist": "Ashley Pomeroy",
+  "source": "Wikimedia Commons",
+  "raw": "heater.jpg"
+ },
+ "changi": {
+  "file": "File:Singapore Changi Airport Terminal 2 06-08-2025(18).jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "LN9267",
+  "source": "Wikimedia Commons",
+  "raw": "changi.jpg"
+ },
+ "changiair": {
+  "file": "File:Aerial view of Singapore Changi Airport and Changi Air Base - 20110523.jpg",
+  "licence": "CC BY 3.0",
+  "artist": "Pulkitsangal .",
+  "source": "Wikimedia Commons",
+  "raw": "changiair.jpg"
+ }
+}
