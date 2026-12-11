@@ -15,4 +15,4 @@ Seven lesson decks (L1 to L7) and their editable Studio twins, as published on 1
 - `qc/`: the QC report, the video candidates for preview and the photo to-do.
 - `qc-scripts/`: the round 2 scripts (blur removal, sim guard, engine-task trim, textbook additions, photo swaps) and the WebKit walk and sim guard tests.
 
-Embedded labs: Change Detective and Equation Forge (L1), Atom Accountant and Mass Balance Lab (L2), Reaction Sorter Rush (L3), Indicator Lab (L5). The other L4 to L7 labs are still to come.
+Embedded labs: Change Detective and Equation Forge (L1), Atom Accountant and Mass Balance Lab (L2), Reaction Sorter Rush (L3), Acid Test Gold Rush (L4), Indicator Lab (L5). The other L4 to L7 labs are still to come.
