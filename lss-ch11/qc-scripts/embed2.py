@@ -20,9 +20,11 @@ INFO = {
  'rr': ('Reaction Sorter Rush', 'c3-lab-rr'),
  'il': ('Indicator Lab', 'c5-lab-il'),
  'gr': ('Acid Test Gold Rush', 'c4-lab-gr'),
+ 'pr': ('pH Rescue', 'c5-lab-pr'),
+ 'rl': ('Reactions of Acids Lab', 'c4-lab-rl'),
 }
-DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il'], 'L4': ['gr']}
-NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il'], 'L4': ['gr']}   # lab slides still showing "Coming soon"
+DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl']}
+NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl']}   # lab slides still showing "Coming soon"
 
 def optlist(q):
     o = q.get('opts')

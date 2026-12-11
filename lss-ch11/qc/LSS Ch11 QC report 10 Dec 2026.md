@@ -1,6 +1,6 @@
 # LSS Chapter 11 Chemical Changes: independent QC report
 
-10 December 2026, with rounds 2 to 5 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
+10 December 2026, with rounds 2 to 6 on 11 December 2026. Independent final QC of the seven lesson decks (L1 to L7) and their Studio twins, against the lesson-gold-standard skill and the LSS Ch10 Heat deck. The QC did not build the decks.
 
 ## What this run could not see
 
@@ -8,6 +8,23 @@
 - Screens were seen through the kit's headless checks and contact sheets at 1024x768 and 1277x633, not on a real iPad or the 1080p laptop.
 - The Teacher Hub view was checked only as far as the deck goes: each deck carries its topicId (lss-ch11-l1 to lss-ch11-l7, course physics-6091, same as Heat) and the presenter view opens on every slide. The live Hub link was not tested with a signed-in class.
 - Main PC was out, so the work used the artifacts and the science-decks repo only.
+
+## Round 6: Reactions of Acids Lab in L4 and pH Rescue in L5 (11 December 2026)
+
+- **Embedded:**
+  - The Reactions of Acids Lab (version 1796949822-2215, with its "Science view: a model" card) is at c4-lab-rl. L4 now has both of its labs.
+  - pH Rescue (version 1796949876-4dd0, using the Figure 11.23 colours that match the Indicator Lab) is at c5-lab-pr. L5 now has both of its labs.
+  - Each sim is byte for byte the artifact in the deck, the twin and both Studio saves. The labs already in those decks (Acid Test Gold Rush and the Indicator Lab) are unchanged byte for byte.
+  - **No `?part=` for either.** The Reactions of Acids Lab's build record lists no parts. In pH Rescue, `?part=` opens one patient straight away and skips the start screen and the stomach-first order, so the deck opens it on its normal start.
+  - Both have the Heat lab look, with each sim's real opening screen. The last two "Coming soon" cards in L4 and L5 are gone.
+  - Task ids l4-rl1 to l4-rl4 and l5-pr1 to l5-pr3 are in lesson-tasks, with the question text word for word from each sim. The letter answers for l4-rl2 and l5-pr2 are recorded as the full option text.
+- **Pause and unload:** this is the same bridge as rounds 3 to 5. Closing a lab posts {type:'pause'}, and reopening it posts {type:'resume'}. Leaving the slide pauses the sim and unloads it. Every sim's blocks are registered in the twin's stored source.
+- **Checks (all pass):**
+  - Lab play-through for all four labs in L4 and L5, in Chromium 1024x768 and 1277x633, WebKit with touch at 1180x820, and the twins at 1280x720. Each sim received pause, resume, pause, and was unloaded after the slide was left.
+  - WebKit full walks with every lab opened and left: L4 deck and twin 32 of 32 slides, L5 deck and twin 28 of 28. The arrow-key walks were clean.
+  - Studio save test: both saved copies of each twin reopen with the full slide count and no errors, carry both sims byte for byte, and each lab opens and records in each copy.
+  - Kit suite: L4 and L5 both pass.
+- **For Mr Cedric, from the Reactions of Acids Lab build record:** the builder's own polish critic still scored its screens 5 to 7 out of 8, so the record marks it "not yet at standard" even though every rule and test passes. Its list of remaining first changes is in the record. pH Rescue's patient cards still use drawn characters, because two Commons photos could not be downloaded (see its record).
 
 ## Round 5: Acid Test Gold Rush embedded in L4 (11 December 2026)
 
@@ -136,11 +153,11 @@ Round 1 said that moving between slides with the deck's goSlide crashes headless
 
 ## Left for Mr Cedric
 
-1. **Sims still to embed or build.** Six labs for L4 to L7: pH Rescue and the Reactions of Acids Lab are being fixed, the Electroplating Bench is built, and Cause Hunter, Rust Race and Rust Defender are still to build. Their slides still show "Coming soon". When each one is embedded, register its blocks in the twin's stored source the same way as in round 3.
+1. **Sims still to embed or build.** Four labs remain: the Electroplating Bench and Cause Hunter (L6) are built and waiting, and Rust Race and Rust Defender (L7) are still being built. Their slides still show "Coming soon". When each one is embedded, register its blocks in the twin's stored source the same way as in round 3.
 2. **Videos.** Pick from "LSS Ch11 video candidates 11 Dec 2026". It also notes that L4's "Making sodium chloride crystals" video sits in the carbonate part.
 3. **Comics.** Comic art is still stick-figure placeholders. Parts with no comic: L3 3.2. L4 4.2, 4.3. L5 5.1, 5.2, 5.4. L7 7.1, 7.3, 7.4.
 4. **Photos.** See "LSS Ch11 photo to-do". The Tokyo medal photo is soft, the magnesium ribbon crop is small, and three Canva images are still thumbnail size.
-5. **Studio saves and sims (fixed in round 3).** Save editable and Save student copy now keep every embedded lab in L1 to L5.
+5. **Studio saves and sims (fixed in round 3).** Save editable and Save student copy now keep every embedded lab in L1 to L5 (nine labs).
 6. **Homework pages** are plain, with no Activity Book page numbers.
 7. **Hub.** Open each deck from the student hub once to confirm it shows in the Teacher Hub, including the two new L4 questions.
 8. **Guided calculations.** Chapter 11 has no calculations, so none were needed.
