@@ -1,0 +1,107 @@
+{
+ "bulb": {
+  "file": "File:Lamp with lit incandescent light bulb and black background.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Basile Morin",
+  "source": "Wikimedia Commons",
+  "raw": "bulb.jpg"
+ },
+ "batteries": {
+  "file": "File:AA Batteries (51825378856).jpg",
+  "licence": "CC BY 2.0",
+  "artist": "ajay_suresh",
+  "source": "Wikimedia Commons",
+  "raw": "batteries.jpg"
+ },
+ "multimeter": {
+  "file": "File:Biasing battery diode vom 1000.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Cyril Mechkov -- Circuit-fantasist",
+  "source": "Wikimedia Commons",
+  "raw": "multimeter.jpg"
+ },
+ "torch": {
+  "file": "File:Flashlight.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "KMJ at German Wikipedia",
+  "source": "Wikimedia Commons",
+  "raw": "torch.jpg"
+ },
+ "resistors": {
+  "file": "File:Electronic-Axial-Lead-Resistors-Array.jpg",
+  "licence": "Public domain",
+  "artist": "Evan-Amos",
+  "source": "Wikimedia Commons",
+  "raw": "resistors.jpg"
+ },
+ "ammeter": {
+  "file": "File:An Ammeter.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Jeremyida002",
+  "source": "Wikimedia Commons",
+  "raw": "ammeter.jpg"
+ },
+ "toaster": {
+  "file": "File:Toaster with filament glowing.JPG",
+  "licence": "CC BY-SA 3.0",
+  "artist": "Meganbeckett27",
+  "source": "Wikimedia Commons",
+  "raw": "toaster.jpg"
+ },
+ "led": {
+  "title": "File:Red LED.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Mister rf",
+  "raw": "led.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "pearlstreet": {
+  "title": "File:Laying the electrical Tubes electric lines under street Edison Pearl Street Utility June 21 1882 Harpers Weekly - detail.png",
+  "licence": "Public domain",
+  "artist": "W. P. Snyder",
+  "raw": "pearlstreet.png",
+  "source": "Wikimedia Commons"
+ },
+ "xmastree": {
+  "title": "File:Electric trees (27490071599).jpg",
+  "licence": "CC BY-SA 2.0",
+  "artist": "Christian Collins",
+  "raw": "xmastree.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "socket": {
+  "title": "File:Uk 13a double socket.jpg",
+  "licence": "Public domain",
+  "artist": "Ianinhoose at English Wikipedia",
+  "raw": "socket.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "fuse": {
+  "title": "File:Selection of Fuses.JPG",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Pfnicholls",
+  "raw": "fuse.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "fairylights": {
+  "title": "File:Decorative Bottle Lamp.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Dhanushya ravikumar",
+  "raw": "fairylights.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "switch": {
+  "title": "File:Open knife switch.jpg",
+  "licence": "CC BY-SA 3.0",
+  "artist": "AYL",
+  "raw": "switch.jpg",
+  "source": "Wikimedia Commons"
+ },
+ "rheostat": {
+  "title": "File:Sliding rheostat.jpg",
+  "licence": "CC BY-SA 4.0",
+  "artist": "Stephanie cheks",
+  "raw": "rheostat.jpg",
+  "source": "Wikimedia Commons"
+ }
+}

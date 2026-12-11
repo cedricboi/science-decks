@@ -1,0 +1,219 @@
+/* Topic 1 Energy: the live models, the sorter and the Patent Office game, in the new look */
+.en-sv-s{font:600 19px "Nunito Sans","Segoe UI",sans-serif;fill:#3E4258}
+.en-sv-b{font:800 21px "Nunito Sans","Segoe UI",sans-serif;fill:#15151B}
+.en-sv-v{font:800 21px "Nunito Sans","Segoe UI",sans-serif;fill:#15151B}
+.en-at-l{font:700 17px "Nunito Sans","Segoe UI",sans-serif;fill:#C6CDE6;letter-spacing:.04em}
+.en-at-s{font:700 16px "Nunito Sans","Segoe UI",sans-serif;fill:#EEF1F8}
+.en-at-r{font:800 17px "Nunito Sans","Segoe UI",sans-serif;fill:#FF8A6B}
+.en-child{touch-action:none}
+.rl-svgbox:has(.en-child){touch-action:none}
+/* controls under a model: a light strip that belongs to the drawing */
+body.newlook .en-ctrl{display:flex;flex-direction:column;gap:8px;padding:10px 14px 4px;font:700 16px var(--nl-body,"Nunito Sans",sans-serif);color:#15151B}
+body.newlook .en-ctrl .en-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 !important;padding:0 !important;background:none !important;border:0 !important}
+body.newlook .en-ctrl .en-lab{min-width:92px;font-weight:800;color:#15151B}
+body.newlook .en-ctrl .rl-slide span{color:#3E4258 !important;font-size:15px}
+body.newlook .en-ctrl input[type=range]{flex:1;min-width:120px;accent-color:#12163A}
+body.newlook .en-ctrl output{min-width:70px;text-align:right;font-weight:800;color:#15151B}
+body.newlook .en-ctrl .stg-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:0 !important}
+body.newlook .en-acts{gap:10px}
+body.newlook .en-act{border-radius:999px;padding:9px 18px;min-height:44px;border:2px solid #12163A;background:#12163A;color:#fff;font:800 16px var(--nl-body);cursor:pointer}
+body.newlook .en-act.quiet{background:transparent;color:#12163A}
+body.newlook .en-act:disabled{opacity:.4;cursor:default}
+body.newlook .en-chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:0 0 8px !important}
+/* cover: jump links to the three sub-chapters */
+body.newlook .en-jump{margin-top:14px;font:600 16px var(--nl-body);color:var(--nl-soft)}
+body.newlook .en-jump button{background:none;border:1px solid var(--nl-line);color:#fff;border-radius:999px;padding:6px 14px;margin:4px 6px 0 0;font:700 15px var(--nl-body);cursor:pointer}
+/* ---------- Energy Sorter ---------- */
+.en-sort{width:min(1100px,100%);box-sizing:border-box;display:flex;flex-direction:column;gap:clamp(12px,2.4vh,22px);max-width:1100px;margin:clamp(8px,2vh,24px) auto 0;padding:0 clamp(12px,3vw,40px)}
+.en-sort-top{display:flex;flex-direction:column;align-items:center;gap:10px}
+.en-sort-count{margin:0;font:800 14px var(--nl-body,"Nunito Sans");letter-spacing:.2em;text-transform:uppercase;color:#C6CDE6}
+.en-sort-card{width:min(640px,100%);min-height:clamp(110px,17vh,150px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px 28px;border-radius:26px;background:#FBF6EA;color:#15151B;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:en-in .5s cubic-bezier(.16,.84,.24,1) backwards}
+.en-sort-card b{font:800 clamp(24px,3.4vw,36px)/1.15 "Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.02em}
+.en-sort-ask{font:700 16px "Nunito Sans",sans-serif;color:#3E4258}
+.en-sort-card.done span{font:700 18px "Nunito Sans",sans-serif;color:#3E4258}
+.en-sort-fb{margin:0;min-height:26px;font:700 19px "Nunito Sans",sans-serif;text-align:center;border-radius:14px;padding:4px 14px}
+.en-sort-fb.good{color:#B8ECD0;background:rgba(143,214,176,.16)}
+.en-sort-fb.bad{color:#FFC2B8;background:rgba(255,157,144,.14)}
+.en-bins{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+/* 25 Nov 2026: the bins sit centred under the centred card, whatever their number */
+body.newlook .en-bins .en-bin{flex:0 1 260px;align-items:center !important;text-align:center !important}
+body.newlook .en-bin{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:14px 18px;min-height:clamp(70px,11vh,96px);border-radius:20px;background:rgba(18,22,58,.72) !important;border:2px solid rgba(238,241,248,.25) !important;color:#fff !important;text-align:left;cursor:pointer;transition:border-color .2s,transform .2s;box-shadow:none !important;border-radius:20px !important}
+body.newlook .en-bin b{color:#fff !important;font:800 clamp(18px,2vw,24px)/1.1 "Bricolage Grotesque","Segoe UI",sans-serif}
+body.newlook .en-bin span{color:#C6CDE6 !important;font:600 15px "Nunito Sans",sans-serif;color:#C6CDE6}
+body.newlook .en-bin:hover:not(:disabled){border-color:rgba(238,241,248,.6) !important;transform:translateY(-2px)}
+body.newlook .en-bin.full{border-color:rgba(143,214,176,.55) !important}
+.en-bin i{position:absolute;right:14px;top:12px;font-style:normal;font-weight:800;color:#8FD6B0}
+.en-bin:disabled{cursor:default}
+.en-sort-end{display:flex;justify-content:center}
+@keyframes en-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+/* ---------- Patent Office ---------- */
+.po{max-width:1080px;margin:clamp(8px,2vh,24px) auto 0;padding:0 clamp(12px,3vw,40px);color:#fff;font-family:"Nunito Sans","Segoe UI",sans-serif}
+.po-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.po-lv{font:800 14px "Nunito Sans";letter-spacing:.2em;text-transform:uppercase;color:#C6CDE6}
+.po-score{font:800 22px "Bricolage Grotesque",sans-serif;color:#fff;padding:6px 16px;border-radius:999px;border:1px solid rgba(238,241,248,.3)}
+.po-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:center}
+.po-intro{display:block;max-width:760px;padding:26px 32px;border-radius:26px;background:rgba(18,22,58,.72);border:1px solid rgba(238,241,248,.18)}
+.po-intro p{font:600 20px/1.45 "Nunito Sans";color:#DDE2F4;margin:0 0 14px}
+.po-big{font:800 clamp(28px,3.4vw,40px)/1.1 "Bricolage Grotesque",sans-serif !important;color:#fff !important}
+.po-file{padding:22px 26px;border-radius:24px;background:#F6F1E6;color:#12163A;box-shadow:0 24px 60px rgba(0,0,0,.5);animation:en-in .5s cubic-bezier(.16,.84,.24,1) backwards}
+.po-name{margin:0 0 12px;font:800 clamp(24px,2.6vw,32px) "Bricolage Grotesque",sans-serif;letter-spacing:-.02em}
+.po-cols{display:grid;grid-template-columns:1fr 1.25fr;gap:18px}
+.po-k{margin:0 0 6px;font:800 13px "Nunito Sans";letter-spacing:.16em;text-transform:uppercase;color:#3E4675}
+.po-file ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.po-file li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border-radius:12px;background:#fff;font:700 17px "Nunito Sans"}
+.po-file li b{font:800 19px "Nunito Sans";white-space:nowrap}
+.po-in{width:96px;height:40px;border-radius:10px;border:2px solid #3E4675;font:800 19px "Nunito Sans";text-align:right;padding:0 8px;color:#12163A}
+.po-act{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.po-ask{margin:0;font:700 21px/1.35 "Nunito Sans";color:#fff}
+.po-btns{display:flex;gap:12px;flex-wrap:wrap}
+.po-btns button,.po-act>button:not(.primary){min-height:54px;padding:0 28px;border-radius:999px;border:2px solid rgba(238,241,248,.45);background:rgba(18,22,58,.72);color:#fff;font:800 19px "Nunito Sans";cursor:pointer}
+.po-btns button:hover{border-color:#fff}
+.po-fb{margin:0;padding:12px 16px;border-radius:16px;font:700 19px/1.4 "Nunito Sans"}
+.po-fb.good{background:rgba(143,214,176,.16);color:#B8ECD0}
+.po-fb.bad{background:rgba(255,157,144,.14);color:#FFC2B8}
+.po-stamp{display:inline-block;margin:0 0 16px !important;padding:10px 22px;border:4px solid #C6CDE6;border-radius:12px;font:800 30px "Bricolage Grotesque",sans-serif !important;letter-spacing:.06em;text-transform:uppercase;color:#C6CDE6 !important;transform:none}
+.po-stamp.win{border-color:#8FD6B0;color:#8FD6B0 !important}
+@media (max-width:900px){.po-body{grid-template-columns:1fr}body.newlook .en-bins .en-bin{flex-basis:calc(50% - 6px)}}
+@media (prefers-reduced-motion:reduce){.en-sort-card,.po-file{animation:none}}
+
+/* cover: a small chip after each question jumps to its sub-chapter */
+body.newlook .en-go{display:inline-block;margin-left:8px;padding:2px 12px;border-radius:999px;border:1px solid var(--nl-line);background:transparent;color:#fff;font:800 14px var(--nl-body);vertical-align:2px;cursor:pointer}
+body.newlook .en-go:hover{border-color:#fff}
+/* the starter's line names where its questions come from */
+body.newlook #k1-starter .question-pager::before{content:none !important}
+/* one amber thing at a time: while a slide's own Check, sorter or game is the next press, the bottom Next is quiet */
+/* the rules that quiet the footer Next (Check, sorter, game) are in the kit, newlook.css (26 Nov 2026) */
+
+/* the controls sit in as few rows as fit, so the drawing keeps its size */
+body.newlook .rl-lab.nl-tall > .rl-fig .rl-svgwrap svg.rl-svg,body.newlook .rl-lab.nl-wide > .rl-fig .rl-svgwrap svg.rl-svg{max-height:min(56vh,var(--en-svgmax,56vh)) !important}
+body.newlook .en-ctrl{flex-direction:row !important;flex-wrap:wrap;align-items:center;gap:8px 22px !important;padding:8px 12px 2px !important}
+body.newlook .en-ctrl .en-row{flex:0 1 auto}
+body.newlook .en-ctrl .en-row.rl-slide{flex:1 1 300px}
+body.newlook .en-ctrl .en-lab{min-width:0 !important}
+body.newlook .en-ctrl .stg-tabs button{border-radius:999px !important;min-height:40px;padding:6px 14px !important;border:2px solid rgba(18,22,58,.35) !important;background:#fff !important;color:#12163A !important;font:800 15px var(--nl-body) !important;box-shadow:none !important}
+body.newlook .en-ctrl .stg-tabs button[aria-pressed="true"]{background:#12163A !important;color:#fff !important;border-color:var(--nl-amber) !important}
+body.newlook .en-ctrl .rl-nudge{border-radius:50% !important;width:40px;height:40px;min-width:40px}
+body.newlook .rl-lab .en-chips button{border-radius:999px !important;min-height:38px;padding:5px 14px !important;font:800 15px var(--nl-body) !important;background:#fff !important;color:#12163A !important;border:2px solid rgba(18,22,58,.35) !important;box-shadow:none !important}
+body.newlook .rl-lab .en-chips button[aria-pressed="true"]{background:#12163A !important;color:#fff !important;border-color:var(--nl-amber) !important}
+body.newlook .rd-hero .en-go{display:inline-block !important;width:auto !important;height:auto !important;min-height:0 !important;padding:2px 12px !important;border-radius:999px !important;border:1px solid rgba(238,241,248,.4) !important;background:transparent !important;color:#fff !important;font:800 14px var(--nl-body) !important;box-shadow:none !important}
+/* the starter's choice questions are taller than Lesson 5's number questions, so the question type is a step smaller */
+body.newlook #k1-starter .question h2{font-size:clamp(22px,2.3vw,28px) !important;line-height:1.2 !important}
+body.newlook #k1-starter .task-options label{min-height:44px !important;padding-top:4px !important;padding-bottom:4px !important}
+/* on narrower screens the buttons name themselves, so the row labels go and the drawing keeps its size */
+
+body.newlook .en-ctrl .en-row.rl-slide{flex-basis:200px !important}
+body.newlook .rd-hero .l-outcomes li{position:relative;padding-right:58px}
+body.newlook .rd-hero .l-outcomes .en-go{position:absolute !important;right:0;top:2px}
+body.newlook .en-ctrl .en-act{border-radius:999px !important;box-shadow:none !important;border:2px solid #12163A !important;background:#12163A !important;color:#fff !important;padding:8px 18px !important;min-height:42px !important;font:800 15px var(--nl-body) !important}
+body.newlook .en-ctrl .en-act.quiet{background:#fff !important;color:#12163A !important}
+body.newlook .en-ctrl .en-act:disabled{opacity:.4 !important}
+/* the homework line that closes each part: quiet, beside the content, never amber */
+body.newlook .en-hw{display:flex;align-items:baseline;gap:14px;max-width:1100px;margin:clamp(12px,2.4vh,22px) auto 0;padding:12px 20px;border-radius:18px;background:rgba(18,22,58,.72);border:1px solid rgba(238,241,248,.22);font:600 clamp(16px,1.5vw,20px)/1.4 var(--nl-body);color:#EEF1F8}
+body.newlook .en-hw b{flex:none;font:800 13px var(--nl-body);letter-spacing:.2em;text-transform:uppercase;color:#C6CDE6}
+body.newlook .sx-f-key .en-hw{margin:clamp(14px,3cqh,28px) 0 0;max-width:min(100%,1000px);font-size:clamp(16px,min(1.6cqw,3.2cqh),22px)}
+body.newlook section.slide p.en-hw{background:rgba(18,22,58,.72) !important;color:#EEF1F8 !important;border:1px solid rgba(238,241,248,.22) !important;box-shadow:none !important;width:fit-content;max-width:min(1100px,92%)}
+body.newlook section.slide p.en-hw span{color:#EEF1F8 !important}
+body.newlook section.slide p.en-hw b{color:#C6CDE6 !important}
+/* a starter without a whiteboard: the question card sits centred at a readable width */
+body.newlook #k1-starter .question-pager{max-width:860px !important;margin-left:auto !important;margin-right:auto !important}
+/* homework preview: the workbook pages stand on the sky with a soft shadow */
+body.newlook .en-hwp .sx-pic img{filter:drop-shadow(0 18px 40px rgba(0,0,0,.55))}
+/* the drawing inside a live model never replays an entrance once it is on screen */
+body.newlook .rl-lab .rl-svgbox svg.rl-svg *{animation:none !important}
+
+/* ===== Comic breaks (24 Nov 2026): one per part, three panels, one panel per click when presenting ===== */
+@font-face{font-family:'Patrick Hand';src:url(__PATRICK_HAND__) format('woff2');font-display:block}
+.en-comic{display:flex;flex-direction:column;align-items:center;gap:clamp(12px,2.2vh,20px);margin:clamp(8px,2vh,24px) auto 0;padding:0 clamp(12px,3vw,40px)}
+.en-cstrip{display:flex;justify-content:center;gap:16px;margin:0}
+.en-cpanel{--ph:min(calc(100 * var(--nvh,1vh) - 340px - var(--cap,0px)), calc((min(1180px, 86 * var(--nvw,1vw)) - (var(--n) - 1) * 16px) / (var(--n) * var(--ar))));
+  height:var(--ph);width:calc(var(--ph) * var(--ar));display:block;border-radius:10px;box-shadow:0 18px 50px rgba(0,0,0,.45);flex:none}
+.en-cpw{flex:none;display:block;line-height:0}
+.en-lett{font-family:'Patrick Hand','Comic Sans MS',cursive;font-size:14.5px;fill:#1c1c28}
+.en-lett-art .en-lett{font-size:19px}
+.en-csci{display:flex;flex-direction:column;align-items:center;gap:12px;max-width:min(980px,92vw)}
+body.newlook .slide .en-csci-btn{font:800 18px/1 'Nunito Sans','Segoe UI',sans-serif !important;color:#EEF1F8 !important;background:rgba(16,20,52,.72) !important;border:1px solid rgba(238,241,248,.36) !important;
+  border-radius:999px !important;padding:13px 24px !important;cursor:pointer;box-shadow:none !important;transform:none !important;text-transform:none !important;letter-spacing:0 !important;clip-path:none !important;min-height:0 !important}
+body.newlook .slide .en-csci-btn::before,body.newlook .slide .en-csci-btn::after{content:none !important;display:none !important}
+body.newlook .slide .en-csci-btn:hover{border-color:rgba(238,241,248,.7) !important}
+body.newlook .slide .en-csci-btn[aria-expanded="true"]{display:none !important}
+.en-csci-t{margin:0;font:600 22px/1.4 'Nunito Sans','Segoe UI',sans-serif;color:#EEF1F8;background:rgba(16,20,52,.78);border:1px solid rgba(238,241,248,.18);border-radius:20px;padding:18px 24px;text-align:left}
+/* ===== K326 Lesson 1 additions ===== */
+.k1-sv-s{font:600 24px "Nunito Sans","Segoe UI",sans-serif;fill:#3E4258}
+.k1-sv-b{font:800 25px "Nunito Sans","Segoe UI",sans-serif;fill:#15151B}
+.k1-sv-t{font:700 28px "Nunito Sans","Segoe UI",sans-serif;fill:#15151B}
+.k1-sv-h{font:800 25px "Nunito Sans","Segoe UI",sans-serif;fill:#3E4675}
+.k1-sv-w{font:800 21px "Nunito Sans","Segoe UI",sans-serif;fill:#fff}
+.k1-sv-big{font:800 28px "Bricolage Grotesque","Segoe UI",sans-serif;fill:#15151B}
+body.newlook .k1-ctrl .k1-objs button{padding:6px 11px !important;min-height:38px;font-size:14px !important}
+body.newlook .k1-ctrl .k1-dist{min-width:72px;text-align:center;font:800 17px var(--nl-body);color:#15151B}
+body.newlook .k1-ctrl .k1-frow{gap:8px}
+.k1-sp-val{margin:0 0 14px;font:800 clamp(26px,2.8vw,34px)/1.15 "Bricolage Grotesque",sans-serif;color:#12163A}
+.k1-dial{display:flex;align-items:center;gap:18px}
+.k1-dial-v{min-width:150px;text-align:center;font:800 clamp(40px,4.6vw,58px)/1 "Bricolage Grotesque",sans-serif;color:#12163A}
+.k1-dial-v sup{font-size:58%;vertical-align:.9em}
+body.newlook .k1-dial .rl-nudge{width:56px !important;height:56px !important;min-width:56px;border-radius:50% !important;border:2px solid #12163A !important;background:#fff !important;color:#12163A !important;font:800 28px var(--nl-body) !important;box-shadow:none !important;cursor:pointer}
+body.newlook .k1-dial .rl-nudge:disabled{opacity:.35}
+/* the fuel beats: the drawing on the left, the words on the right (the same rule the kit uses for Lesson 5's drawing beat) */
+body.newlook #mode-investigate.ts:has(.l-beat[data-pic^="fuel"]:not([hidden])) .l-story-lines{left:54% !important}
+body.newlook #mode-investigate.ts:has(.l-beat[data-pic^="fuel"]:not([hidden])) .l-big.nl-long{font-size:clamp(28px,min(3.9vw,7vh),80px) !important;max-width:none}
+body.newlook #mode-investigate.ts .l-pic.l-pic-svg{z-index:3 !important}
+
+/* sims-host */
+body.newlook .h10-simhost{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:22px;align-items:center;width:100%;max-width:1240px;margin:0 auto}
+body.newlook .h10-simshot{position:relative;display:block;width:100%;padding:0 !important;border:0 !important;border-radius:24px !important;overflow:hidden;background:#070A1C !important;box-shadow:0 24px 70px rgba(0,0,0,.55);cursor:pointer;aspect-ratio:8/5;max-height:calc(100vh - 250px);margin:0 auto}
+body.newlook .h10-simshot img{display:block;width:100%;height:100%;object-fit:cover}
+body.newlook .h10-simshot span{position:absolute;left:14px;bottom:14px;background:rgba(7,10,28,.86);color:#EEF1F8;padding:8px 16px;border-radius:999px;font:800 16px/1.2 var(--nl-body)}
+body.newlook .h10-simshot:hover img{transform:scale(1.015);transition:transform .3s}
+body.newlook .h10-simcard{background:var(--nl-glass);border:1px solid var(--nl-line);border-radius:26px;box-shadow:0 24px 70px rgba(0,0,0,.55);padding:22px 24px;display:flex;flex-direction:column;gap:12px;color:var(--nl-ink)}
+body.newlook .h10-simkick{margin:0;font:800 14px/1.2 var(--nl-body);letter-spacing:.24em;text-transform:uppercase;color:var(--nl-soft)}
+body.newlook .h10-simcard .h10-simname{margin:0;font:800 34px/1.1 var(--nl-display);color:#fff}
+body.newlook .h10-simcard p{margin:0;font:600 19px/1.4 var(--nl-body);color:var(--nl-ink)}
+body.newlook .h10-simcard .h10-simprog{font:700 16px/1.3 var(--nl-body);color:var(--nl-soft)}
+body.newlook .h10-simgo{align-self:flex-start;min-height:52px;padding:0 26px !important;border:0 !important;border-radius:999px !important;background:#AEB6FF !important;color:#12163A !important;font:800 19px/1 var(--nl-body) !important;cursor:pointer;box-shadow:0 0 0 6px rgba(174,182,255,.2)}body.newlook .h10-simgo:hover{background:#fff !important}
+body.newlook .h10-simq{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+body.newlook .h10-simq li{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(238,241,248,.12);color:var(--nl-soft);font:800 15px/1 var(--nl-body)}
+body.newlook .h10-simq li.done{background:#3BB273;color:#fff}
+body.newlook .h10-simans{font:600 15px/1.35 var(--nl-body);color:var(--nl-ink);max-height:160px;overflow:auto}
+body.newlook .h10-simans summary{cursor:pointer;font-weight:800;color:#AEB6FF}
+body.newlook .h10-simans ol{margin:6px 0 0;padding-left:20px}body.newlook .h10-simans li{margin:4px 0}
+body.newlook:not(.lb-presenter) .h10-simans{display:none}
+@media (max-width:1100px){body.newlook .h10-simhost{gap:14px}body.newlook .h10-simcard{padding:16px 18px;gap:9px}body.newlook .h10-simcard .h10-simname{font-size:27px}body.newlook .h10-simcard p{font-size:16.5px}body.newlook .h10-simgo{min-height:46px;font-size:17px !important}}
+/* /sims-host */
+
+/* K326 L1 (8 Dec 2026): the cover has no sign-in line, the lab slides show Coming soon until the teacher's simulation comes back */
+body.newlook #welcome .identity{display:none !important}
+body.newlook .h10-simhost.k1-soon{grid-template-rows:auto auto}
+body.newlook .k1-soon .h10-simshot{cursor:default}
+body.newlook .k1-soonpill{align-self:flex-start;margin:4px 0 0 !important;padding:12px 22px;border-radius:999px;border:2px dashed rgba(174,182,255,.7);color:#AEB6FF !important;font:800 18px/1 var(--nl-body) !important;letter-spacing:.04em}
+body.newlook .k1-labcredit{grid-column:1;margin:-12px 0 0;font:600 13px/1.3 var(--nl-body);color:var(--nl-soft);text-align:left}
+
+/* compact cards for the iPad and the laptop in full screen (8 Dec 2026, COMMON_MISTAKES 1 and 74): less padding, smaller gaps,
+   and the question one step smaller, so a card with four options and its feedback stays above the bottom strip */
+@media (max-width:1200px),(max-height:760px){
+html body.newlook main section.slide .rl-card{padding:14px 18px !important}
+html body.newlook main section.slide .rl-card .rl-q{font-size:clamp(20px,2.3vw,24px) !important;margin-top:4px !important}
+html body.newlook main section.slide .rl-card .stg-name{font-size:19px !important;margin:4px 0 !important;line-height:1.3 !important}
+html body.newlook main section.slide .rl-card .rl-opts{margin-top:22px !important;gap:5px !important}
+html body.newlook main section.slide .rl-opts button{min-height:38px !important;padding:3px 14px !important;line-height:1.25 !important}
+html body.newlook main section.slide .rl-card .stg-p{margin:2px 0 !important;font-size:16px !important;line-height:1.35 !important}
+html body.newlook main section.slide .rl-card .rl-fb{margin:6px 0 0 !important;font-size:16px !important;line-height:1.35 !important}
+html body.newlook main section.slide .rl-card .rl-act{margin-top:8px !important}
+html body.newlook main section.slide .rl-card .rl-nav{margin-top:8px !important}
+}
+
+/* 8 Dec 2026: on the iPad and the laptop in full screen the photo and drawing slides give the card more room
+   (a photo slide's card was 380 px wide at 1024 x 768, so a four-option step ran under the bottom strip) */
+@media (max-width:1200px){
+html body.newlook main section.slide:is(#k1-starter,#k1-qty,#k1-timer) .rl-lab.nl-photo:not(.qz-lab){grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) !important;column-gap:20px !important}
+html body.newlook main section.slide:is(#k1-qty,#k1-base,#k1-prefix,#k1-calc1,#k1-calc2,#k1-calc3) :is(.rl-lab.nl-tall,.rl-lab.nl-wide){grid-template-columns:minmax(0,50fr) minmax(0,50fr) !important}
+html body.newlook main section.slide .qz-card .quiz.paper{zoom:1.08}
+}
+@media (max-height:760px){html body.newlook main section.slide .qz-card .quiz.paper{zoom:1.08}}
+/* 8 Dec 2026: the stack-of-paper calculation has two readings, so its table is one row taller than the Heat model */
+@media (max-width:1100px){html body.newlook main section.slide #st-calc3 .gc-read td{padding:3px 10px;font-size:18px}html body.newlook main section.slide #st-calc3 .gc-calc-keys button{min-height:40px}}
+/* the photo shrinks to its narrower column on these three slides, so it never covers the card */
+@media (max-width:1200px){
+html body.newlook main section.slide:is(#k1-starter,#k1-qty,#k1-timer) .rl-lab.nl-photo:not(.qz-lab) > .rl-fig{min-width:0 !important;max-width:100% !important}
+html body.newlook main section.slide:is(#k1-starter,#k1-qty,#k1-timer) .rl-lab.nl-photo:not(.qz-lab) .rl-svgwrap{max-width:100% !important}
+html body.newlook main section.slide:is(#k1-starter,#k1-qty,#k1-timer) .rl-lab.nl-photo:not(.qz-lab) svg.rl-svg{max-width:100% !important}
+}

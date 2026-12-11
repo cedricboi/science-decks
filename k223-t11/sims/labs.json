@@ -1,0 +1,87 @@
+{
+ "c1-draw-lab": {
+  "key": "draw",
+  "sim": "ck",
+  "q": "?part=draw",
+  "name": "Circuit Builder",
+  "game": false,
+  "photo": "multimeter",
+  "alt": "A digital multimeter connected to a cell",
+  "what": "Build real circuits on the bench from a cell, a switch, lamps, resistors, an LED and a fuse, and watch the circuit diagram draw itself beside them. Then draw a diagram yourself and build it.",
+  "tasks": [
+   "ck-d1",
+   "ck-d2",
+   "ck-d3",
+   "ck-d4",
+   "ck-own-draw"
+  ]
+ },
+ "c1-series-lab": {
+  "key": "series",
+  "sim": "ck",
+  "q": "?part=series",
+  "name": "Circuit Builder",
+  "game": false,
+  "photo": "fairylights",
+  "alt": "A string of small fairy lights inside a glass bottle",
+  "what": "Join lamps one after another. Move an ammeter to different points round the loop, put a voltmeter across each lamp, then add a third lamp and watch what changes.",
+  "tasks": [
+   "ck-s1",
+   "ck-s2",
+   "ck-s3",
+   "ck-s4",
+   "ck-own-series"
+  ]
+ },
+ "c2-par-lab": {
+  "key": "parallel",
+  "sim": "bb",
+  "q": "?part=parallel",
+  "name": "Branch Bench",
+  "game": false,
+  "photo": "socket",
+  "alt": "A wall socket with three rectangular holes",
+  "what": "Connect lamps in separate branches. Put ammeters in each branch and next to the cell, put a voltmeter across each branch, then add a branch and watch what changes.",
+  "tasks": [
+   "bb-p1",
+   "bb-p2",
+   "bb-p3",
+   "bb-p4",
+   "bb-own-par"
+  ]
+ },
+ "c2-whole-lab": {
+  "key": "whole",
+  "sim": "bb",
+  "q": "?part=whole",
+  "name": "Branch Bench",
+  "game": false,
+  "photo": "resistors",
+  "alt": "A row of small resistors with coloured bands",
+  "what": "Add resistors in series and in parallel, read the meter that measures their effective resistance and the ammeter next to the battery, then work out the current anywhere in the circuit.",
+  "tasks": [
+   "bb-w1",
+   "bb-w2",
+   "bb-w3",
+   "bb-w4",
+   "bb-own-whole"
+  ]
+ },
+ "c2-vault": {
+  "key": "vault",
+  "sim": "vc",
+  "q": "",
+  "name": "Vault Circuits",
+  "game": true,
+  "photo": "resistors",
+  "alt": "A row of small resistors with coloured bands",
+  "what": "Each vault lock opens only when exactly the right current flows through it. Build the right arrangement of resistors in series and in parallel, using the fewest parts, before you run out of fuses.",
+  "tasks": [
+   "vc-l1",
+   "vc-l2",
+   "vc-l3",
+   "vc-safe",
+   "vc-own"
+  ]
+ }
+}

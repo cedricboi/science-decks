@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>K223 Topic 11 · D.C. Circuits</title>
+<meta name="claude:search" content="A topic page for a secondary physics topic on d.c. circuits: circuit diagrams, series and parallel circuits and effective resistance, linking two lesson decks, their editable copies, a revision guide and a revision sheet. Night-sky look with a band comparing series and parallel.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;800&family=Outfit:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE the teacher's own front door to a topic | IDEA a night sky with series and parallel side by side as a band | LAYOUT one card per lesson, then revision */
+:root{color-scheme:dark;--ink:#F4F1EA;--soft:#B9BED6;--gold:#F2B84B;--card:rgba(18,22,58,.78);--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);font:17px/1.55 'Nunito Sans','Segoe UI',system-ui,sans-serif;background:radial-gradient(1200px 600px at 70% -10%,#2a2f78 0,transparent 60%),radial-gradient(900px 500px at -10% 110%,#3b1f5e 0,transparent 55%),#060A1E;min-height:100vh}
+.w{max-width:920px;margin:0 auto;padding:44px max(4vw,18px) 40px}
+.k{margin:0;font:800 13px/1 'Nunito Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--soft)}
+h1{margin:10px 0 6px;font:800 clamp(38px,7vw,64px)/1 'Outfit','Nunito Sans',sans-serif;letter-spacing:-.02em}
+.band{display:grid;grid-template-columns:repeat(2,1fr);gap:4px;margin:22px 0 8px;border-radius:12px;overflow:hidden}
+.band span{padding:12px 4px;text-align:center;font:800 13px/1.15 'Nunito Sans',sans-serif;color:#0b0f2a}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;margin-top:30px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 20px;backdrop-filter:blur(6px)}
+.card .n{font:800 13px/1 'Nunito Sans',sans-serif;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.card h2{margin:8px 0 6px;font:800 24px/1.15 'Outfit','Nunito Sans',sans-serif}
+.card p{margin:0 0 14px;color:var(--soft)}
+.card ul{margin:0 0 16px;padding-left:20px;color:var(--ink)}.card li{margin:2px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+a.b{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font:800 15px 'Nunito Sans',sans-serif;text-decoration:none}
+a.go{background:var(--gold);color:#1a1300}a.st{border:1.5px solid var(--line);color:var(--ink)}
+a.b:hover{filter:brightness(1.08)}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.rev{margin-top:16px}
+footer{margin-top:30px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="w">
+<p class="k">Science (Physics) · K223 · Topic 11</p>
+<h1>D.C. Circuits</h1>
+<div class="band" aria-label="How series and parallel circuits compare">
+<span style="background:#9fb3ff">Series: one path<br>same current everywhere, p.d.s add up</span><span style="background:#a8e6c8">Parallel: separate branches<br>currents add up, same p.d. across each</span>
+</div>
+<div class="axis"><span>R = R₁ + R₂</span><span>1/R = 1/R₁ + 1/R₂</span></div>
+<div class="lessons">
+<article class="card"><p class="n">Lesson 1 · 11.1 and 11.2</p><h2>How do we draw and build circuits, and what happens in a series circuit?</h2>
+<p>Story: Edward H. Johnson's electric Christmas tree in 1882, and the strings of lamps that all went dark.</p>
+<ul><li>Circuit symbols and circuit diagrams</li><li>Ammeters in series, voltmeters in parallel</li><li>Series circuits: the same current, the p.d.s add up, R = R₁ + R₂</li></ul>
+<div class="row"><a class="b go" href="https://claude.ai/artifact/__L1__" target="_blank" rel="noopener">Open Lesson 1</a><a class="b st" href="https://claude.ai/artifact/__L1S__" target="_blank" rel="noopener">Studio copy</a></div></article>
+<article class="card"><p class="n">Lesson 2 · 11.3 and 11.4</p><h2>What happens in a parallel circuit, and how do we work out a whole circuit?</h2>
+<p>Story: Edison's Pearl Street power station lights up a bank on Wall Street in 1882.</p>
+<ul><li>Parallel circuits: the currents add up, the same p.d. across each branch</li><li>Effective resistance in parallel, 1/R = 1/R₁ + 1/R₂</li><li>Calculations for a whole circuit</li></ul>
+<div class="row"><a class="b go" href="https://claude.ai/artifact/__L2__" target="_blank" rel="noopener">Open Lesson 2</a><a class="b st" href="https://claude.ai/artifact/__L2S__" target="_blank" rel="noopener">Studio copy</a></div></article>
+</div>
+<article class="card rev"><p class="n">After the lessons</p><h2>Revise the whole topic</h2>
+<div class="row"><a class="b go" href="https://claude.ai/artifact/__GUIDE__" target="_blank" rel="noopener">Revision guide</a><a class="b st" href="https://claude.ai/artifact/__SHEET__" target="_blank" rel="noopener">Revision sheet</a></div></article>
+<footer>The labs Circuit Builder and Branch Bench and the game Vault Circuits will open from their lab slides inside the decks once they are built. Until then the lab slides say Coming soon.</footer>
+</div></body></html>
