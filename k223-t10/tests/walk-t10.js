@@ -13,9 +13,12 @@ const [VW, VH] = (process.argv[3] || '1024x768').split('x').map(Number);
   const ids = await p.evaluate(() => [...document.querySelectorAll('section.slide')].filter(x => !x.closest('#l-held')).map(x => x.id));
   const cur = () => p.evaluate(() => { const s = document.querySelector('section.slide:not([hidden])'); return s && s.id });
   const left = k => p.evaluate(k => !document.querySelector('iframe[name="sim-' + k + '"]') && !(document.querySelector('.h10-simov') && !document.querySelector('.h10-simov').hidden), k);
-  let seen = 0, labs = 0;
-  for (let i = 0; i < ids.length && !crashed; i++) {
-    const id = await cur(); if (id) seen++;
+  let seen = 0, labs = 0; const visited = [];
+  const done = new Set();
+  for (let i = 0; i < 250 && !crashed; i++) {
+    const id = await cur(); if (id && !visited.includes(id)) { seen++; visited.push(id); }
+    if (id === ids[ids.length - 1]) break;
+    if (done.has(id)) { await p.keyboard.press('ArrowRight'); await p.waitForTimeout(900); continue; } done.add(id);
     const key = await p.evaluate(id => { const bt = document.querySelector('#' + id + ' .h10-simgo[data-sim-open]'); return bt && bt.getAttribute('data-sim-open') }, id);
     if (key) {
       labs++;
@@ -35,6 +38,10 @@ const [VW, VH] = (process.argv[3] || '1024x768').split('x').map(Number);
   }
   const alive = crashed ? false : await p.evaluate(() => document.readyState === 'complete' && !!document.querySelector('section.slide:not([hidden])')).catch(() => false);
   const frames = crashed ? -1 : await p.evaluate(() => document.querySelectorAll('iframe[name^="sim-"]').length);
+  console.log('order: ' + visited.join(' '));
+  if (seen < ids.length) { fails++; console.log('FAIL reached ' + seen + ' of ' + ids.length + ' slides'); }
+  const allLabs = await p.evaluate(() => [...document.querySelectorAll('.h10-simgo[data-sim-open]')].length);
+  if (labs < allLabs) { fails++; console.log('FAIL only ' + labs + ' of ' + allLabs + ' labs reached'); }
   console.log('slides walked ' + seen + ' of ' + ids.length + ', labs opened and left ' + labs + ', lab frames left ' + frames + ', crashed ' + crashed + ', deck answers ' + alive);
   console.log('script errors:', errs.length ? errs : 'none');
   console.log(fails || crashed || errs.length || !alive || frames !== 0 ? 'WALK FAILED' : 'WALK CLEAN'); await b.close();

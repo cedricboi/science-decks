@@ -19,7 +19,7 @@ def staged_ids(slide): return [t['id'] for t in STAGED if ROOT[t['root']] == sli
 
 # the simulations' own questions (sims/tasks.json, read from each simulation by sims/extract_t10.js), 11 Dec 2026
 SIMT = _json.load(open(_os.path.join(_H, 'sims', 'tasks.json'), encoding='utf-8'))
-SIMOBJ = {'c2-emf-lab': 'LOg', 'c2-wire-lab': 'LOj'}
+SIMOBJ = {'c2-emf-lab': 'LOg', 'c2-wire-lab': 'LOj', 'c2-workshop': 'LOj'}
 def sim_tasks(T):
     for t in SIMT:
         if t['slide'] in SIMOBJ:

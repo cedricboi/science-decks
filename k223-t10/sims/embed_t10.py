@@ -8,7 +8,8 @@ import base64, hashlib, json, os, re, sys
 D = os.path.dirname(os.path.abspath(__file__))
 MARK = '<!-- t10-sims -->'
 SHA = {'cl': 'dcecfdb8a81896fc90fbd5f58b416a4b444b6053c7151dd1431f55432b9bfc18',   # Charge Lab, artifact 560cf909-2a57-4f8a-a438-e10bc6cae4b2 v1796940905-57fe
-       'cb': '84d140bb56da3a1a25e671c61930ade7051eba6910796204262317294d6a19a6'}  # Circuit Bench, artifact d51486cb-729c-4af0-bdf1-8ab68f0e61cc v1796936103-cfc2
+       'cb': '84d140bb56da3a1a25e671c61930ade7051eba6910796204262317294d6a19a6',   # Circuit Bench, artifact d51486cb-729c-4af0-bdf1-8ab68f0e61cc v1796936103-cfc2
+       'ww': 'b320c355c4cc3936d1055fdb643f39b8198fb729b8e1697fb1f1bb615fe7bb1f'}  # Wire Workshop, artifact f37f9090-11d6-4353-9dd0-8ff959bc5c4f v1796943998-e4ab
 LABS = json.load(open(os.path.join(D, 'labs.json'), encoding='utf-8'))
 INST = {L['key']: [L['sim'], L['q'], L['name']] for L in LABS.values()}
 def have(sim): return os.path.exists(os.path.join(D, sim + '.html'))

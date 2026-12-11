@@ -46,7 +46,7 @@ async function notesTest(id,picks){await show(id);await bar.check(p,id);
 // starter
 await staged('c2-starter',[10,'T:The cell has run out of energy to do work on the charges, it does not store charge.']);
 await show('mode-investigate');for(let i=0;i<8;i++){const bt=p.locator('#mode-investigate button:visible',{hasText:/./}).filter({hasNotText:/Back|Next/}).last();if(!await bt.count())break;await tap(bt);await p.waitForTimeout(500);await bar.check(p,'story beat '+(i+2))}
-const sim=require('./simtest.js');const ctx={p,show,tap,bar,webkit};
+const sim=require('./simtest.js');const ctx={p,show,tap,bar,webkit,noPart:['workshop']};
 // part 10.3
 await show('c2-emf');await wrong('c2-emf','The current that the battery supplies');
 await staged('c2-emf',['The e.m.f. of the battery','The cell does 1.5 J of work on each coulomb.','3.0 J of work drives each coulomb through the lamp.','T:A cell does not store charge because the charges are already in the wires, it does work on them.']);
@@ -62,7 +62,7 @@ await staged('c2-calc2',['I = V ÷ R',230,46,5,3]);
 fails+=await sim.test(ctx,'c2-wire-lab','wire','cb-w3','Circuit Bench','Length between the clips',5);
 await show('c2-wire');await wrong('c2-wire','1.6 Ω');
 await staged('c2-wire',['10 Ω','3.0 Ω','T:A thicker cable has a larger area so a smaller resistance, so a large current can flow.']);
-await soonTest('c2-workshop',5);
+fails+=await sim.test(ctx,'c2-workshop','workshop','ww-safe','Wire Workshop','Take the first order',5);
 await notesTest('c2-notes',[['Volts'],['Volts'],['Ohms'],['Longer']]);
 for(const s of ['sx-c2-vote1','sx-c2-vote2']){await show(s);await tap(p.locator('#'+s+' [data-click="set_pick_B"]'));await p.waitForTimeout(500);await bar.check(p,s+' after the vote')}
 for(const s of ['sx-c2-pay1','sx-c2-pay2']){await show(s);await p.fill('#'+s+' textarea','The rule is the other way round, so the statement is wrong.');await p.waitForTimeout(200);await tap(p.locator('#'+s+' [data-s="chk"]'));await p.waitForTimeout(700);await bar.check(p,s+' after Check')}

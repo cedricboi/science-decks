@@ -253,5 +253,60 @@
   "correct": "",
   "model": "The resistance of a wire is directly proportional to its length and inversely proportional to its cross-sectional area. The longer the wire, the larger its resistance. The thicker the wire, the smaller its resistance.",
   "unit": ""
+ },
+ {
+  "id": "ww-l1",
+  "slide": "c2-workshop",
+  "kind": "written",
+  "question": "Level 1 (sent when level 1 is passed)",
+  "options": [],
+  "correct": "",
+  "model": "Three orders from a 12 V supply with 4.0 Ω per metre wire: heated gloves 2.0 A, hotplate 3.0 A, toaster element 1.5 A. Up to 300 points an order.",
+  "unit": ""
+ },
+ {
+  "id": "ww-l2",
+  "slide": "c2-workshop",
+  "kind": "written",
+  "question": "Level 2 (sent when level 2 is passed)",
+  "options": [],
+  "correct": "",
+  "model": "Three orders with 1.0 m of wire from a 12 V supply, choosing the thickness: kettle element 3.0 A, grill element 6.0 A, hand warmer 1.5 A. Up to 300 points an order.",
+  "unit": ""
+ },
+ {
+  "id": "ww-l3",
+  "slide": "c2-workshop",
+  "kind": "written",
+  "question": "Level 3 (sent when level 3 is passed)",
+  "options": [],
+  "correct": "",
+  "model": "Three charging orders from a 6.0 V supply with 2.0 Ω per metre wire, using Q = It: battery pack 600 C in 5.0 minutes, torch 90 C in 30 s, radio 240 C in 4.0 minutes. Up to 300 points an order.",
+  "unit": ""
+ },
+ {
+  "id": "ww-safe",
+  "slide": "c2-workshop",
+  "kind": "choice",
+  "question": "A piece of wire that is too short is fitted into a heater, and the fuse blows. Which statement explains this?",
+  "options": [
+   "The shorter wire has a smaller resistance, so the current is larger.",
+   "The shorter wire has a larger resistance, so the current is larger.",
+   "The supply gives the same current to every wire, so the wire was not the cause.",
+   "The shorter wire stores more charge, so the current is larger."
+  ],
+  "correct": "The shorter wire has a smaller resistance, so the current is larger.",
+  "model": "The shorter wire has a smaller resistance, so the current is larger.",
+  "unit": ""
+ },
+ {
+  "id": "ww-own",
+  "slide": "c2-workshop",
+  "kind": "number",
+  "question": "A heater must take a current of 3.0 A from a 12 V supply. It is made from wire of resistance 2.0 Ω per metre. Calculate the length of wire needed. [2]",
+  "options": [],
+  "correct": 2,
+  "model": "R = V ÷ I = 12 ÷ 3.0 = 4.0 Ω. Length = 4.0 ÷ 2.0 = 2.0 m.",
+  "unit": "m"
  }
 ]

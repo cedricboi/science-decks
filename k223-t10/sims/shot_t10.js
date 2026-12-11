@@ -1,6 +1,6 @@
 // Screenshot each simulation's real opening screen on its part (sims/shot-<key>.png). Usage: node shot_t10.js [key ...]
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');const D=__dirname;
-const ALL=[['cl.html','?part=charge','charge'],['cl.html','?part=flow','flow'],['cb.html','?part=emf','emf'],['cb.html','?part=wire','wire']];
+const ALL=[['cl.html','?part=charge','charge'],['cl.html','?part=flow','flow'],['cb.html','?part=emf','emf'],['cb.html','?part=wire','wire'],['ww.html','','workshop']];
 const only=process.argv.slice(2);
 (async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']});
 for(const [f,q,o] of ALL){if(only.length&&!only.includes(o))continue;

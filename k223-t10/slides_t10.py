@@ -18,6 +18,7 @@ SIMT = json.load(open(os.path.join(H, 'sims', 'tasks.json'), encoding='utf-8')) 
 SHOTALT = {'charge': 'The Charge Lab opening screen: hair, a balloon, two rods and two cloths on a bench, with two empty threads below',
            'flow': 'The Charge Lab opening screen: a cell, an open switch and a lamp in a circuit, with places for two ammeters',
            'emf': 'The Circuit Bench opening screen: a shelf of AA, C, D and 9 V cells, a voltmeter and a circuit with an empty cell holder',
+           'workshop': 'The Wire Workshop opening screen: the welcome card with photos of a toaster element, heated gloves and a kettle element, and the button to take the first order',
            'wire': 'The Circuit Bench opening screen: three nichrome wires A, B and C on a metre rule, with a power supply, an ammeter and a voltmeter'}
 def ready(L): return os.path.exists(os.path.join(H, 'sims', L['sim'] + '.html')) and any(t['slide'] for t in SIMT if t['id'] in L['tasks'])
 def shot(key):

@@ -23,7 +23,7 @@ module.exports.test = async function (ctx, s, key, sent, name, marker, n) {
   if (!f) { say(false, 'the simulation did not open'); p.off('console', onc); return fails }
   const info = await f.evaluate(m => ({title: document.title, q: window.__SIMQ || '', part: (document.body.innerText || '').includes(m)}), marker);
   const vis = await p.isVisible('.h10-simov');
-  say(new RegExp(name).test(info.title) && info.q.includes('part=' + key) && info.part && vis, 'opened: ' + JSON.stringify(info) + ', overlay ' + vis);
+  say(new RegExp(name).test(info.title) && (info.q.includes('part=' + key) || (ctx.noPart || []).includes(key)) && info.part && vis, 'opened: ' + JSON.stringify(info) + ', overlay ' + vis);
   await f.evaluate(id => parent.postMessage({type: 'lss-sim-answer', taskId: id, answer: 'A. Test answer', correct: true}, '*'), sent); await p.waitForTimeout(500);
   const rec = await p.evaluate(id => { try { return !!window.StudentRecords.latest(id) } catch (e) { return false } }, sent);
   await bar.check(p, s + ' lab open');

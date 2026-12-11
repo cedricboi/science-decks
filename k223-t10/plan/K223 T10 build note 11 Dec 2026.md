@@ -16,7 +16,7 @@ Built to the lesson-gold-standard skill, the same way as Topic 8 and Topic 9, fr
 | Revision guide (four sections, step-by-step calculations, mixed test) | https://claude.ai/artifact/DDfbdk6TSH6HgKiAc9MLBn |
 | Revision sheet (50 blanks, four parts with quick checks, six-question test) | https://claude.ai/artifact/GYohoX9FySYtBcLS6Rs3KR |
 
-All are in the K223 row of Decks 2027, marked Partly built because Wire Workshop is not in yet.
+All are in the K223 row of Decks 2027, marked Ready (11 Dec 2026, all three labs in). Comic art and video previews are still to do.
 
 Also in this project's claude/ folder: the plan, the two simulation briefs (Charge Lab, Circuit Bench), the game brief (Wire Workshop), the two comic art prompt files and the photo to-do.
 
@@ -68,7 +68,7 @@ Live frames log under their own slide ids: votes sx-c1-vote1, sx-c1-vote2, sx-c2
 
 The engine still carries five parked Chapter 1 slides (quantity, convert-set-a, magnitude, example-4-a, pendulum-lab) inside the hidden #l-held block, because the engine's own code looks them up. The Teacher Hub skips them, as in every deck on this engine.
 
-## Labs (Charge Lab and Circuit Bench embedded 11 Dec 2026, byte for byte)
+## Labs (all three embedded 11 Dec 2026, byte for byte)
 
 | Slide id | Deck | Opens | Source artifact and version | sha256 (start) | Hub task ids |
 |---|---|---|---|---|---|
@@ -76,13 +76,13 @@ The engine still carries five parked Chapter 1 slides (quantity, convert-set-a, 
 | c1-flow-lab | L1, 10.2 | Charge Lab, ?part=flow | same | dcecfdb8 | cl-f1, cl-f2, cl-f3, cl-f4, cl-own-flow |
 | c2-emf-lab | L2, 10.3 | Circuit Bench, ?part=emf | d51486cb-729c-4af0-bdf1-8ab68f0e61cc, 1796936103-cfc2 | 84d140bb | cb-e1, cb-e2, cb-e3, cb-e4, cb-own-emf |
 | c2-wire-lab | L2, 10.4 | Circuit Bench, ?part=wire | same | 84d140bb | cb-w1, cb-w2, cb-w3, cb-w4, cb-own-wire |
-| c2-workshop | L2, 10.4 | Wire Workshop (game), Coming soon until its fixed version is handed back | | | ww-l1, ww-l2, ww-l3, ww-safe, ww-own (not in the Hub yet) |
+| c2-workshop | L2, 10.4 | Wire Workshop (game), no part | f37f9090-11d6-4353-9dd0-8ff959bc5c4f, 1796943998-e4ab | b320c355 | ww-l1, ww-l2, ww-l3, ww-safe, ww-own |
 
-- The four built lab slides have the Heat lab look (`/* lablook */`) with the simulation's real opening screen on its part (sims/shot-*.png, made by sims/shot_t10.js), the Open button, Answered: n of 5, the question dots and the answers for the teacher's view. c2-workshop keeps the Coming soon card with its photo.
-- The simulations' own questions are read from each file by `sims/extract_t10.js` into `sims/tasks.json` and added to the Hub list with their own task ids (20 tasks). Each simulation is stored once per file as base64 (`t10-sim-cl` in L1, `t10-sim-cb` in L2), and the part reaches it through `window.__SIMQ`. Nothing inside a simulation is changed.
+- All five lab slides have the Heat lab look (`/* lablook */`) with the simulation's real opening screen on its part (sims/shot-*.png, made by sims/shot_t10.js; Wire Workshop shows its welcome card), the Open button, Answered: n of 5, the question dots and the answers for the teacher's view.
+- The simulations' own questions are read from each file by `sims/extract_t10.js` into `sims/tasks.json` and added to the Hub list with their own task ids (25 tasks). Wire Workshop's ww-l1, ww-l2 and ww-l3 are sent when each level is passed ("Level n passed, p points"). Its level 1 is now heated gloves at 12 V and 2.0 A. Each simulation is stored once per file as base64 (`t10-sim-cl` in L1, `t10-sim-cb` and `t10-sim-ww` in L2), and the part reaches it through `window.__SIMQ`. Nothing inside a simulation is changed. The c2-workshop card text now says heaters and chargers (the game has no dimmer orders).
 - The lab blocks (`t10-sim-style`, `t10-sim-run`, and a `t10-sim-XX` blob for each finished simulation) go into the engine before the Studio twin is made, so both Studio saves keep them. The Studio test confirms this for both twins.
 - When a student leaves a lab (Back, or a slide change), the deck posts {type:'pause'} to the simulation, hides its frame, then sets it to about:blank and removes it. Only one lab frame can be open at a time.
-- To put in Wire Workshop (or a fixed version of a lab): save it as `sims/ww.html` (or `cl.html`, `cb.html`) on the k223-t10-build branch, put its sha256 in SHA in `sims/embed_t10.py`, add its shot to `sims/shot_t10.js` and its slide to `sims/extract_t10.js`, then `sh make.sh L1` and `sh make.sh L2`, rerun the tests and republish.
+- To put in a fixed version of a lab: save it as `sims/cl.html`, `sims/cb.html` or `sims/ww.html` on the k223-t10-build branch, put its sha256 in SHA in `sims/embed_t10.py`, add its shot to `sims/shot_t10.js` and its slide to `sims/extract_t10.js`, then `sh make.sh L1` and `sh make.sh L2`, rerun the tests and republish.
 
 ## Videos (all pass YouTube's oEmbed embed check from the sandbox; availability in Singapore not checked)
 
@@ -99,11 +99,12 @@ Alternatives for each are in the plan, section 1.
 
 - Main check AT STANDARD at 1024x768, 1180x820, 1277x633 and 1280x720 on both decks, after the guided calculator and notes chips were made compact for the shorter screens.
 - Play-throughs with the bar check, both decks: BAR OK and no script errors at 1024x768 and 1277x633 in Chromium, and at 1024x768 in WebKit with touch (L1 60 states, L2 55 states). 5 of 5 exit questions correct, every task recorded.
-- Labs (rerun 11 Dec 2026 after Charge Lab and Circuit Bench went in): in every play-through each of the four lab slides opens its simulation on the right part (title, ?part and the part's own screen checked), an answer it sends is recorded under its task id and counted on the slide, and leaving it by Back and by moving to the next slide both post pause and unload the frame. No simulation console errors. Play-throughs BAR OK with no script errors at 1024x768, 1277x633 and 1280x720 in Chromium and at 1024x768 in WebKit with touch (L1 62 states, L2 57 states). c2-workshop shows its Coming soon card.
-- WebKit walks (tests/walk-t10.js, touch, 1024x768): 30 of 30 slides walked in each deck with the arrow key, each lab opened and left twice, no crash, no script errors, no lab frame left behind.
-- Studio test OK for both twins: Save editable copy and Save student copy both keep the bridge, its style and the simulation byte for byte (sha256 checked), the Open cards (and the Coming soon card for c2-workshop), and in each saved copy every lab opens on its part and closes.
-- PICTURES FIT on the five lab slides at all seven sizes. VOICE OK on both decks, with one line kept on purpose: the simulation's own question cl-own-flow ("Calculate the charge ...") has no unit in brackets. It is the simulation's wording, so it is left for the teacher.
-- Published files checked by sha256 against the local builds (L1 6f112dc2, Studio 1 f6a89583, L2 2fab600d, Studio 2 75a0e6b3).
+- Labs (rerun 11 Dec 2026 after Charge Lab and Circuit Bench went in): in every play-through each of the four lab slides opens its simulation on the right part (title, ?part and the part's own screen checked), an answer it sends is recorded under its task id and counted on the slide, and leaving it by Back and by moving to the next slide both post pause and unload the frame. No simulation console errors. Play-throughs BAR OK with no script errors at 1024x768, 1277x633 and 1280x720 in Chromium and at 1024x768 in WebKit with touch (L1 62 states, L2 57 states). (At that point c2-workshop still showed its Coming soon card. See the Wire Workshop line below.)
+- WebKit walks (tests/walk-t10.js, touch, 1024x768): 30 of 30 slides reached in each deck with the arrow key (L1 with 2 labs, L2 with 3), each lab opened and left twice, no crash, no script errors, no lab frame left behind. The first version of the walk counted key presses, not slides, so it stopped early. It was fixed and both walks rerun on 11 Dec 2026.
+- Studio test OK for both twins: Save editable copy and Save student copy both keep the bridge, its style and the simulation byte for byte (sha256 checked), the Open cards on all five lab slides, and in each saved copy every lab opens on its part and closes.
+- PICTURES FIT on the five lab slides at all seven sizes. VOICE OK on both decks, with one line kept on purpose: the simulation's own question cl-own-flow ("Calculate the charge ...") has no unit in brackets. The game's own ww-own ("Calculate the length of wire needed.") is the same. Both are the simulations' wording, so they are left for the teacher.
+- Wire Workshop (11 Dec 2026, L2 rerun): c2-workshop opens the game with no script or console errors, a sent answer is recorded under ww-safe and counted, and leaving by Back and by moving on both post pause and unload the frame. L2 play-throughs BAR OK in Chromium at 1277x633, 1280x720 and 1024x768 and in WebKit with touch, the L2 WebKit walk is clean with all three labs opened and left twice, and the L2 Studio test keeps cb and ww byte for byte in both saved copies with every lab opening.
+- Published files checked by sha256 against the local builds (L1 6f112dc2, Studio 1 f6a89583, L2 9c261b9b, Studio 2 58daa07f).
 - VOICE OK on both decks. FRAMES FIT, OPENS OK, LETTERING OK, FLICKER FREE, PRESENT OK (30 of 30), PICTURES FIT, story fit clean at 1024 and 1277, warp shown.
 - WebKit-safe slide entrance: the blur is taken out of the ten entrance keyframes at build time (fix_blur.py), as in T8 and T9.
 - Revision guide and sheet open with no script errors and no sideways scroll at 1024x768 and 1180x820.
@@ -119,7 +120,6 @@ Known, not fixed:
 
 ## Still to do
 
-- Embed Wire Workshop when its fixed version is republished (see Labs).
 - Comic art: prompts in the two "K223 T10 Lesson N Comic Art Prompts" files. Placeholder stick figures show until then.
 - Preview the four videos in school.
 - Replace the stand-in photos listed in the photo to-do.
