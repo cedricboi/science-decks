@@ -20,14 +20,14 @@ Sources for the six G1 (K123) Chapter 2 Electricity lesson decks, built to the l
 
 ## Lab slides
 
-Every lab slide shows a "Coming soon" card until the teacher's simulation is put in.
+Multimeter Bench (L1) and Wire the Flat (L4) are in the decks: `sims/embed_g1c2.py` puts them in, byte for byte, before the look and the Studio are applied, so both Studio saves keep them. Every other lab slide shows a "Coming soon" card until the teacher's simulation is put in.
 
 | Lesson | Slide ids | Simulation |
 |---|---|---|
-| L1 | c1-lab-current, c1-lab-voltage, c1-lab-resist | Multimeter Bench |
+| L1 | c1-lab-current, c1-lab-voltage, c1-lab-resist | Multimeter Bench (in) |
 | L2 | c2-lab-lights, c2-lab-lights2 | Lights On |
 | L3 | c3-lab-cur, c3-lab-volt | Two Paths Lab |
 | L4 | c4-lab-eff | Two Paths Lab |
-| L4 | c4-lab-flat | Wire the Flat |
+| L4 | c4-lab-flat | Wire the Flat (in) |
 | L5 | c5-lab-ratings, c5-lab-bench | Plug Meter Lab |
 | L6 | c6-lab-bill, c6-lab-bill2 | Bill Buster |

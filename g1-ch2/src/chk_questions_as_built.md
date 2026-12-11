@@ -1,6 +1,6 @@
 # G1 Chapter 2 Electricity: questions as built
 
-Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). Lab questions are left out while the labs show Coming soon; they are listed in each simulation brief. 161 tasks in all.
+Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). 173 tasks in all. The 12 simulation tasks (Multimeter Bench in Lesson 1, Wire the Flat in Lesson 4) are answered inside the simulation and use its own task ids. The questions of the labs that still show Coming soon (Lights On, Two Paths Lab, Plug Meter Lab, Bill Buster) are listed in their simulation briefs.
 
 ## Lesson 1
 
@@ -9,20 +9,27 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c1-st1 | c1-starter | (a) | A torch is switched on and its lamp lights up. Which statement explains why the lamp lights up? | Current passes through the lamp in a closed circuit. |
 | c1-st2 | c1-starter | (a) | A lamp is connected to a battery. Suggest whether the current after the lamp is smaller than, larger than or the same as the current before the lamp. Explain your answer. [2] | The current is the same. The lamp converts electrical energy to light energy and thermal energy, but the current is not used up. |
 | c1-cu1 | c1-current | (a) | A circuit has cells, a switch, a lamp and a bell. The switch is opened. Which statement describes the circuit? | The circuit is open and no current passes. |
-| c1-cu2 | c1-current | (a) | The current passing through a small lamp is 0.25 A. State this current in milliamperes (mA). [1] | 250 mA |
+| c1-cu2 | c1-current | (a) | The current passing through a small lamp is 0.25 A. State this current in milliamperes (mA). [1] | 0.25 × 1000 = 250 mA |
 | c1-cu3 | c1-current | (a) | Which statement describes the direction of the current in the wires of a closed circuit? | It passes from the positive (+) terminal to the negative (−) terminal. |
 | c1-am1 | c1-ammeter | (c) | Four circuits A to D each have a cell, a switch, a lamp and an ammeter. Which circuit shows the ammeter connected correctly to measure the current passing through the lamp? | Circuit C |
 | c1-am2 | c1-ammeter | (c) | A multimeter in series to a lamp reads −0.30 A. Which change gives a positive reading? | Swap the connections of the two probes. |
 | c1-am3 | c1-ammeter | (c) | Explain why an ammeter must be connected in series to a lamp to measure the current passing through the lamp. [1] | In series, the current passing through the lamp also passes through the ammeter, so the ammeter measures the current passing through the lamp. |
+| g1c2l1-mb-1 | c1-lab-current | (c) | State the current passing through the lamp, in amperes (A). | 0.30 A |
+| g1c2l1-mb-2 | c1-lab-current | (c) | The probes are swapped so that the COM probe is nearer the positive terminal of the cells. Which statement describes the reading on the multimeter? | It shows −0.30 A, because the probes are the wrong way round. |
+| g1c2l1-mb-3 | c1-lab-current | (c) | The multimeter is moved to the point between the lamp and the bell. State the current at this point, in amperes (A). | 0.30 A |
 | c1-vo1 | c1-voltage | (a) | This closed circuit has a lamp and a bell but no electric cells. Why does the lamp not light up? | No voltage provides the energy for current to pass. |
 | c1-vo2 | c1-voltage | (a) | Which of these readings is a voltage? | 0.8 V |
 | c1-vm1 | c1-voltmeter | (c) | Which statement describes how a voltmeter is connected to measure the voltage across a bell? | In parallel to the bell |
 | c1-vm2 | c1-voltmeter | (c) | In a lamp circuit, meter X is in series to the lamp and meter Y is in parallel to the lamp. Which statement names the two meters? | X is an ammeter and Y is a voltmeter. |
 | c1-vm3 | c1-voltmeter | (c) | A student connects a voltmeter in series to a lamp to measure the voltage across the lamp. Explain whether the student is correct. [2] | The student is not correct. A voltmeter measures the voltage across a component, so the voltmeter must be connected in parallel to the lamp. |
+| g1c2l1-mb-4 | c1-lab-voltage | (c) | State the voltage across the lamp, in volts (V). | 1.8 V |
+| g1c2l1-mb-5 | c1-lab-voltage | (c) | The multimeter, set to measure voltage, is connected in series with the lamp. Which statement describes what happens? | The lamp does not light up, because the multimeter is not connected in parallel. |
 | c1-re1 | c1-resist | (c) | A multimeter reads 47.0 Ω for resistor X and 1.000 kΩ for resistor Y. Which resistor has the higher resistance? | Resistor Y, because 1.000 kΩ is 1000 Ω. |
 | c1-re2 | c1-resist | (a) | A variable resistor is in series to a lamp. Its resistance is increased. What happens to the current and the lamp? | The current decreases and the lamp is dimmer. |
 | c1-re3 | c1-resist | (c) | A student wants to measure the resistance of a resistor in a circuit that has electric cells. What must the student do first? | Disconnect the electric cells from the resistor. |
 | c1-re4 | c1-resist | (a) | A student says that only resistors have resistance. Explain whether the student is correct. [2] | The student is not correct. Electrical components such as lamps, bells and wires also have resistance, and some components have a higher resistance than others. |
+| g1c2l1-mb-6 | c1-lab-resist | (c) | Resistors X, Y and Z are measured. Which resistor has the highest resistance? | resistor Y |
+| g1c2l1-mb-7 | c1-lab-resist | (c) | The slider of the variable resistor is moved from A to C. State what happens to the current passing through the variable resistor. Explain your answer. [2] | The current decreases. The resistance of the variable resistor increases, and the higher the resistance in a circuit, the lower the current passing through it. |
 | c1-n-am | c1-notes | (c) | Name the instrument that is connected in series to a resistor to measure the current passing through it. | An ammeter is connected in series to the resistor to measure the current passing through it. |
 | c1-n-vm | c1-notes | (c) | Name the instrument that is connected in parallel to a resistor to measure the voltage across it. | A voltmeter is connected in parallel to the resistor to measure the voltage across it. |
 | c1-n-v | c1-notes | (c) | State the quantity that electric cells provide, which gives the energy needed for current to pass through a closed circuit. | Electric cells provide the voltage, which provides the energy needed for current to pass through a closed circuit. |
@@ -75,20 +82,20 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 |---|---|---|---|---|
 | c3-st1 | c3-starter | (c) | Which statement describes how an ammeter is connected to measure the current passing through a lamp? | In series to the lamp |
 | c3-st2 | c3-starter | (d) | Two identical lamps are connected in series to a battery. A student says the lamp nearer the positive terminal is brighter, because it gets the current first. Explain whether you agree. [2] | I do not agree. There is only one path, so the current is the same at every point of a series circuit and both lamps are equally bright. |
-| c3-cu1 | c3-cur | (d) | Two lamps are in series with three ammeters. A₁ and A₂ both read 0.10 A. State the reading on A₃, in amperes (A). [1] | 0.1 A |
+| c3-cu1 | c3-cur | (d) | Two lamps are in series with three ammeters. A₁ and A₂ both read 0.10 A. State the reading on A₃, in amperes (A). [1] | 0.10 A. The current is the same at every point of a series circuit. |
 | c3-cu2 | c3-cur | (e) | Two lamps are in parallel. A₁ is next to the battery, and A₂ and A₃ are in the branches. Which statement about the readings is correct? | A₁ = A₂ + A₃ |
 | c3-cu3 | c3-cur | (d) | Explain why the three ammeters in a series circuit show the same reading. [1] | There is only one path for current to pass through in a series circuit. Hence, current is the same at every point of a series circuit. |
 | c3-c1a | c3-calc1 | (e) | Which rule gives the current through the power source, A₁, of a parallel circuit with branch ammeters A₂ and A₃? | A₁ = A₂ + A₃ |
 | c3-c1b | c3-calc1 | (e) | State the current in the branch with lamp 1, in amperes (A). | 0.35 A |
 | c3-c1c | c3-calc1 | (e) | State the current in the branch with lamp 2, in amperes (A). | 0.15 A |
-| c3-c1d | c3-calc1 | (e) | The branch currents are 0.35 A and 0.15 A. Calculate the current through the power source, in amperes (A). [1] | 0.5 A |
-| c3-c1e | c3-calc1 | (e) | The branch currents are 0.30 A and 0.18 A. Calculate the current through the power source, in amperes (A). [1] | 0.48 A |
-| c3-vo1 | c3-volt | (f) | Two lamps are in series. V₁ across both lamps reads 3.0 V and V₂ across the first lamp reads 1.5 V. State the reading on V₃ across the second lamp, in volts (V). [1] | 1.5 V |
+| c3-c1d | c3-calc1 | (e) | The branch currents are 0.35 A and 0.15 A. Calculate the current through the power source, in amperes (A). [1] | 0.35 + 0.15 = 0.50 A |
+| c3-c1e | c3-calc1 | (e) | The branch currents are 0.30 A and 0.18 A. Calculate the current through the power source, in amperes (A). [1] | 0.30 + 0.18 = 0.48 A |
+| c3-vo1 | c3-volt | (f) | Two lamps are in series. V₁ across both lamps reads 3.0 V and V₂ across the first lamp reads 1.5 V. State the reading on V₃ across the second lamp, in volts (V). [1] | 3.0 − 1.5 = 1.5 V |
 | c3-vo2 | c3-volt | (g) | Two lamps are in parallel with a 3.0 V battery. Which statement about the voltage across each branch is correct? | Each branch has 3.0 V. |
 | c3-vo3 | c3-volt | (g) | Two identical lamps are connected in parallel to a battery. Explain why each lamp is as bright as one lamp alone. [2] | The voltage is the same across the separate branches of a parallel circuit. Each lamp has the full battery voltage across it, so each lamp is as bright as one lamp alone. |
 | c3-c2a | c3-calc2 | (f) | Two different lamps are in series with a battery. Which rule gives the voltage across lamp 2? | V₂ = V(battery) − V₁ |
-| c3-c2b | c3-calc2 | (f) | A 4.5 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.0 V. Calculate the voltage across lamp 2, in volts (V). [1] | 2.5 V |
-| c3-c2c | c3-calc2 | (f) | A 6.0 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.4 V. Calculate the voltage across lamp 2, in volts (V). [1] | 3.6 V |
+| c3-c2b | c3-calc2 | (f) | A 4.5 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.0 V. Calculate the voltage across lamp 2, in volts (V). [1] | 4.5 − 2.0 = 2.5 V |
+| c3-c2c | c3-calc2 | (f) | A 6.0 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.4 V. Calculate the voltage across lamp 2, in volts (V). [1] | 6.0 − 2.4 = 3.6 V |
 | c3-n-is | c3-notes | (d) | State how the current at different points of a series circuit compares. | The current is the same at every point of a series circuit. |
 | c3-n-vs | c3-notes | (d) | State how the voltage across the power source is related to the voltages across the components in a series circuit. | The voltage across the power source is equal to the sum of the voltages across all the other components in a series circuit. |
 | c3-n-ip | c3-notes | (d) | State how the current through the power source is related to the branch currents of a parallel circuit. | The current through the power source is the sum of the currents in the separate branches of a parallel circuit. |
@@ -112,6 +119,11 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c4-ho2 | c4-home | (j) | In a kitchen, the kettle is switched off. What happens to the rice cooker and the refrigerator? | They keep working, because each is on its own path. |
 | c4-ho3 | c4-home | (j) | The refrigerator in a flat becomes faulty and stops working. Why do the other appliances keep working? | Each appliance is on a separate branch. |
 | c4-ho4 | c4-home | (j) | Explain two advantages of connecting household appliances in parallel. [2] | Each appliance can be switched on and off individually. When one appliance is faulty, the other appliances are not affected. |
+| g1c2l4-wf-1 | c4-lab-flat | (j) | The kettle, rice cooker and refrigerator are connected in series to the 230 V supply. Which statement explains why the kettle does not heat the water? | The voltage across the kettle is much less than 230 V. |
+| g1c2l4-wf-2 | c4-lab-flat | (j) | The refrigerator in a parallel household circuit becomes faulty. State what happens to the kettle and the rice cooker. [1] | They still work. |
+| g1c2l4-wf-3 | c4-lab-flat | (j) | State two advantages of connecting household appliances in parallel. [2] | Each appliance can be switched on and off individually. When one appliance is faulty, the other appliances are not affected. |
+| g1c2l4-wf-4 | c4-lab-flat | (j) | More appliances are switched on in the parallel household circuit. What happens to the effective resistance of the circuit? | It decreases. |
+| g1c2l4-wf-5 | c4-lab-flat | (j) | Explain why the fuse broke the circuit when the kettle, water heater, microwave oven and rice cooker were switched on together. [2] | The current through the power source is the sum of the currents in the separate branches, so the current through the fuse was larger than 20 A. A fuse breaks the circuit when the current becomes too large. |
 | c4-n-home | c4-notes | (j) | State how household appliances are usually connected. | Household appliances are usually connected in parallel. |
 | c4-n-torch | c4-notes | (j) | State how the cells, switch and lamp of a torch are connected. | The cells, switch and lamp of a torch are connected in series. |
 | c4-n-par | c4-notes | (j) | State what happens to the effective resistance when the number of resistors connected in parallel increases. | When the number of resistors connected in parallel increases, the effective resistance decreases. |
@@ -135,18 +147,18 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c5-ra2 | c5-rate | (k) | A kettle is rated 1800 W, a rice cooker 500 W, a refrigerator 200 W and a microwave oven 800 W. Which appliance converts the least electrical energy in one second? | Refrigerator |
 | c5-ra3 | c5-rate | (k) | A microwave oven has a power rating of 800 W. Explain what this means. [1] | The microwave oven converts 800 J of electrical energy to other forms of energy in one second. |
 | c5-pi1 | c5-piv | (l) | The current through a lamp is 2 A and the voltage across it is 12 V. Which calculation gives the power of the lamp? | 2 A × 12 V |
-| c5-pi2 | c5-piv | (l) | The current through a lamp is 2 A and the voltage across it is 12 V. Calculate the power of the lamp, in watts (W). [1] | 24 W |
+| c5-pi2 | c5-piv | (l) | The current through a lamp is 2 A and the voltage across it is 12 V. Calculate the power of the lamp, in watts (W). [1] | P = IV = 2 × 12 = 24 W |
 | c5-c1a | c5-calc1 | (l) | Which formula is used to calculate the power of a lamp from its current and voltage? | P = IV |
 | c5-c1b | c5-calc1 | (l) | State the current passing through the lamp, in amperes (A). | 0.5 A |
 | c5-c1c | c5-calc1 | (l) | State the voltage across the lamp, in volts (V). | 6 V |
-| c5-c1d | c5-calc1 | (l) | The current through a lamp is 0.50 A and the voltage across it is 6.0 V. Calculate the power of the lamp, in watts (W). [1] | 3 W |
-| c5-c1e | c5-calc1 | (l) | A car headlamp has a current of 1.5 A and a voltage of 12 V across it. Calculate its power, in watts (W). [1] | 18 W |
+| c5-c1d | c5-calc1 | (l) | The current through a lamp is 0.50 A and the voltage across it is 6.0 V. Calculate the power of the lamp, in watts (W). [1] | 0.50 × 6.0 = 3.0 W |
+| c5-c1e | c5-calc1 | (l) | A car headlamp has a current of 1.5 A and a voltage of 12 V across it. Calculate its power, in watts (W). [1] | 1.5 × 12 = 18 W |
 | c5-c2a | c5-calc2 | (l) | P = IV. Which formula gives the current? | I = P ÷ V |
-| c5-c2b | c5-calc2 | (l) | A 920 W toaster is used with the 230 V mains. Calculate the current passing through it, in amperes (A). [1] | 4 A |
-| c5-c2c | c5-calc2 | (l) | A 2300 W kettle is used with the 230 V mains. Calculate the current passing through it, in amperes (A). [1] | 10 A |
+| c5-c2b | c5-calc2 | (l) | A 920 W toaster is used with the 230 V mains. Calculate the current passing through it, in amperes (A). [1] | 920 ÷ 230 = 4.0 A |
+| c5-c2c | c5-calc2 | (l) | A 2300 W kettle is used with the 230 V mains. Calculate the current passing through it, in amperes (A). [1] | 2300 ÷ 230 = 10 A |
 | c5-c3a | c5-calc3 | (l) | State 4 minutes in seconds (s). | 240 s |
-| c5-c3b | c5-calc3 | (l) | A 75 W fan is switched on for 4 minutes. Calculate the electrical energy it converts, in joules (J). [2] | 18000 J |
-| c5-c3c | c5-calc3 | (l) | A 1500 W hair dryer is switched on for 2 minutes. Calculate the electrical energy it converts, in joules (J). [2] | 180000 J |
+| c5-c3b | c5-calc3 | (l) | A 75 W fan is switched on for 4 minutes. Calculate the electrical energy it converts, in joules (J). [2] | E = P × t = 75 × 240 = 18 000 J |
+| c5-c3c | c5-calc3 | (l) | A 1500 W hair dryer is switched on for 2 minutes. Calculate the electrical energy it converts, in joules (J). [2] | 1500 × 120 = 180 000 J |
 | c5-n-vr | c5-notes | (k) | Name the rating that tells us the voltage an appliance is designed to be used with. | The voltage rating tells us the voltage the appliance is designed to be used with. |
 | c5-n-pr | c5-notes | (k) | Name the rating that tells us the electrical energy an appliance converts in one second. | The power rating tells us the electrical energy the appliance converts in one second. |
 | c5-n-i | c5-notes | (k) | In P = IV, name the quantity I and state its unit. | I is the current, in amperes (A). |
@@ -160,21 +172,21 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 
 | Task id | Slide | Outcome | Question | Answer |
 |---|---|---|---|---|
-| c6-st1 | c6-starter | (m) | State the power of a 500 W rice cooker in kilowatts (kW). [1] | 0.5 kW |
+| c6-st1 | c6-starter | (m) | State the power of a 500 W rice cooker in kilowatts (kW). [1] | 500 ÷ 1000 = 0.5 kW |
 | c6-st2 | c6-starter | (n) | An electricity bill shows a usage of 411 kW h for the month. A student says the kW h measures how fast the family uses electricity. Explain whether you agree. [2] | I do not agree. The kilowatt-hour is a unit of electrical energy. It measures how much electrical energy was used, not how fast it was used. |
-| c6-kw1 | c6-kwh | (m) | A 2 kW water heater is switched on for 5 hours. Calculate the electrical energy it uses, in kilowatt-hours (kW h). [1] | 10 kW h |
-| c6-kw2 | c6-kwh | (m) | The water heater uses 10 kW h and 1 kW h costs $0.20. Calculate the cost, in dollars ($). [1] | 2 $ |
+| c6-kw1 | c6-kwh | (m) | A 2 kW water heater is switched on for 5 hours. Calculate the electrical energy it uses, in kilowatt-hours (kW h). [1] | 2 × 5 = 10 kW h |
+| c6-kw2 | c6-kwh | (m) | The water heater uses 10 kW h and 1 kW h costs $0.20. Calculate the cost, in dollars ($). [1] | 0.20 × 10 = $2.00 |
 | c6-kw3 | c6-kwh | (m) | Which quantity is measured in kilowatt-hours (kW h)? | Electrical energy |
-| c6-c1a | c6-calc1 | (m) | A 1.2 kW air-conditioner is used for 8 hours. Calculate the electrical energy used, in kilowatt-hours (kW h). | 9.6 kW h |
-| c6-c1b | c6-calc1 | (m) | The air-conditioner uses 9.6 kW h and 1 kW h costs $0.2859. Calculate the cost to the nearest cent, in dollars ($). [1] | 2.74 $ |
-| c6-c1c | c6-calc1 | (m) | A 0.05 kW fan is switched on for 10 hours. Calculate the electrical energy it uses, in kilowatt-hours (kW h). [1] | 0.5 kW h |
+| c6-c1a | c6-calc1 | (m) | A 1.2 kW air-conditioner is used for 8 hours. Calculate the electrical energy used, in kilowatt-hours (kW h). | 1.2 × 8 = 9.6 kW h |
+| c6-c1b | c6-calc1 | (m) | The air-conditioner uses 9.6 kW h and 1 kW h costs $0.2859. Calculate the cost to the nearest cent, in dollars ($). [1] | 0.2859 × 9.6 = 2.74464, so $2.74 |
+| c6-c1c | c6-calc1 | (m) | A 0.05 kW fan is switched on for 10 hours. Calculate the electrical energy it uses, in kilowatt-hours (kW h). [1] | 0.05 × 10 = 0.5 kW h |
 | c6-c2a | c6-calc2 | (m) | State the power of a 2000 W hair dryer in kilowatts (kW). | 2 kW |
 | c6-c2b | c6-calc2 | (m) | State 15 minutes in hours (h). | 0.25 h |
-| c6-c2c | c6-calc2 | (m) | A 2000 W hair dryer is used for 15 minutes. Calculate the electrical energy used, in kilowatt-hours (kW h). [2] | 0.5 kW h |
+| c6-c2c | c6-calc2 | (m) | A 2000 W hair dryer is used for 15 minutes. Calculate the electrical energy used, in kilowatt-hours (kW h). [2] | 2 kW × 0.25 h = 0.5 kW h |
 | c6-bi1 | c6-bill | (n) | A bill shows usage 411 kW h, rate 0.1922 and amount $79.00. What is the electricity usage? | 411 kW h |
 | c6-bi2 | c6-bill | (n) | A bill shows usage 411 kW h at a rate of $0.1922 per kW h. Which calculation gives the amount? | 411 × 0.1922 |
-| c6-c3a | c6-calc3 | (n) | A bill shows a usage of 300 kW h at $0.2859 per kW h. Calculate the amount, in dollars ($). [1] | 85.77 $ |
-| c6-c3b | c6-calc3 | (n) | A bill shows a usage of 400 kW h at $0.2859 per kW h. Calculate the amount, in dollars ($). [1] | 114.36 $ |
+| c6-c3a | c6-calc3 | (n) | A bill shows a usage of 300 kW h at $0.2859 per kW h. Calculate the amount, in dollars ($). [1] | 0.2859 × 300 = $85.77 |
+| c6-c3b | c6-calc3 | (n) | A bill shows a usage of 400 kW h at $0.2859 per kW h. Calculate the amount, in dollars ($). [1] | 0.2859 × 400 = $114.36 |
 | c6-wa1 | c6-waste | (o) | Which statement explains why we should reduce electrical energy wastage? | To reduce the cost of electricity and conserve fossil fuels |
 | c6-wa2 | c6-waste | (o) | Two air-conditioners cool a room equally well. A has 2 ticks and B has 5 ticks on its energy label. Which statement is correct? | B has higher energy efficiency, so it wastes less. |
 | c6-wa3 | c6-waste | (o) | State two ways a family can reduce electrical energy wastage at home. [2] | Reduce the use of electrical appliances, such as switching off fans and lights when leaving a room. Use electrical appliances that use less electrical energy, such as appliances with more ticks on their energy labels. |

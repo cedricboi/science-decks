@@ -1,0 +1,83 @@
+[
+ {
+  "id": "g1c2l1-mb-1",
+  "scene": "current",
+  "type": "number",
+  "stem": "State the current passing through the lamp, in amperes (A).",
+  "unit": "A",
+  "options": null,
+  "answer": "0.30 A",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-2",
+  "scene": "current",
+  "type": "mcq",
+  "stem": "The probes are swapped so that the COM probe is nearer the positive terminal of the cells. Which statement describes the reading on the multimeter?",
+  "options": [
+   "It shows 0.30 A, because the current is the same.",
+   "It shows 0 A, because no current passes.",
+   "It shows −0.30 A, because the probes are the wrong way round.",
+   "It shows 0.60 A, because the current passes twice."
+  ],
+  "answer": "C",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-3",
+  "scene": "current",
+  "type": "number",
+  "stem": "The multimeter is moved to the point between the lamp and the bell. State the current at this point, in amperes (A).",
+  "unit": "A",
+  "options": null,
+  "answer": "0.30 A",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-4",
+  "scene": "voltage",
+  "type": "number",
+  "stem": "State the voltage across the lamp, in volts (V).",
+  "unit": "V",
+  "options": null,
+  "answer": "1.8 V",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-5",
+  "scene": "voltage",
+  "type": "mcq",
+  "stem": "The multimeter, set to measure voltage, is connected in series with the lamp. Which statement describes what happens?",
+  "options": [
+   "The lamp does not light up, because the multimeter is not connected in parallel.",
+   "The lamp gets brighter, because the multimeter adds voltage.",
+   "The lamp stays the same, because the multimeter has no effect.",
+   "The lamp flickers, because the voltage changes direction."
+  ],
+  "answer": "A",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-6",
+  "scene": "resistance",
+  "type": "mcq",
+  "stem": "Resistors X, Y and Z are measured. Which resistor has the highest resistance?",
+  "options": [
+   "resistor X",
+   "resistor Y",
+   "resistor Z",
+   "all three are the same"
+  ],
+  "answer": "B",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l1-mb-7",
+  "scene": "resistance",
+  "type": "text",
+  "stem": "The slider of the variable resistor is moved from A to C. State what happens to the current passing through the variable resistor. Explain your answer.",
+  "options": null,
+  "answer": "The current decreases. [1] The resistance of the variable resistor increases, and the higher the resistance in a circuit, the lower the current passing through it. [1]",
+  "marks": 2
+ }
+]

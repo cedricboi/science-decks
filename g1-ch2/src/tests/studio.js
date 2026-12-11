@@ -18,6 +18,11 @@ for(const kind of ['twin','student']){let h='';try{h=await p.evaluate(k=>window.
  const s=await q.evaluate(([k,h,mark])=>{const S=[...document.querySelectorAll('main section.slide')];const kk=document.getElementById(k);
    const order=(window.__sxE&&window.__sxE.order)||[];
    return {n:S.length,head:kk?kk.textContent.includes(mark):false,hidden:(window.__sxE&&window.__sxE.hide||[]).includes(h),contents:!!document.getElementById('sx-contents'),labs:document.querySelectorAll('.h10-simhost').length}},[keyId,hideId,mark]);
+ const blobs=t=>[...t.matchAll(/<script type="text\/plain" id="(g1c2-sim-[a-z]+)"[^>]*>([^<]*)<\/script>/g)].map(m=>m[1]+':'+require('crypto').createHash('sha256').update(m[2].trim()).digest('hex').slice(0,12)).join(' ');
+ const b0=blobs(fs.readFileSync(file,'utf8')),b1=blobs(h);const same=b0===b1;if(!same)fails++;console.log((same?'ok  ':'FAIL')+' '+kind+' copy keeps the simulations byte for byte: '+(b1||'none'));
+ const lab=await q.evaluate(()=>{const g=document.querySelector('.h10-simgo');return g?g.closest('section').id:''});
+ if(lab){await q.evaluate(id=>document.querySelectorAll('section.slide').forEach(x=>x.hidden=x.id!==id),lab);await q.waitForTimeout(1500);
+  await require('./labflow.js')(q,lab,async l=>l.click(),(ok,m)=>{if(!ok)fails++;console.log((ok?'ok  ':'FAIL')+' '+kind+' copy: '+m)})}
  await q.keyboard.press('e');await q.waitForTimeout(2000);const st=await q.evaluate(()=>typeof window.__sxBuild==='function');
  const ok=s.head&&s.hidden&&s.contents&&s.labs>0&&!e2.length&&(kind==='twin'?st:!st);if(!ok)fails++;
  console.log((ok?'ok  ':'FAIL')+' '+kind+' copy '+Math.round(h.length/1024)+' KB reopened | slides '+s.n+', new heading '+s.head+', slide hidden '+s.hidden+', Contents '+s.contents+', lab cards '+s.labs+', Studio '+(st?'present':'absent')+', script errors '+(e2.join(' ')||'none'));await q.close()}

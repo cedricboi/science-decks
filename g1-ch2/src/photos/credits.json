@@ -89,5 +89,26 @@
   "license": "CC BY-SA",
   "source": "Wikimedia Commons",
   "desc": "A small lamp (bulb) in a lamp holder for school circuits"
+ },
+ "battery": {
+  "file": "6x AA battery holder with DC plug.jpg",
+  "author": "Limor, Flickr",
+  "license": "CC BY 2.0",
+  "source": "Wikimedia Commons",
+  "desc": "A battery holder with two or more cells in it"
+ },
+ "knifeswitch": {
+  "file": "Open knife switch.jpg",
+  "author": "AYL",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "A school knife switch (lever switch) on a base"
+ },
+ "fuse": {
+  "file": "Different Types of 5x20 Fuses.jpg",
+  "author": "Medvedev",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "desc": "A glass cartridge fuse"
  }
 }

@@ -40,12 +40,18 @@ def T(id, slide, q, opts=None, correct='', model='', kind='choice', why=None, un
     else: tasks.append(t); byid[id] = t
 C.tasks(T)
 for t in nc_tasks(C.NOTES): T(**t)
+# 3b. the finished simulations: their questions go into the Hub list under the simulation's own task ids (sims/embed_g1c2.py)
+sys.path.insert(0, os.path.join(H, 'sims')); import embed_g1c2 as SIMS
+SIMQ = {}
+for t in SIMS.tasks():
+    if ('id="%s"' % t['slide']) in slides: SIMQ.setdefault(t['slide'], []).append(t['id']); T(**t)
 s = s[:tm.start(2)] + json.dumps(tasks, ensure_ascii=False) + s[tm.end(2):]
 
 # 4. manifest: only this deck's engine slides and their questions
 mm = re.search(r'(<script type="application/json" id="science-topic-manifest">)(.*?)(</script>)', s, re.S)
 man = json.loads(mm.group(2))
 order = C.order(COM)
+order = [(i, t, r + SIMQ.get(i, [])) for i, t, r in order]
 for i, t, r in order:
     for u in r: assert u in byid, u
 man.update({'id': C.TOPIC, 'title': C.TITLE, 'filename': C.FILE, 'summaryId': C.EXIT,

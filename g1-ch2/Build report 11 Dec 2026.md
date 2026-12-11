@@ -18,15 +18,17 @@ Built 10 to 11 December 2026 with the lesson-gold-standard skill, matched to the
 
 All six decks are on the K123 row of the Decks 2027 launcher. The sources are on the `g1-ch2-build` branch of the science-decks repo, folder `g1-ch2`.
 
-## Lab slides (all show Coming soon, their questions are not in the Hub yet)
+## Lab slides
+
+Multimeter Bench and Wire the Flat are in the decks (round 2, below). Every other lab slide still shows Coming soon, and its questions are not in the Hub yet.
 
 | Lesson | Slide ids | Simulation |
 |---|---|---|
-| L1 | c1-lab-current, c1-lab-voltage, c1-lab-resist | Multimeter Bench |
+| L1 | c1-lab-current, c1-lab-voltage, c1-lab-resist | Multimeter Bench, in the deck since 11 Dec (round 2) |
 | L2 | c2-lab-lights, c2-lab-lights2 | Lights On |
 | L3 | c3-lab-cur, c3-lab-volt | Two Paths Lab |
 | L4 | c4-lab-eff | Two Paths Lab |
-| L4 | c4-lab-flat | Wire the Flat |
+| L4 | c4-lab-flat | Wire the Flat, in the deck since 11 Dec (round 2) |
 | L5 | c5-lab-ratings, c5-lab-bench | Plug Meter Lab |
 | L6 | c6-lab-bill, c6-lab-bill2 | Bill Buster |
 
@@ -68,3 +70,38 @@ Revision guide: every option gives feedback (48), every model answer opens (8 of
 - Teacher Hub sign-in with real student accounts.
 - Saving from the Studio inside the artifact viewer. The viewer does not allow pages to download files, so open the Studio twin from a downloaded copy to save edits.
 - The comic art. All comics show placeholder stick figures until the ChatGPT art is made from the comic art prompt files.
+
+## Round 2, 11 December 2026: two labs in, more photos
+
+### Multimeter Bench and Wire the Flat are in the decks
+
+| Simulation | Artifact and version | Slides | Opens with | Task ids |
+|---|---|---|---|---|
+| Multimeter Bench | "G1 Ch2 Sim Multimeter Bench", 6f5d6841-ed54-4fcf-9228-6d086905833e, v1796936960-7191, 302 118 bytes, sha256 cda50157… | c1-lab-current, c1-lab-voltage, c1-lab-resist | `?scene=current`, `?scene=voltage`, `?scene=resistance` (from its build record) | g1c2l1-mb-1 to 3, 4 to 5, 6 to 7 |
+| Wire the Flat | "G1 Ch2 Game Wire the Flat", d67038c8-09b0-4dba-ab06-703138f5a63a, v1796932395-2c37, 313 783 bytes, sha256 9a8b758f… | c4-lab-flat | no parameter (the game starts at Level 1) | g1c2l4-wf-1 to 5 |
+
+- **Copied whole.** Each file was read from its artifact, checked against list_files (size and sha256), and is kept as base64 in the deck. The copy in each deck and in both Studio saves decodes to the same sha256.
+- **The G1 Ch1 way.** The lab style, the two simulation blocks and the bridge are put into the deck before the new look and the Studio are applied, so the twin's stored source registers each of them (data-sk). Save editable copy and Save student copy both keep the simulations byte for byte.
+- **The Heat lab look** with each simulation's opening screen (screenshot at 1280x800, one per Multimeter Bench scene), "Open the lab" or "Play the game", the answered count, one dot per question and the answers list in the Teacher Hub presenter view. The descriptions on the cards are the ones from the approved outline.
+- **Back pauses and unloads.** Back (or Escape) posts {type:'pause'} to the simulation and removes its frame 150 ms later. Opening the lab again loads it fresh. Answers already sent stay in the Hub record and the dots stay green.
+- **Task ids kept.** The 12 simulation questions are now in the Hub task list under the simulations' own ids, with their stems and answers from each simulation's QUESTIONS list. "questions as built.md" now lists 173 tasks.
+- **Polish still to come.** Both simulations pass every rule in your simcheck audit and pause on hide, pagehide and the deck's pause and resume messages. Their polish scores are 5 to 7 (Multimeter Bench, final critic: A, B and C at 5 to 7, D at 5) and wait for your sprites (prompt files "G1 Ch2 Multimeter Bench Graphic Prompts.md" and "G1 Ch2 Wire the Flat Graphic Prompts.md") and a design call. When a new version is ready, replace `sims/final/mb.html` or `wf.html`, update its sha256 in `sims/embed_g1c2.py`, and rebuild.
+- Lights On and Two Paths Lab (getting last fixes), Plug Meter Lab and Bill Buster (not built yet) still show Coming soon.
+
+### Photos
+
+Four more real photos from Wikimedia Commons, downloaded one at a time with pauses: rheostat (Stephanie cheks, CC BY-SA 4.0), battery holder (Limor, Flickr, CC BY 2.0), lamp holder (Jnestorius, CC BY-SA) and fuses (Medvedev, CC BY-SA 3.0). 15 of 49 are real now, 34 are still placeholders. Commons answered almost every other request with "too many requests". Photo to-do.md is updated.
+
+### Checks on the round 2 builds
+
+| Check | L1 | L2 | L3 | L4 | L5 |
+|---|---|---|---|---|---|
+| checks.js at four sizes, voicecheck, storyfit, photofit, framefit, flicker, present, opens, comics, warp | all pass | all pass | all pass | all pass | all pass |
+| Lab play-through, Chrome 1280x720 and 1277x633, every wrong option | PLAY OK, 115 states, 3 labs | PLAY OK at 1277x633 (no lab) | | PLAY OK, 73 states, 1 lab | |
+| Lab play-through, WebKit with touch, 1024x768 | PLAY OK | | | PLAY OK | |
+| WebKit walk with each lab opened and left | 3 of 3 | | | 1 of 1 | |
+| Studio test (both saves keep the simulations byte for byte, a lab opens and closes in each saved file) | STUDIO OK | STUDIO OK | STUDIO OK | STUDIO OK | STUDIO OK |
+
+Each lab walk: the lab opens full screen with the right scene, every task id sent the way the simulation sends it reaches the Hub record, Back sends {type:'pause'} (the simulation confirms it), the frame is gone, every dot is green and the count is right, the lab reopens fresh and Escape closes it. No script errors anywhere. L6 did not change in this round.
+
+The simulations' own questions were not played inside the deck. Your simcheck audit and the build records cover them.

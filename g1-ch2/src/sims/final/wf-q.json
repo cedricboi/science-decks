@@ -1,0 +1,52 @@
+[
+ {
+  "id": "g1c2l4-wf-1",
+  "type": "mcq",
+  "stem": "The kettle, rice cooker and refrigerator are connected in series to the 230 V supply. Which statement explains why the kettle does not heat the water?",
+  "options": [
+   "The kettle has 230 V across it, so it is faulty.",
+   "The voltage across the kettle is much less than 230 V.",
+   "The current through the kettle is larger than in parallel.",
+   "The refrigerator uses up the current first."
+  ],
+  "answer": "B",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l4-wf-2",
+  "type": "text",
+  "stem": "The refrigerator in a parallel household circuit becomes faulty. State what happens to the kettle and the rice cooker.",
+  "options": null,
+  "answer": "They still work.",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l4-wf-3",
+  "type": "text",
+  "stem": "State two advantages of connecting household appliances in parallel.",
+  "options": null,
+  "answer": "Each appliance can be switched on and off individually. [1] When one appliance is faulty, the other appliances are not affected. [1] (Accept: each appliance has the full 230 V across it.)",
+  "marks": 2
+ },
+ {
+  "id": "g1c2l4-wf-4",
+  "type": "mcq",
+  "stem": "More appliances are switched on in the parallel household circuit. What happens to the effective resistance of the circuit?",
+  "options": [
+   "It increases.",
+   "It stays the same.",
+   "It decreases.",
+   "It becomes zero."
+  ],
+  "answer": "C",
+  "marks": 1
+ },
+ {
+  "id": "g1c2l4-wf-5",
+  "type": "text",
+  "stem": "Explain why the fuse broke the circuit when the kettle, water heater, microwave oven and rice cooker were switched on together.",
+  "options": null,
+  "answer": "The current through the power source is the sum of the currents in the separate branches, so the current through the fuse was larger than 20 A. [1] A fuse breaks the circuit when the current becomes too large. [1]",
+  "marks": 2
+ }
+]

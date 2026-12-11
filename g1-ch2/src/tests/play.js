@@ -3,7 +3,7 @@
 // Also: story beats, sorters, notes cards, clash votes, Spot the mistake, comic captions and the exit ticket.
 // Usage: node play.js DECK.html [WxH]   PLAYWRIGHT_BROWSER=webkit for Safari with touch.
 const pw=require('/opt/npm-tools/node_modules/playwright');
-const bar=require('/home/claude/kit/template/tests/barcheck.js');
+const bar=require('/home/claude/kit/template/tests/barcheck.js');const labflow=require('./labflow.js');let labs=0;
 const [VW,VH]=(process.argv[3]||'1024x768').split('x').map(Number);
 (async()=>{const webkit=process.env.PLAYWRIGHT_BROWSER==='webkit';
 const b=webkit?await pw.webkit.launch():await pw.chromium.launch({args:['--no-sandbox'],executablePath:'/usr/bin/google-chrome'});
@@ -17,7 +17,7 @@ const TASKS=await p.evaluate(()=>{const o={};JSON.parse(document.getElementById(
 let fails=0,states=0;const log=(ok,m)=>{if(!ok)fails++;console.log((ok?'ok  ':'FAIL')+' '+m)};
 const slides=await p.evaluate(()=>[...document.querySelectorAll('main section.slide')].map(s=>s.id));
 for(const sid of slides){
- const kind=await p.evaluate(id=>{const s=document.getElementById(id);if(!s)return '';if(s.querySelector('.rl-lab.stg:not(.qz-lab)'))return 'staged';if(s.classList.contains('l-story'))return 'story';
+ const kind=await p.evaluate(id=>{const s=document.getElementById(id);if(!s)return '';if(s.querySelector('.h10-simgo'))return 'lab';if(s.querySelector('.rl-lab.stg:not(.qz-lab)'))return 'staged';if(s.classList.contains('l-story'))return 'story';
   if(s.querySelector('.en-sort'))return 'sorter';if(s.classList.contains('nc-notes'))return 'notes';if(s.querySelector('.quiz'))return 'quiz';if(s.querySelector('[data-live="choose"]'))return 'vote';
   if(s.querySelector('[data-live="mistake"]'))return 'mistake';if(s.querySelector('.en-csci-btn'))return 'comic';return 'other'},sid);
  if(kind==='other'){await show(sid);await bar.check(p,sid);states++;continue}
@@ -35,6 +35,7 @@ for(const sid of slides){
    const rec=await p.evaluate(id=>{const l=window.StudentRecords&&StudentRecords.latest(id);return l?String(l.correct):'none'},tid);
    log(rec!=='none'&&rec!=='false',sid+' '+tid+' recorded '+rec);
    const nxt=cd.locator('.rl-nav .primary');if(!(await nxt.count()))break;const txt=(await nxt.textContent())||'';if(/Next slide/.test(txt))break;await tap(nxt);await p.waitForTimeout(1100);await bar.check(p,sid+' next step');states++}}
+ if(kind==='lab'){const n=await labflow(p,sid,tap,log);labs++;await bar.check(p,sid+' after the lab');states++}
  if(kind==='story'){for(let i=0;i<9;i++){const bt=p.locator('#'+sid+' .l-beat:not([hidden]) button').first();if(!(await bt.count())||/contents/i.test(await bt.textContent()))break;await tap(bt);await p.waitForTimeout(500);await bar.check(p,sid+' beat '+(i+2));states++}}
  if(kind==='sorter'){for(let k=0;k<20;k++){const all=await p.evaluate(id=>document.querySelector('#'+id+' .en-sort').classList.contains('all'),sid);if(all)break;
    const tid=await p.evaluate(id=>document.querySelector('#'+id+' .en-sort').getAttribute('data-cur-task'),sid);const t=TASKS[tid];
@@ -54,5 +55,5 @@ for(const sid of slides){
   await tap(p.locator('#'+sid+' .quiz-submit'));await p.waitForTimeout(700);await bar.check(p,sid+' marked');states++;
   const st=((await p.textContent('#'+sid+' .quiz-status'))||'').trim();log(/(\d+)\s*(out of|\/|of)\s*\1/.test(st)||/all/i.test(st),sid+' '+st.slice(0,100))}
 }
-bar.report();console.log(states+' states');
+bar.report();console.log(states+' states, '+labs+' labs opened');
 console.log('script errors:',errs.length?errs:'none');console.log(fails||errs.length?'PLAY FAILED ('+fails+')':'PLAY OK');await b.close()})();
