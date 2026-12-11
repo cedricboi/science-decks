@@ -1,0 +1,24 @@
+<div class="gcalc" id="gc">
+<h4>How fast does the car speed up, and how far does it go?</h4>
+<p class="lead">Use the readings and the calculator. Key in every number yourself.</p>
+<div class="gc-wrap">
+<table class="gc-read"><caption>Readings</caption>
+<thead><tr><th>Time</th><th>Motion</th></tr></thead>
+<tbody><tr><td>0&#160;s to 8.0&#160;s</td><td>speeds up uniformly from rest to 20&#160;m/s</td></tr><tr><td>8.0&#160;s to 20&#160;s</td><td>moves at a uniform 20&#160;m/s</td></tr></tbody></table>
+<div class="gc-calc" role="group" aria-label="Calculator"><output class="gc-out" aria-live="polite">0</output>
+<div class="gc-keys"><button type="button" data-ck="7">7</button><button type="button" data-ck="8">8</button><button type="button" data-ck="9">9</button><button type="button" data-ck="÷">÷</button><button type="button" data-ck="4">4</button><button type="button" data-ck="5">5</button><button type="button" data-ck="6">6</button><button type="button" data-ck="×">×</button><button type="button" data-ck="1">1</button><button type="button" data-ck="2">2</button><button type="button" data-ck="3">3</button><button type="button" data-ck="−">−</button><button type="button" data-ck="0">0</button><button type="button" data-ck=".">.</button><button type="button" data-ck="C">C</button><button type="button" data-ck="+">+</button><button type="button" data-ck="=" class="eq">=</button></div></div>
+</div>
+<ol class="gc-steps">
+<li class="gc-step" data-step="1"><p class="stem"><b>Step 1.</b> Which formula is used to calculate the acceleration of the car?</p>
+<div class="opts"><button type="button" class="op" data-ok="0" data-fb="The change in velocity is the final velocity minus the initial velocity.">a = (u − v) ÷ t</button><button type="button" class="op" data-ok="1" data-fb="Correct. a = (v − u) ÷ t.">a = (v − u) ÷ t</button><button type="button" class="op" data-ok="0" data-fb="Divide the change in velocity by the time.">a = (v − u) × t</button><button type="button" class="op" data-ok="0" data-fb="This is upside down.">a = t ÷ (v − u)</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="2"><p class="stem"><b>Step 2.</b> a = (20 − 0) ÷ 8.0. Calculate the acceleration of the car in the first 8.0&#160;s, in metres per second squared (m/s²).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Acceleration in metres per second squared" data-ans="2.5" data-tol="0.001" data-w='{"0.4": "You divided the time by the speed. Divide 20 by 8.0.", "160": "You multiplied. Divide."}'><span>m/s²</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="3"><p class="stem"><b>Step 3.</b> The area under the first part is a triangle: ½ × 8.0 × 20. Calculate the distance travelled in the first 8.0&#160;s, in metres (m).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Distance in metres" data-ans="80" data-tol="0.001" data-w='{"160": "Remember the \u00bd for a triangle."}'><span>m</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="4"><p class="stem"><b>Step 4.</b> The area under the second part is a rectangle: 12 × 20. Add it to the triangle. Calculate the total distance travelled in 20&#160;s, in metres (m).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Total distance in metres" data-ans="320" data-tol="0.001" data-w='{"240": "That is the rectangle only. Add the triangle, 80 m.", "80": "That is the triangle only. Add the rectangle, 240 m."}'><span>m</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p></li>
+<li class="gc-step" data-step="5"><p class="stem"><b>Your turn.</b> A car travelling at 20&#160;m/s decelerates uniformly to rest in 4.0&#160;s. Calculate the distance it travels while stopping, in metres (m).</p>
+<div class="gc-in"><input inputmode="decimal" aria-label="Stopping distance in metres" data-ans="40" data-tol="0.001" data-w='{"80": "The area under the braking line is a triangle, so halve it.", "5": "That is the deceleration. Find the area."}'><span>m</span><button type="button" class="chk">Check</button></div><p class="fb" aria-live="polite"></p>
+<p class="gc-done" hidden>The car accelerates at 2.5 m/s², travels 320 m in 20 s, and a car braking from 20 m/s in 4.0 s stops in 40 m.</p></li>
+</ol>
+</div>

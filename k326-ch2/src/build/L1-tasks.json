@@ -1,0 +1,551 @@
+[
+ {
+  "id": "m1-st1",
+  "slide": "m1-starter",
+  "question": "Which of these quantities is a vector quantity?",
+  "options": [
+   "5 m",
+   "2 m/s due east",
+   "50 °C",
+   "4000 J"
+  ],
+  "correct": "2 m/s due east",
+  "model": "2 m/s due east has a magnitude and a direction, so it is a vector quantity.",
+  "unit": "",
+  "why": {
+   "5 m": "5 m has a magnitude only. Does it say which way?",
+   "50 °C": "A temperature has a magnitude only. Does it have a direction?",
+   "4000 J": "Energy has a magnitude only. Which option gives a direction?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-st2",
+  "slide": "m1-starter",
+  "question": "A runner runs one full lap of a 400 m running track and stops at the starting line. Suggest how far the runner is from the starting line at the end. Explain your answer. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The runner is 0 m from the starting line, because the runner ends at the same point where the runner started, even though the runner travelled 400 m.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa",
+  "kind": "written"
+ },
+ {
+  "id": "m1-d1",
+  "slide": "m1-dist",
+  "question": "Which of these quantities is a scalar quantity?",
+  "options": [
+   "Displacement",
+   "Velocity",
+   "Distance",
+   "Acceleration"
+  ],
+  "correct": "Distance",
+  "model": "Distance has magnitude only, so it is a scalar quantity.",
+  "unit": "",
+  "why": {
+   "Displacement": "Displacement has a direction. Is it a scalar or a vector?",
+   "Velocity": "Velocity has a direction. Which quantity has magnitude only?",
+   "Acceleration": "Acceleration has a direction. Which quantity has magnitude only?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-d2",
+  "slide": "m1-dist",
+  "question": "A car travels 10 km due east, makes a U-turn and travels 7 km due west. Calculate the total distance travelled by the car, in kilometres (km). [1]",
+  "options": [],
+  "correct": 17,
+  "model": "Distance adds up the whole path. 10 km + 7 km = 17 km.",
+  "unit": "km",
+  "why": {},
+  "objective": "LOa",
+  "kind": "number"
+ },
+ {
+  "id": "m1-d3",
+  "slide": "m1-dist",
+  "question": "The car travels 10 km due east and then 7 km due west. What is the total displacement of the car?",
+  "options": [
+   "17 km due east",
+   "3 km due west",
+   "3 km due east",
+   "17 km due west"
+  ],
+  "correct": "3 km due east",
+  "model": "The car ends 3 km east of where it started, so its displacement is 3 km due east.",
+  "unit": "",
+  "why": {
+   "17 km due east": "17 km is the distance. Displacement joins the start to the end in a straight line.",
+   "3 km due west": "Look at where the car ends. Is it east or west of the start?",
+   "17 km due west": "17 km is the distance. Where does the car end, compared with the start?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-d4",
+  "slide": "m1-dist",
+  "question": "James walks from his home to school, then to the library, then back to school. His home, the school and the library lie on a straight road. Calculate the total distance James walks, in kilometres (km). [1]",
+  "options": [],
+  "correct": 11,
+  "model": "5 km + 3 km + 3 km = 11 km.",
+  "unit": "km",
+  "why": {},
+  "objective": "LOa",
+  "kind": "number"
+ },
+ {
+  "id": "m1-d5",
+  "slide": "m1-dist",
+  "question": "What is the total displacement of James for the whole journey?",
+  "options": [
+   "11 km from home, towards the library",
+   "5 km from home, towards the school",
+   "3 km from the library, towards home",
+   "0 km"
+  ],
+  "correct": "5 km from home, towards the school",
+  "model": "James starts at home and ends at school, so his displacement is 5 km from home, towards the school.",
+  "unit": "",
+  "why": {
+   "11 km from home, towards the library": "11 km is the distance. Join the start and the end in a straight line.",
+   "3 km from the library, towards home": "Displacement is measured from where James started. Where did he start?",
+   "0 km": "James does not end at home. Where does he end?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-d6",
+  "slide": "m1-dist",
+  "question": "Mr Ace starts at corner A, walks once round a rectangle that is 8 m long and 4 m wide, and stops at corner A. Which statement gives his total distance and his total displacement?",
+  "options": [
+   "Distance 24 m, displacement 24 m",
+   "Distance 24 m, displacement 0 m",
+   "Distance 12 m, displacement 0 m",
+   "Distance 0 m, displacement 24 m"
+  ],
+  "correct": "Distance 24 m, displacement 0 m",
+  "model": "The path is 8 + 4 + 8 + 4 = 24 m, and he ends where he started, so his displacement is 0 m.",
+  "unit": "",
+  "why": {
+   "Distance 24 m, displacement 24 m": "Where does Mr Ace end, compared with where he started?",
+   "Distance 12 m, displacement 0 m": "Add up all four sides of the rectangle.",
+   "Distance 0 m, displacement 24 m": "These are the wrong way round. Which quantity adds up the whole path?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-d7",
+  "slide": "m1-dist",
+  "question": "Taking east as positive, a car travels 500 m due east and then 900 m due west. State the total displacement of the car, in metres (m). [1]",
+  "options": [],
+  "correct": -400,
+  "model": "500 m − 900 m = −400 m. The car ends 400 m west of where it started.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOa",
+  "kind": "number"
+ },
+ {
+  "id": "m1-d8",
+  "slide": "m1-dist",
+  "question": "Explain why the displacement of the car is negative. [1]",
+  "options": [],
+  "correct": "",
+  "model": "The displacement is negative because the car ends west of its starting point, in the opposite direction to the positive direction (east).",
+  "unit": "",
+  "why": {},
+  "objective": "LOa",
+  "kind": "written"
+ },
+ {
+  "id": "m1-sort-1",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (The odometer of a car reads 12 345 km.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Distance",
+  "model": "An odometer adds up every kilometre the car has travelled, in any direction.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-sort-2",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (The airport is 15 km north-east of the school, in a straight line.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Displacement",
+  "model": "It is a straight-line length from one place to another, with a direction.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-sort-3",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (A taxi meter shows that the trip was 8.4 km long.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Distance",
+  "model": "The meter adds up the length of the path the taxi took.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-sort-4",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (A ship is 30 km due west of the port it left.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Displacement",
+  "model": "It is a straight-line length from the port, with a direction.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-sort-5",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (A running watch shows 6.2 km for a morning jog round the park.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Distance",
+  "model": "The watch adds up the length of the path the jogger ran.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-sort-6",
+  "slide": "m1-sort",
+  "kind": "choice",
+  "question": "Is this a distance or a displacement? (After one lap of the track, the runner is 0 m from the starting line.)",
+  "options": [
+   "Distance",
+   "Displacement"
+  ],
+  "correct": "Displacement",
+  "model": "It is the straight-line length from the start to the end.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-s1",
+  "slide": "m1-speed",
+  "question": "A car travels 900 m in 60 s. What is the average speed of the car?",
+  "options": [
+   "15 m/s",
+   "54 000 m/s",
+   "0.067 m/s",
+   "960 m/s"
+  ],
+  "correct": "15 m/s",
+  "model": "Average speed = 900 m ÷ 60 s = 15 m/s.",
+  "unit": "",
+  "why": {
+   "54 000 m/s": "You multiplied. Divide the distance by the time.",
+   "0.067 m/s": "You divided the time by the distance. Divide the distance by the time.",
+   "960 m/s": "You added. Divide the distance by the time."
+  },
+  "objective": "LOb",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-s2",
+  "slide": "m1-speed",
+  "question": "A cyclist rides 6 km at 30 km/h, which takes 0.2 h. She then rides another 6 km at 10 km/h, which takes 0.6 h. What is her average speed for the whole ride?",
+  "options": [
+   "20 km/h",
+   "15 km/h",
+   "40 km/h",
+   "12 km/h"
+  ],
+  "correct": "15 km/h",
+  "model": "Total distance 12 km ÷ total time 0.8 h = 15 km/h.",
+  "unit": "",
+  "why": {
+   "20 km/h": "20 km/h is the mean of the two speeds. Average speed is the total distance ÷ the total time.",
+   "40 km/h": "You added the two speeds. Divide the total distance by the total time.",
+   "12 km/h": "12 km is the total distance. Divide it by the total time, 0.8 h."
+  },
+  "objective": "LOb",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-s3",
+  "slide": "m1-speed",
+  "question": "Which of these is a velocity?",
+  "options": [
+   "20 m/s",
+   "20 m/s due north",
+   "20 m",
+   "20 m due north"
+  ],
+  "correct": "20 m/s due north",
+  "model": "A velocity has a speed and a direction, so 20 m/s due north is a velocity.",
+  "unit": "",
+  "why": {
+   "20 m/s": "20 m/s is a speed. What does a velocity also need?",
+   "20 m": "20 m is a length, not a speed. Velocity is measured in m/s.",
+   "20 m due north": "20 m due north is a displacement. Velocity is measured in m/s."
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-s4",
+  "slide": "m1-speed",
+  "question": "Taking right as positive, a toy car has a velocity of −3 m/s. Which statement describes the motion of the toy car?",
+  "options": [
+   "It moves to the right at 3 m/s.",
+   "It moves to the left at 3 m/s.",
+   "It is slowing down at 3 m/s.",
+   "It is moving slower than 0 m/s."
+  ],
+  "correct": "It moves to the left at 3 m/s.",
+  "model": "The minus sign gives the direction. The toy car moves to the left at a speed of 3 m/s.",
+  "unit": "",
+  "why": {
+   "It moves to the right at 3 m/s.": "Right is positive. What does the minus sign tell you about the direction?",
+   "It is slowing down at 3 m/s.": "A negative velocity is about direction, not slowing down. Which way does the toy car move?",
+   "It is moving slower than 0 m/s.": "No speed is slower than 0 m/s. The minus sign gives the direction."
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-s5",
+  "slide": "m1-speed",
+  "question": "A car goes round a roundabout at a constant speed of 30 km/h. Which statement about the velocity of the car is correct?",
+  "options": [
+   "Its velocity is constant because its speed is constant.",
+   "Its velocity changes because its direction changes.",
+   "Its velocity is zero because it goes round in a circle.",
+   "Its velocity changes because its speed changes."
+  ],
+  "correct": "Its velocity changes because its direction changes.",
+  "model": "The speed stays at 30 km/h, but the direction keeps changing, so the velocity changes. Tell your partner how you knew.",
+  "unit": "",
+  "why": {
+   "Its velocity is constant because its speed is constant.": "Velocity has a direction. Does the direction of the car stay the same?",
+   "Its velocity is zero because it goes round in a circle.": "The car is moving at 30 km/h. Can its velocity be zero?",
+   "Its velocity changes because its speed changes.": "The speed stays at 30 km/h. What does change?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-s6",
+  "slide": "m1-speed",
+  "question": "A ball on a string moves in a circle at a constant speed of 1 m/s. At the top of the circle, the ball moves to the right at 1 m/s. Describe what happens to the velocity of the ball during one complete circle. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The velocity changes all the time, because the direction of the ball is always changing. At the bottom of the circle the velocity is −1 m/s, because the ball moves to the left at the same speed.",
+  "unit": "",
+  "why": {},
+  "objective": "LOa",
+  "kind": "written"
+ },
+ {
+  "id": "m1-c1",
+  "slide": "m1-calc",
+  "question": "Which formula is used to calculate the average speed of Ben?",
+  "options": [
+   "total distance travelled ÷ total time taken",
+   "total time taken ÷ total distance travelled",
+   "total displacement ÷ total time taken",
+   "total distance travelled × total time taken"
+  ],
+  "correct": "total distance travelled ÷ total time taken",
+  "model": "Average speed = total distance travelled ÷ total time taken.",
+  "unit": "",
+  "why": {
+   "total time taken ÷ total distance travelled": "This is upside down. Speed is distance per unit time.",
+   "total displacement ÷ total time taken": "That gives the average velocity. Speed uses the distance.",
+   "total distance travelled × total time taken": "Speed is distance per unit time, so divide."
+  },
+  "objective": "LOb",
+  "kind": "choice"
+ },
+ {
+  "id": "m1-c2",
+  "slide": "m1-calc",
+  "question": "Calculate the total distance Ben walks, in metres (m).",
+  "options": [],
+  "correct": 200,
+  "model": "80 + 40 + 80 = 200 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-c3",
+  "slide": "m1-calc",
+  "question": "State 5.0 minutes in seconds (s).",
+  "options": [],
+  "correct": 300,
+  "model": "5.0 × 60 = 300 s.",
+  "unit": "s",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-c4",
+  "slide": "m1-calc",
+  "question": "Calculate the average speed of Ben, in metres per second (m/s). Give your answer to 2 significant figures. [2]",
+  "options": [],
+  "correct": 0.67,
+  "model": "200 ÷ 300 = 0.67 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-c5",
+  "slide": "m1-calc",
+  "question": "B is 40 m east of A. Calculate the average velocity of Ben, in metres per second (m/s). Its direction is due east. Give your answer to 2 significant figures. [2]",
+  "options": [],
+  "correct": 0.13,
+  "model": "40 ÷ 300 = 0.13 m/s due east.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-c6",
+  "slide": "m1-calc",
+  "question": "A jogger runs 300 m due east and then 100 m due west in 100 s. Calculate her average speed, in metres per second (m/s). [2]",
+  "options": [],
+  "correct": 4,
+  "model": "(300 + 100) ÷ 100 = 4.0 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-c7",
+  "slide": "m1-calc",
+  "question": "Calculate the average velocity of the jogger, in metres per second (m/s). Its direction is due east. [2]",
+  "options": [],
+  "correct": 2,
+  "model": "Her displacement is 300 − 100 = 200 m due east, and 200 ÷ 100 = 2.0 m/s due east.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOb",
+  "kind": "number"
+ },
+ {
+  "id": "m1-x1",
+  "slide": "m1-exit",
+  "kind": "choice",
+  "question": "A bus travels 2 km due north and then 2 km due south, back to the bus stop where it started. Which statement about the bus is correct?",
+  "options": [
+   "Its distance is 4 km and its displacement is 4 km.",
+   "Its distance is 4 km and its displacement is 0 km.",
+   "Its distance is 0 km and its displacement is 4 km.",
+   "Its distance is 2 km and its displacement is 2 km."
+  ],
+  "correct": "Its distance is 4 km and its displacement is 0 km.",
+  "model": "The bus travels 4 km along its path, but it ends where it started, so its displacement is 0 km.",
+  "unit": "",
+  "why": {
+   "Its distance is 4 km and its displacement is 4 km.": "The bus ends at the stop where it started. What is its displacement?",
+   "Its distance is 0 km and its displacement is 4 km.": "These are the wrong way round. Which quantity adds up the whole path?",
+   "Its distance is 2 km and its displacement is 2 km.": "Add up both parts of the path for the distance."
+  },
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-x2",
+  "slide": "m1-exit",
+  "kind": "choice",
+  "question": "A swimmer swims 50 m in 40 s and then another 50 m in 60 s. What is the average speed of the swimmer?",
+  "options": [
+   "1.04 m/s",
+   "1.25 m/s",
+   "1.0 m/s",
+   "0.83 m/s"
+  ],
+  "correct": "1.0 m/s",
+  "model": "Average speed = total distance ÷ total time = 100 m ÷ 100 s = 1.0 m/s.",
+  "unit": "",
+  "why": {
+   "1.04 m/s": "That is the mean of the two speeds. Divide the total distance by the total time.",
+   "1.25 m/s": "That is the speed for the first 50 m only.",
+   "0.83 m/s": "That is the speed for the second 50 m only."
+  },
+  "objective": "LOb"
+ },
+ {
+  "id": "m1-x3",
+  "slide": "m1-exit",
+  "kind": "choice",
+  "question": "Taking east as positive, a train has a velocity of −20 m/s. Which statement describes the motion of the train?",
+  "options": [
+   "It moves due east at 20 m/s.",
+   "It is slowing down by 20 m/s.",
+   "It moves due west at 20 m/s.",
+   "It is at rest."
+  ],
+  "correct": "It moves due west at 20 m/s.",
+  "model": "The minus sign means the train moves in the opposite direction to east, so it moves due west at 20 m/s.",
+  "unit": "",
+  "why": {
+   "It moves due east at 20 m/s.": "East is positive. What does the minus sign tell you?",
+   "It is slowing down by 20 m/s.": "A negative velocity gives the direction, not slowing down.",
+   "It is at rest.": "A train at rest has a velocity of 0 m/s."
+  },
+  "objective": "LOa"
+ },
+ {
+  "id": "m1-x4",
+  "slide": "m1-exit",
+  "kind": "choice",
+  "question": "Douglas Corrigan’s flight plan said he would fly west from New York. He landed in Ireland, more than 5000 km east of New York. Which part of his flight was different from the plan?",
+  "options": [
+   "His speed, because speed has a direction.",
+   "His distance, because distance has a direction.",
+   "The direction of his velocity, because velocity has a direction.",
+   "His time, because time has a direction."
+  ],
+  "correct": "The direction of his velocity, because velocity has a direction.",
+  "model": "Velocity has a speed and a direction. Corrigan flew east instead of west, so the direction of his velocity was different from the plan.",
+  "unit": "",
+  "why": {
+   "His speed, because speed has a direction.": "Speed has magnitude only. Which quantity has a direction?",
+   "His distance, because distance has a direction.": "Distance is a scalar. Which quantity has a direction?",
+   "His time, because time has a direction.": "Time is a scalar. Which quantity has a direction?"
+  },
+  "objective": "LOa"
+ }
+]

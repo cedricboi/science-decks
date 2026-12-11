@@ -1,0 +1,107 @@
+{
+ "vacuum": {
+  "file": "GRC-1969-C-00723",
+  "author": "NASA",
+  "license": "public domain",
+  "source": "NASA",
+  "credit": "Photo from NASA (Space Power Facility, Plum Brook Station), public domain"
+ },
+ "moon": {
+  "file": "AS15-85-11425",
+  "author": "NASA",
+  "license": "public domain",
+  "source": "NASA",
+  "credit": "Photo from NASA (Apollo 15, Hadley Rille), public domain"
+ },
+ "sonicwind": {
+  "file": "Sonic Wind No 1.jpg",
+  "author": "Stephan Tournay",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Stephan Tournay, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "olympia": {
+  "file": "Berliner Olympiastadion night.jpg",
+  "author": "Tobi 87",
+  "license": "CC BY 3.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Tobi 87, CC BY 3.0, via Wikimedia Commons"
+ },
+ "prater": {
+  "file": "Hauptallee Prater Wien 2022-08-09 08.jpg",
+  "author": "Leonhard Lenz",
+  "license": "CC0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Leonhard Lenz, CC0, via Wikimedia Commons"
+ },
+ "track400": {
+  "file": "Aldersley Stadium - geograph.org.uk - 286144.jpg",
+  "author": "John M",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by John M, CC BY-SA 2.0, via Wikimedia Commons"
+ },
+ "roundabout": {
+  "file": "Roundabout interchange.jpg",
+  "author": "Petar Milošević",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Petar Milošević, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "speedometer": {
+  "file": "Car dashboard.jpg",
+  "author": "Mimiliz",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Mimiliz, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ "sbsbus": {
+  "file": "(SGP-Singapore) SBS Transit SG1842T 230 2025-01-26 - 2.jpg",
+  "author": "S5A-0043",
+  "license": "CC BY 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by S5A-0043, CC BY 4.0, via Wikimedia Commons"
+ },
+ "mrt": {
+  "file": "Kovan MRT Station platform 20161203.jpg",
+  "author": "DAJF",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by DAJF, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "escalator": {
+  "file": "Shopping mall escalator.jpg",
+  "author": "Obuezie",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Obuezie, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "cyclist": {
+  "file": "HK 上環 Sheung Wan Des Voeux Road Central Hong Kong Trade Centre Cyclist bicycle worker June-2012.JPG",
+  "author": "Adsworldra",
+  "license": "CC BY-SA 3.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Adsworldra, CC BY-SA 3.0, via Wikimedia Commons"
+ },
+ "landing": {
+  "file": "Sumburgh 15 Landing IMG 8629 (26082142132).jpg",
+  "author": "Ronnie Robertson",
+  "license": "CC BY-SA 2.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Ronnie Robertson, CC BY-SA 2.0, via Wikimedia Commons"
+ },
+ "stopwatch": {
+  "file": "Stopwatch, 1810201155, ako.jpg",
+  "author": "Ansgar Koreng",
+  "license": "CC BY-SA 4.0",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by Ansgar Koreng, CC BY-SA 4.0, via Wikimedia Commons"
+ },
+ "robin": {
+  "file": "Curtiss Robin St Louis 1929.jpg",
+  "author": "unknown author",
+  "license": "public domain",
+  "source": "Wikimedia Commons",
+  "credit": "Photo by an unknown author, public domain, via Wikimedia Commons"
+ }
+}

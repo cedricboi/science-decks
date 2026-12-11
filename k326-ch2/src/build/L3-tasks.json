@@ -1,0 +1,475 @@
+[
+ {
+  "id": "m3-st1",
+  "slide": "m3-starter",
+  "question": "A cyclist travels 600 m in 120 s. What is her average speed?",
+  "options": [
+   "0.2 m/s",
+   "5.0 m/s",
+   "72 000 m/s",
+   "720 m/s"
+  ],
+  "correct": "5.0 m/s",
+  "model": "Average speed = 600 m ÷ 120 s = 5.0 m/s.",
+  "unit": "",
+  "why": {
+   "0.2 m/s": "You divided the time by the distance. Divide the distance by the time.",
+   "72 000 m/s": "You multiplied. Divide the distance by the time.",
+   "720 m/s": "You added. Divide the distance by the time."
+  },
+  "objective": "LOb",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-st2",
+  "slide": "m3-starter",
+  "question": "A distance-time graph for a car slopes upwards. Suggest whether this means that the car is driving up a hill. Explain your answer. [1]",
+  "options": [],
+  "correct": "",
+  "model": "No. A distance-time graph shows how the distance from the starting point changes with time, not the shape of the road.",
+  "unit": "",
+  "why": {},
+  "objective": "LOe",
+  "kind": "written"
+ },
+ {
+  "id": "m3-t1",
+  "slide": "m3-dt",
+  "question": "From 0 m to 60 m, the graph of Bolt’s run gets steeper. What does this tell you about Bolt?",
+  "options": [
+   "He slows down.",
+   "He speeds up.",
+   "He runs at a uniform speed.",
+   "He is at rest."
+  ],
+  "correct": "He speeds up.",
+  "model": "A steeper line means a greater speed, so Bolt speeds up.",
+  "unit": "",
+  "why": {
+   "He slows down.": "A line that gets steeper shows a speed that is getting larger.",
+   "He runs at a uniform speed.": "A uniform speed gives a straight line. Is this part straight?",
+   "He is at rest.": "At rest gives a horizontal line. Is this part horizontal?"
+  },
+  "objective": "LOf",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-t2",
+  "slide": "m3-dt",
+  "question": "The distance-time graph of a bus is a horizontal line at 40 m. What is the bus doing?",
+  "options": [
+   "Moving at a uniform speed of 40 m/s",
+   "At rest, 40 m from the starting point",
+   "Speeding up",
+   "Moving back towards the starting point"
+  ],
+  "correct": "At rest, 40 m from the starting point",
+  "model": "The distance stays at 40 m, so the bus is at rest, 40 m from the starting point.",
+  "unit": "",
+  "why": {
+   "Moving at a uniform speed of 40 m/s": "40 m is a distance, not a speed. Is the distance changing?",
+   "Speeding up": "Speeding up gives a line that gets steeper. Is this line sloping?",
+   "Moving back towards the starting point": "Moving back gives a line that slopes downwards."
+  },
+  "objective": "LOf",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-t3",
+  "slide": "m3-dt",
+  "question": "Lines A and B show the motion of two runners. Which statement is correct?",
+  "options": [
+   "Runner A is faster, because line A is steeper.",
+   "Runner B is faster, because line B is lower.",
+   "Both runners have the same speed, because both lines are straight.",
+   "Runner A is speeding up, because line A goes higher."
+  ],
+  "correct": "Runner A is faster, because line A is steeper.",
+  "model": "Line A is steeper, so runner A covers more distance every second.",
+  "unit": "",
+  "why": {
+   "Runner B is faster, because line B is lower.": "Look at the gradient. Which line covers more distance in 10 s?",
+   "Both runners have the same speed, because both lines are straight.": "Straight lines mean uniform speeds, but are the gradients the same?",
+   "Runner A is speeding up, because line A goes higher.": "Line A is straight, so its gradient does not change."
+  },
+  "objective": "LOf",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-t4",
+  "slide": "m3-dt",
+  "question": "The graph shows a cyclist moving at a uniform speed. Calculate the gradient of the graph to find the speed of the cyclist, in metres per second (m/s). [2]",
+  "options": [],
+  "correct": 5,
+  "model": "gradient = 100 m ÷ 20 s = 5.0 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOf",
+  "kind": "number"
+ },
+ {
+  "id": "m3-t5",
+  "slide": "m3-dt",
+  "question": "The distance-time graph is a straight line sloping downwards. Which statement describes the motion of the object?",
+  "options": [
+   "The object slows down.",
+   "The object moves back towards the starting point at a uniform speed.",
+   "The object is at rest.",
+   "The object speeds up."
+  ],
+  "correct": "The object moves back towards the starting point at a uniform speed.",
+  "model": "The distance from the start decreases by the same amount every second, so the object moves back at a uniform speed.",
+  "unit": "",
+  "why": {
+   "The object slows down.": "The line is straight, so the gradient does not change. What does a constant gradient mean?",
+   "The object is at rest.": "At rest gives a horizontal line. Is this line horizontal?",
+   "The object speeds up.": "Speeding up gives a line that gets steeper."
+  },
+  "objective": "LOf",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-t6",
+  "slide": "m3-dt",
+  "question": "The distance-time graph of an object is a curve that gets less steep. Which statement describes the motion of the object?",
+  "options": [
+   "It speeds up.",
+   "It slows down.",
+   "It moves at a uniform speed.",
+   "It moves back towards the starting point."
+  ],
+  "correct": "It slows down.",
+  "model": "The gradient decreases, so the speed decreases. The object slows down.",
+  "unit": "",
+  "why": {
+   "It speeds up.": "A curve that gets steeper shows speeding up. Is this curve getting steeper?",
+   "It moves at a uniform speed.": "A uniform speed gives a straight line.",
+   "It moves back towards the starting point.": "The distance from the start still increases."
+  },
+  "objective": "LOf",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-t7",
+  "slide": "m3-dt",
+  "question": "Describe the motion of the object shown by the distance-time graph. [2]",
+  "options": [],
+  "correct": "",
+  "model": "From 0 s to 5 s, the object moves away from the starting point at a uniform speed. From 5 s to 10 s, the object is at rest, 60 m from the starting point.",
+  "unit": "",
+  "why": {},
+  "objective": "LOe",
+  "kind": "written"
+ },
+ {
+  "id": "m3-v1",
+  "slide": "m3-st",
+  "question": "The speed-time graph of a car is a horizontal line at 10 m/s. What is the car doing?",
+  "options": [
+   "It is at rest.",
+   "It moves at a uniform speed of 10 m/s.",
+   "It speeds up uniformly.",
+   "It moves 10 m and then stops."
+  ],
+  "correct": "It moves at a uniform speed of 10 m/s.",
+  "model": "The speed stays at 10 m/s, so the car moves at a uniform speed. Tell your partner how this graph differs from a distance-time graph.",
+  "unit": "",
+  "why": {
+   "It is at rest.": "On a speed-time graph, at rest means a speed of 0 m/s. What speed does this line show?",
+   "It speeds up uniformly.": "Speeding up gives a line that slopes upwards. Is this line sloping?",
+   "It moves 10 m and then stops.": "The axis shows speed, not distance."
+  },
+  "objective": "LOg",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-v2",
+  "slide": "m3-st",
+  "question": "Which speed-time graph shows an object at rest?",
+  "options": [
+   "A horizontal line at 5 m/s",
+   "A horizontal line along the time axis, at 0 m/s",
+   "A straight line sloping upwards from 0 m/s",
+   "A curve that gets steeper"
+  ],
+  "correct": "A horizontal line along the time axis, at 0 m/s",
+  "model": "An object at rest has a speed of 0 m/s all the time.",
+  "unit": "",
+  "why": {
+   "A horizontal line at 5 m/s": "This object moves at 5 m/s all the time.",
+   "A straight line sloping upwards from 0 m/s": "This object speeds up uniformly.",
+   "A curve that gets steeper": "This object speeds up with an increasing acceleration."
+  },
+  "objective": "LOg",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-v3",
+  "slide": "m3-st",
+  "question": "The graph shows a car speeding up from rest to 12 m/s in 4.0 s. Calculate the gradient of the graph to find the acceleration of the car, in metres per second squared (m/s²). [2]",
+  "options": [],
+  "correct": 3,
+  "model": "gradient = (12 − 0) ÷ 4.0 = 3.0 m/s².",
+  "unit": "m/s²",
+  "why": {},
+  "objective": "LOg",
+  "kind": "number"
+ },
+ {
+  "id": "m3-v4",
+  "slide": "m3-st",
+  "question": "The speed-time graph of a sprinter is a curve that gets less steep and then becomes a horizontal line. Which statement describes the motion of the sprinter?",
+  "options": [
+   "A uniform acceleration, then at rest",
+   "A decreasing acceleration, then a uniform speed",
+   "An increasing acceleration, then at rest",
+   "A uniform speed, then a uniform deceleration"
+  ],
+  "correct": "A decreasing acceleration, then a uniform speed",
+  "model": "The gradient gets smaller, so the acceleration decreases. The horizontal line shows a uniform speed of 12 m/s.",
+  "unit": "",
+  "why": {
+   "A uniform acceleration, then at rest": "A uniform acceleration gives a straight line. The horizontal line is at 12 m/s, not 0 m/s.",
+   "An increasing acceleration, then at rest": "Is the curve getting steeper or less steep?",
+   "A uniform speed, then a uniform deceleration": "The first part is a curve that rises from 0 m/s."
+  },
+  "objective": "LOg",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-v5",
+  "slide": "m3-st",
+  "question": "The graph shows a man driving from home to work. Which statement describes his motion in stage DE?",
+  "options": [
+   "A uniform acceleration",
+   "A uniform speed",
+   "A uniform deceleration",
+   "At rest"
+  ],
+  "correct": "A uniform deceleration",
+  "model": "DE is a straight line sloping downwards, so the car slows down uniformly to rest.",
+  "unit": "",
+  "why": {
+   "A uniform acceleration": "A uniform acceleration slopes upwards. Which way does DE slope?",
+   "A uniform speed": "A uniform speed is a horizontal line.",
+   "At rest": "At rest is a line along the time axis. That is stage EF."
+  },
+  "objective": "LOg",
+  "kind": "choice"
+ },
+ {
+  "id": "m3-v6",
+  "slide": "m3-st",
+  "question": "Describe the motion of the car in stage AB and in stage EF. [2]",
+  "options": [],
+  "correct": "",
+  "model": "In stage AB, the car moves at a uniform speed of 10 m/s. In stage EF, the car is at rest.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg",
+  "kind": "written"
+ },
+ {
+  "id": "m3-sort-1",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (A car parked by the road for 10 minutes.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "At rest",
+  "model": "Its speed is 0 m/s all the time.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-2",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (An MRT train moving at a steady 80 km/h on a straight track.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "Uniform speed",
+  "model": "Its speed does not change.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-3",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (A car leaving a traffic light that gains 2 m/s every second.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "Uniform acceleration",
+  "model": "Its speed increases by the same amount every second.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-4",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (A sprinter in the first 30 m of a race.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "Non-uniform acceleration",
+  "model": "Her speed increases quickly at first, then more slowly.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-5",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (A lift moving up between floors at a steady speed.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "Uniform speed",
+  "model": "Its speed does not change.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-6",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (A cyclist who speeds up quickly at first, and then more and more slowly.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "Non-uniform acceleration",
+  "model": "His speed increases by smaller amounts every second.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-sort-7",
+  "slide": "m3-sort",
+  "kind": "choice",
+  "question": "Which speed-time graph matches this motion? (An escalator that has been switched off.)",
+  "options": [
+   "At rest",
+   "Uniform speed",
+   "Uniform acceleration",
+   "Non-uniform acceleration"
+  ],
+  "correct": "At rest",
+  "model": "Its speed is 0 m/s.",
+  "unit": "",
+  "why": {},
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-x1",
+  "slide": "m3-exit",
+  "kind": "choice",
+  "question": "The distance-time graph of a jogger is a straight line from 0 m at 0 s to 300 m at 100 s. What is the speed of the jogger?",
+  "options": [
+   "0.33 m/s",
+   "300 m/s",
+   "3.0 m/s",
+   "30 000 m/s"
+  ],
+  "correct": "3.0 m/s",
+  "model": "speed = gradient = 300 m ÷ 100 s = 3.0 m/s.",
+  "unit": "",
+  "why": {
+   "0.33 m/s": "You divided the time by the distance.",
+   "300 m/s": "300 m is a distance. Divide it by the time.",
+   "30 000 m/s": "You multiplied. Divide the distance by the time."
+  },
+  "objective": "LOf"
+ },
+ {
+  "id": "m3-x2",
+  "slide": "m3-exit",
+  "kind": "choice",
+  "question": "The speed-time graph of a lift is a horizontal line at 2 m/s. Which statement describes the motion of the lift?",
+  "options": [
+   "It moves at a uniform speed of 2 m/s.",
+   "It is at rest.",
+   "It accelerates at 2 m/s².",
+   "It moves 2 m and then stops."
+  ],
+  "correct": "It moves at a uniform speed of 2 m/s.",
+  "model": "A horizontal line on a speed-time graph means a uniform speed.",
+  "unit": "",
+  "why": {
+   "It is at rest.": "At rest is a line at 0 m/s. This line is at 2 m/s.",
+   "It accelerates at 2 m/s².": "The gradient of a horizontal line is zero, so there is no acceleration.",
+   "It moves 2 m and then stops.": "The axis shows speed, not distance."
+  },
+  "objective": "LOg"
+ },
+ {
+  "id": "m3-x3",
+  "slide": "m3-exit",
+  "kind": "choice",
+  "question": "A student walks towards a motion sensor at a steady speed. Which describes her distance-time graph?",
+  "options": [
+   "A horizontal line",
+   "A straight line sloping upwards",
+   "A curve that gets steeper",
+   "A straight line sloping downwards"
+  ],
+  "correct": "A straight line sloping downwards",
+  "model": "Her distance from the sensor decreases by the same amount every second, so the line slopes downwards and is straight.",
+  "unit": "",
+  "why": {
+   "A horizontal line": "A horizontal line means she is at rest.",
+   "A straight line sloping upwards": "Her distance from the sensor decreases as she walks towards it.",
+   "A curve that gets steeper": "Her speed is steady, so the line is straight."
+  },
+  "objective": "LOf"
+ },
+ {
+  "id": "m3-x4",
+  "slide": "m3-exit",
+  "kind": "choice",
+  "question": "Usain Bolt ran from 60 m to 80 m in 1.61 s. What was his average speed over these 20 m?",
+  "options": [
+   "32.2 m/s",
+   "12.4 m/s",
+   "0.081 m/s",
+   "10.4 m/s"
+  ],
+  "correct": "12.4 m/s",
+  "model": "average speed = 20 m ÷ 1.61 s = 12.4 m/s.",
+  "unit": "",
+  "why": {
+   "32.2 m/s": "You multiplied. Divide the distance by the time.",
+   "0.081 m/s": "You divided the time by the distance.",
+   "10.4 m/s": "That is his average speed for the whole 100 m."
+  },
+  "objective": "LOb"
+ }
+]

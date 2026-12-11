@@ -1,0 +1,524 @@
+[
+ {
+  "id": "m2-st1",
+  "slide": "m2-starter",
+  "question": "A bus moves due north at 15 m/s. It then turns and moves due east at 15 m/s. Which statement is correct?",
+  "options": [
+   "Its speed and its velocity both change.",
+   "Its speed changes but its velocity stays the same.",
+   "Its velocity changes but its speed stays the same.",
+   "Neither its speed nor its velocity changes."
+  ],
+  "correct": "Its velocity changes but its speed stays the same.",
+  "model": "The speed stays at 15 m/s, but the direction changes, so the velocity changes.",
+  "unit": "",
+  "why": {
+   "Its speed and its velocity both change.": "The bus moves at 15 m/s before and after the turn. Does its speed change?",
+   "Its speed changes but its velocity stays the same.": "The speed stays at 15 m/s. Which quantity has a direction?",
+   "Neither its speed nor its velocity changes.": "The bus changes direction. Which quantity has a direction?"
+  },
+  "objective": "LOa",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-st2",
+  "slide": "m2-starter",
+  "question": "Suggest what is meant when we say that a car \"accelerates\". [1]",
+  "options": [],
+  "correct": "",
+  "model": "The velocity of the car changes, for example the car speeds up.",
+  "unit": "",
+  "why": {},
+  "objective": "LOc",
+  "kind": "written"
+ },
+ {
+  "id": "m2-a1",
+  "slide": "m2-acc",
+  "question": "Which of these cars has an acceleration?",
+  "options": [
+   "A car parked by the road",
+   "A car moving at a constant 100 km/h on a straight road",
+   "A car speeding up from 0 km/h to 60 km/h",
+   "A car moving at a constant 30 km/h on a straight road"
+  ],
+  "correct": "A car speeding up from 0 km/h to 60 km/h",
+  "model": "The velocity of this car changes, so it has an acceleration.",
+  "unit": "",
+  "why": {
+   "A car parked by the road": "The parked car has a velocity of 0 that does not change. Does it accelerate?",
+   "A car moving at a constant 100 km/h on a straight road": "This car is fast, but does its velocity change?",
+   "A car moving at a constant 30 km/h on a straight road": "Does the velocity of this car change?"
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-a2",
+  "slide": "m2-acc",
+  "question": "What is the SI unit of acceleration?",
+  "options": [
+   "m/s",
+   "m/s²",
+   "m",
+   "s/m²"
+  ],
+  "correct": "m/s²",
+  "model": "A change in velocity in m/s divided by a time in s gives m/s², the metre per second squared.",
+  "unit": "",
+  "why": {
+   "m/s": "m/s is the unit of velocity. Divide it by a time in seconds.",
+   "m": "m is the unit of length.",
+   "s/m²": "Divide the unit of velocity, m/s, by the unit of time, s."
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-a3",
+  "slide": "m2-acc",
+  "question": "A car starts from rest and has an acceleration of 5 m/s². State the velocity of the car after 3 s, in metres per second (m/s).",
+  "options": [],
+  "correct": 15,
+  "model": "The velocity increases by 5 m/s every second: 0, 5, 10, 15 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-a4",
+  "slide": "m2-acc",
+  "question": "A car moves along a straight expressway at a constant velocity of 30 m/s. What is the acceleration of the car?",
+  "options": [
+   "30 m/s²",
+   "0 m/s²",
+   "10 m/s²",
+   "300 m/s²"
+  ],
+  "correct": "0 m/s²",
+  "model": "The velocity does not change, so the acceleration is 0 m/s². A fast car is not always accelerating. Tell your partner how you knew.",
+  "unit": "",
+  "why": {
+   "30 m/s²": "30 m/s is the velocity. Is the velocity changing?",
+   "10 m/s²": "Acceleration is the rate of change of velocity. How much does the velocity change each second?",
+   "300 m/s²": "Is the velocity changing at all?"
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-a5",
+  "slide": "m2-acc",
+  "question": "The table shows the velocities of cars P and Q every second. Which statement is correct?",
+  "options": [
+   "Both cars have a uniform acceleration.",
+   "Car P has a uniform acceleration and car Q has a non-uniform acceleration.",
+   "Car P has a non-uniform acceleration and car Q has a uniform acceleration.",
+   "Neither car is accelerating."
+  ],
+  "correct": "Car P has a uniform acceleration and car Q has a non-uniform acceleration.",
+  "model": "The velocity of car P increases by 4 m/s every second. The velocity of car Q increases by different amounts every second.",
+  "unit": "",
+  "why": {
+   "Both cars have a uniform acceleration.": "Look at how much the velocity of car Q increases each second. Is it the same every second?",
+   "Car P has a non-uniform acceleration and car Q has a uniform acceleration.": "Car P gains 4 m/s every second. Is that the same amount each second?",
+   "Neither car is accelerating.": "Both velocities change. What does a changing velocity mean?"
+  },
+  "objective": "LOd",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-a6",
+  "slide": "m2-acc",
+  "question": "Using the table, explain how you can tell that car Q has a non-uniform acceleration. [1]",
+  "options": [],
+  "correct": "",
+  "model": "The velocity of car Q increases by different amounts every second (6, 4, 2 and 1 m/s), so its acceleration is non-uniform.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd",
+  "kind": "written"
+ },
+ {
+  "id": "m2-c1",
+  "slide": "m2-calc1",
+  "question": "Which formula is used to calculate the acceleration of the train?",
+  "options": [
+   "a = (v − u) ÷ t",
+   "a = (u − v) ÷ t",
+   "a = (v − u) × t",
+   "a = t ÷ (v − u)"
+  ],
+  "correct": "a = (v − u) ÷ t",
+  "model": "a = (v − u) ÷ t.",
+  "unit": "",
+  "why": {
+   "a = (u − v) ÷ t": "The change in velocity is the final velocity minus the initial velocity.",
+   "a = (v − u) × t": "Acceleration is the change in velocity per unit time, so divide by the time.",
+   "a = t ÷ (v − u)": "This is upside down. Divide the change in velocity by the time."
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-c2",
+  "slide": "m2-calc1",
+  "question": "State the initial velocity u of the train, in metres per second (m/s).",
+  "options": [],
+  "correct": 0,
+  "model": "\"From rest\" means u = 0 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-c3",
+  "slide": "m2-calc1",
+  "question": "State the final velocity v of the train, in metres per second (m/s).",
+  "options": [],
+  "correct": 20,
+  "model": "v = 20 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-c4",
+  "slide": "m2-calc1",
+  "question": "Calculate the acceleration of the train, in metres per second squared (m/s²). [2]",
+  "options": [],
+  "correct": 0.8,
+  "model": "a = (20 − 0) ÷ 25 = 0.80 m/s².",
+  "unit": "m/s²",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-c5",
+  "slide": "m2-calc1",
+  "question": "A cyclist speeds up from 5.0 m/s to 12 m/s in 6.0 s. Calculate her acceleration, in metres per second squared (m/s²). Give your answer to 2 significant figures. [2]",
+  "options": [],
+  "correct": 1.2,
+  "model": "a = (12 − 5.0) ÷ 6.0 = 1.2 m/s².",
+  "unit": "m/s²",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-n1",
+  "slide": "m2-neg",
+  "question": "A bus travelling at 15 m/s stops at a traffic light in 5.0 s. Calculate the acceleration of the bus, in metres per second squared (m/s²). [2]",
+  "options": [],
+  "correct": -3,
+  "model": "a = (0 − 15) ÷ 5.0 = −3.0 m/s². The bus decelerates at 3.0 m/s².",
+  "unit": "m/s²",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-n2",
+  "slide": "m2-neg",
+  "question": "The acceleration of the bus is −3.0 m/s². Which statement describes the motion of the bus?",
+  "options": [
+   "It moves backwards at 3.0 m/s.",
+   "It slows down by 3.0 m/s every second.",
+   "It speeds up by 3.0 m/s every second.",
+   "It is at rest."
+  ],
+  "correct": "It slows down by 3.0 m/s every second.",
+  "model": "The velocity of the bus decreases by 3.0 m/s every second until the bus stops.",
+  "unit": "",
+  "why": {
+   "It moves backwards at 3.0 m/s.": "−3.0 m/s² is an acceleration, not a velocity. The bus still moves forwards.",
+   "It speeds up by 3.0 m/s every second.": "What does the minus sign tell you about the change in velocity?",
+   "It is at rest.": "The bus is moving while it slows down. What happens to its velocity every second?"
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-n3",
+  "slide": "m2-neg",
+  "question": "A car moves to the right and slows down. Taking right as positive, in which direction is the acceleration of the car?",
+  "options": [
+   "To the right, the same direction as its velocity",
+   "To the left, the opposite direction to its velocity",
+   "Upwards, away from the road",
+   "It has no direction, because the car is slowing down"
+  ],
+  "correct": "To the left, the opposite direction to its velocity",
+  "model": "The car slows down, so its acceleration is in the opposite direction to its velocity. Its acceleration is negative.",
+  "unit": "",
+  "why": {
+   "To the right, the same direction as its velocity": "An acceleration in the same direction as the velocity makes the car speed up. Is the car speeding up?",
+   "Upwards, away from the road": "The velocity changes along the road. Which way along the road?",
+   "It has no direction, because the car is slowing down": "Acceleration is a vector, so it always has a direction."
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-n4",
+  "slide": "m2-neg",
+  "question": "The table shows the velocity of a sprinter every second after the start. Which statement describes the acceleration of the sprinter?",
+  "options": [
+   "It is uniform, because the velocity increases every second.",
+   "It is non-uniform, and it decreases, because the velocity increases by less every second.",
+   "It is non-uniform, and it increases, because the velocity increases by more every second.",
+   "It is zero, because the sprinter reaches a top speed."
+  ],
+  "correct": "It is non-uniform, and it decreases, because the velocity increases by less every second.",
+  "model": "The velocity increases by 6, then 3, then 1 m/s, so the acceleration is non-uniform and it decreases.",
+  "unit": "",
+  "why": {
+   "It is uniform, because the velocity increases every second.": "Uniform means the same increase every second. Is the increase the same?",
+   "It is non-uniform, and it increases, because the velocity increases by more every second.": "Work out the increase each second: 6, then 3, then 1. Is it getting larger?",
+   "It is zero, because the sprinter reaches a top speed.": "The velocity is still changing in these three seconds."
+  },
+  "objective": "LOd",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-n5",
+  "slide": "m2-neg",
+  "question": "A car slows down from 20 m/s to 10 m/s. Explain why the car is still said to accelerate. [1]",
+  "options": [],
+  "correct": "",
+  "model": "Acceleration is the rate of change of velocity. The velocity of the car changes, so the car accelerates, with a negative acceleration.",
+  "unit": "",
+  "why": {},
+  "objective": "LOc",
+  "kind": "written"
+ },
+ {
+  "id": "m2-d1",
+  "slide": "m2-calc2",
+  "question": "Which formula gives the final velocity v?",
+  "options": [
+   "v = u + at",
+   "v = u − at",
+   "v = (u + a) × t",
+   "v = at − u"
+  ],
+  "correct": "v = u + at",
+  "model": "a = (v − u) ÷ t, so v − u = at, and v = u + at.",
+  "unit": "",
+  "why": {
+   "v = u − at": "Multiply both sides by t, then add u to both sides.",
+   "v = (u + a) × t": "Only the acceleration is multiplied by the time.",
+   "v = at − u": "Multiply both sides by t, then add u, do not subtract it."
+  },
+  "objective": "LOc",
+  "kind": "choice"
+ },
+ {
+  "id": "m2-d2",
+  "slide": "m2-calc2",
+  "question": "A car starts from rest and accelerates uniformly at 2.0 m/s² for 12 s. Calculate its final velocity, in metres per second (m/s). [2]",
+  "options": [],
+  "correct": 24,
+  "model": "v = 0 + 2.0 × 12 = 24 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-d3",
+  "slide": "m2-calc2",
+  "question": "An object has an acceleration of −5.0 m/s² and comes to a complete stop in 2.4 s. Calculate its initial velocity, in metres per second (m/s). [2]",
+  "options": [],
+  "correct": 12,
+  "model": "0 − u = −5.0 × 2.4 = −12, so u = 12 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m2-sort-1",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (An MRT train pulls out of a station.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Speeding up",
+  "model": "The velocity of the train increases, so its acceleration is in the same direction as its velocity.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-sort-2",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (A cyclist brakes as she comes to a red light.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Slowing down",
+  "model": "The velocity of the cyclist decreases, so her acceleration is opposite to her velocity.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-sort-3",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (A car on a straight expressway with its cruise control set at 90 km/h.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Constant velocity",
+  "model": "The speed and the direction do not change, so the acceleration is zero.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-sort-4",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (A sprinter in the first second after the starting gun.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Speeding up",
+  "model": "The velocity of the sprinter increases quickly after the start.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-sort-5",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (An aeroplane rolling along the runway just after it touches down.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Slowing down",
+  "model": "The aeroplane brakes, so its velocity decreases.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-sort-6",
+  "slide": "m2-sort",
+  "kind": "choice",
+  "question": "Is this speeding up, slowing down or moving at a constant velocity? (People standing on an escalator that moves at a steady speed in a straight line.)",
+  "options": [
+   "Speeding up",
+   "Slowing down",
+   "Constant velocity"
+  ],
+  "correct": "Constant velocity",
+  "model": "The speed and the direction do not change, so the acceleration is zero.",
+  "unit": "",
+  "why": {},
+  "objective": "LOd"
+ },
+ {
+  "id": "m2-x1",
+  "slide": "m2-exit",
+  "kind": "choice",
+  "question": "A lorry speeds up from 10 m/s to 22 m/s in 6.0 s. What is the acceleration of the lorry?",
+  "options": [
+   "3.7 m/s²",
+   "2.0 m/s²",
+   "1.7 m/s²",
+   "72 m/s²"
+  ],
+  "correct": "2.0 m/s²",
+  "model": "a = (v − u) ÷ t = (22 − 10) ÷ 6.0 = 2.0 m/s².",
+  "unit": "",
+  "why": {
+   "3.7 m/s²": "You divided the final velocity only. Subtract the initial velocity first.",
+   "1.7 m/s²": "You divided the initial velocity only. Find the change in velocity first.",
+   "72 m/s²": "You multiplied by the time. Divide by the time."
+  },
+  "objective": "LOc"
+ },
+ {
+  "id": "m2-x2",
+  "slide": "m2-exit",
+  "kind": "choice",
+  "question": "A train has a uniform acceleration of 0.5 m/s². Which statement about the train is correct?",
+  "options": [
+   "The train moves 0.5 m every second.",
+   "The velocity of the train increases by 0.5 m/s every second.",
+   "The train moves at a constant 0.5 m/s.",
+   "The velocity of the train is 0.5 m/s²."
+  ],
+  "correct": "The velocity of the train increases by 0.5 m/s every second.",
+  "model": "An acceleration of 0.5 m/s² means that the velocity increases by 0.5 m/s every second.",
+  "unit": "",
+  "why": {
+   "The train moves 0.5 m every second.": "That describes a speed. Acceleration is about the change in velocity.",
+   "The train moves at a constant 0.5 m/s.": "A constant velocity means zero acceleration.",
+   "The velocity of the train is 0.5 m/s².": "m/s² is the unit of acceleration, not velocity."
+  },
+  "objective": "LOc"
+ },
+ {
+  "id": "m2-x3",
+  "slide": "m2-exit",
+  "kind": "choice",
+  "question": "A car moving to the right slows down at a traffic light. Taking right as positive, which statement about the car is correct?",
+  "options": [
+   "Its velocity is negative and its acceleration is positive.",
+   "Its velocity and its acceleration are both positive.",
+   "Its velocity and its acceleration are both negative.",
+   "Its velocity is positive and its acceleration is negative."
+  ],
+  "correct": "Its velocity is positive and its acceleration is negative.",
+  "model": "The car moves to the right, so its velocity is positive. It slows down, so its acceleration is in the opposite direction, which is negative.",
+  "unit": "",
+  "why": {
+   "Its velocity is negative and its acceleration is positive.": "The car moves to the right. What sign does its velocity have?",
+   "Its velocity and its acceleration are both positive.": "A positive acceleration would make the car speed up.",
+   "Its velocity and its acceleration are both negative.": "The car moves to the right, so its velocity is positive."
+  },
+  "objective": "LOc"
+ },
+ {
+  "id": "m2-x4",
+  "slide": "m2-exit",
+  "kind": "choice",
+  "question": "John Paul Stapp’s rocket sled slowed down from about 280 m/s to rest in 1.4 s. What was the average deceleration of the sled?",
+  "options": [
+   "200 m/s²",
+   "390 m/s²",
+   "280 m/s²",
+   "0.005 m/s²"
+  ],
+  "correct": "200 m/s²",
+  "model": "a = (0 − 280) ÷ 1.4 = −200 m/s², so the deceleration was 200 m/s².",
+  "unit": "",
+  "why": {
+   "390 m/s²": "You multiplied by the time. Divide the change in velocity by the time.",
+   "280 m/s²": "280 m/s is the change in velocity. Divide it by the time, 1.4 s.",
+   "0.005 m/s²": "You divided the time by the velocity. Divide 280 by 1.4."
+  },
+  "objective": "LOc"
+ }
+]

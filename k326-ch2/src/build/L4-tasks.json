@@ -1,0 +1,416 @@
+[
+ {
+  "id": "m4-st1",
+  "slide": "m4-starter",
+  "question": "The speed-time graph of a car is a straight line sloping upwards from 0 m/s. Which statement describes the motion of the car?",
+  "options": [
+   "It is at rest.",
+   "It moves at a uniform speed.",
+   "It has a uniform acceleration.",
+   "It has a non-uniform acceleration."
+  ],
+  "correct": "It has a uniform acceleration.",
+  "model": "A straight line sloping upwards on a speed-time graph means a uniform acceleration.",
+  "unit": "",
+  "why": {
+   "It is at rest.": "At rest is a line along the time axis.",
+   "It moves at a uniform speed.": "A uniform speed is a horizontal line.",
+   "It has a non-uniform acceleration.": "A non-uniform acceleration gives a curve. Is this line straight?"
+  },
+  "objective": "LOg",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-st2",
+  "slide": "m4-starter",
+  "question": "A car moves at a steady 20 m/s for 10 s. Suggest how far the car travels. Explain how you worked it out. [2]",
+  "options": [],
+  "correct": "",
+  "model": "The car travels 200 m, because distance = speed × time = 20 m/s × 10 s.",
+  "unit": "",
+  "why": {},
+  "objective": "LOh",
+  "kind": "written"
+ },
+ {
+  "id": "m4-r1",
+  "slide": "m4-area",
+  "question": "The graph shows a car moving at a uniform speed of 20 m/s for 10 s. Calculate the area under the graph to find the distance travelled, in metres (m). [1]",
+  "options": [],
+  "correct": 200,
+  "model": "Area of the rectangle = 10 s × 20 m/s = 200 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-r2",
+  "slide": "m4-area",
+  "question": "The graph shows a car speeding up uniformly from rest to 12 m/s in 4.0 s. Calculate the distance travelled by the car, in metres (m). [2]",
+  "options": [],
+  "correct": 24,
+  "model": "Area of the triangle = ½ × 4.0 × 12 = 24 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-r3",
+  "slide": "m4-area",
+  "question": "The car speeds up uniformly from rest to 12 m/s in 4.0 s, then moves at 12 m/s until 10 s. Calculate the total distance travelled, in metres (m). [2]",
+  "options": [],
+  "correct": 96,
+  "model": "Triangle ½ × 4.0 × 12 = 24 m. Rectangle 6.0 × 12 = 72 m. Total = 96 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-r4",
+  "slide": "m4-area",
+  "question": "Calculate the average speed of the car over the 10 s, in metres per second (m/s). [1]",
+  "options": [],
+  "correct": 9.6,
+  "model": "96 m ÷ 10 s = 9.6 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-r5",
+  "slide": "m4-area",
+  "question": "Which quantity is found from the area under a speed-time graph?",
+  "options": [
+   "The acceleration",
+   "The speed",
+   "The distance travelled",
+   "The time taken"
+  ],
+  "correct": "The distance travelled",
+  "model": "The area is a speed × a time, so it gives the distance travelled. Tell your partner what the gradient gives.",
+  "unit": "",
+  "why": {
+   "The acceleration": "The acceleration is the gradient of a speed-time graph, not the area.",
+   "The speed": "The speed is read from the vertical axis.",
+   "The time taken": "The time is read from the horizontal axis."
+  },
+  "objective": "LOh",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-c1",
+  "slide": "m4-calc1",
+  "question": "Calculate the acceleration of the car in the first 8.0 s, in metres per second squared (m/s²). [2]",
+  "options": [],
+  "correct": 2.5,
+  "model": "a = (20 − 0) ÷ 8.0 = 2.5 m/s².",
+  "unit": "m/s²",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c2",
+  "slide": "m4-calc1",
+  "question": "Calculate the distance travelled in the first 8.0 s, in metres (m).",
+  "options": [],
+  "correct": 80,
+  "model": "½ × 8.0 × 20 = 80 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c3",
+  "slide": "m4-calc1",
+  "question": "Calculate the distance travelled from 8.0 s to 20 s, in metres (m).",
+  "options": [],
+  "correct": 240,
+  "model": "12 s × 20 m/s = 240 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c4",
+  "slide": "m4-calc1",
+  "question": "Calculate the total distance travelled by the car in 20 s, in metres (m). [2]",
+  "options": [],
+  "correct": 320,
+  "model": "80 m + 240 m = 320 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c5",
+  "slide": "m4-calc1",
+  "question": "Calculate the average speed of the car for the 20 s, in metres per second (m/s). [1]",
+  "options": [],
+  "correct": 16,
+  "model": "320 m ÷ 20 s = 16 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c6",
+  "slide": "m4-calc1",
+  "question": "A car travelling at 20 m/s decelerates uniformly at 5.0 m/s² and comes to a stop. Calculate the time taken for the car to stop, in seconds (s). [1]",
+  "options": [],
+  "correct": 4,
+  "model": "t = (20 − 0) ÷ 5.0 = 4.0 s.",
+  "unit": "s",
+  "why": {},
+  "objective": "LOc",
+  "kind": "number"
+ },
+ {
+  "id": "m4-c7",
+  "slide": "m4-calc1",
+  "question": "Calculate the distance travelled by the car while it stops, in metres (m). [2]",
+  "options": [],
+  "correct": 40,
+  "model": "The area is a triangle: ½ × 4.0 × 20 = 40 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-f1",
+  "slide": "m4-ff",
+  "question": "A stone is dropped from rest and falls freely with an acceleration of 10 m/s². State the speed of the stone after 2.0 s, in metres per second (m/s).",
+  "options": [],
+  "correct": 20,
+  "model": "The speed increases by 10 m/s every second: 0, 10, 20 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOi",
+  "kind": "number"
+ },
+ {
+  "id": "m4-f2",
+  "slide": "m4-ff",
+  "question": "A heavy stone and a light stone are dropped together from the same height, with no air resistance. Which statement is correct?",
+  "options": [
+   "The heavy stone has a greater acceleration.",
+   "Both stones have the same acceleration and land together.",
+   "The light stone has a greater acceleration.",
+   "Both stones fall at a constant speed."
+  ],
+  "correct": "Both stones have the same acceleration and land together.",
+  "model": "Without air resistance, all objects fall with the same acceleration, whatever their mass.",
+  "unit": "",
+  "why": {
+   "The heavy stone has a greater acceleration.": "Think about the feathers and the bowling ball in the vacuum chamber. Did the heavier ball land first?",
+   "The light stone has a greater acceleration.": "Without air resistance, does the mass change the acceleration?",
+   "Both stones fall at a constant speed.": "A falling stone speeds up by 10 m/s every second."
+  },
+  "objective": "LOi",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-f3",
+  "slide": "m4-ff",
+  "question": "A ball is thrown straight up. At its highest point, its velocity is 0 m/s. What is its acceleration at that point?",
+  "options": [
+   "0 m/s²",
+   "10 m/s² downwards",
+   "10 m/s² upwards",
+   "It changes from upwards to downwards."
+  ],
+  "correct": "10 m/s² downwards",
+  "model": "The velocity is 0 m/s for an instant, but it is still changing, so the acceleration is still 10 m/s² downwards.",
+  "unit": "",
+  "why": {
+   "0 m/s²": "A velocity of 0 m/s does not mean an acceleration of 0. Is the velocity still changing?",
+   "10 m/s² upwards": "Gravity pulls the ball downwards all the time.",
+   "It changes from upwards to downwards.": "The acceleration of free fall is downwards all the time, on the way up and on the way down."
+  },
+  "objective": "LOi",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-f4",
+  "slide": "m4-ff",
+  "question": "A ball is thrown straight up at 30 m/s. Its speed decreases by 10 m/s every second. Calculate the time it takes to reach its highest point, in seconds (s). [2]",
+  "options": [],
+  "correct": 3,
+  "model": "t = (30 − 0) ÷ 10 = 3.0 s.",
+  "unit": "s",
+  "why": {},
+  "objective": "LOi",
+  "kind": "number"
+ },
+ {
+  "id": "m4-f5",
+  "slide": "m4-ff",
+  "question": "On Earth, a feather falls more slowly than a hammer dropped at the same time. Which statement explains this?",
+  "options": [
+   "The feather has a smaller mass, so gravity gives it a smaller acceleration.",
+   "The feather has no weight.",
+   "Air resistance has a much greater effect on the feather.",
+   "The hammer is pulled by gravity and the feather is not."
+  ],
+  "correct": "Air resistance has a much greater effect on the feather.",
+  "model": "Without air, they would fall together, as they did on the Moon.",
+  "unit": "",
+  "why": {
+   "The feather has a smaller mass, so gravity gives it a smaller acceleration.": "Without air, all objects fall with the same acceleration. What is different on Earth?",
+   "The feather has no weight.": "Everything with mass has weight on Earth.",
+   "The hammer is pulled by gravity and the feather is not.": "Gravity pulls on both. What else acts on a falling feather?"
+  },
+  "objective": "LOi",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-g1",
+  "slide": "m4-calc2",
+  "question": "Which formula gives the speed v of the stone just before it hits the ground?",
+  "options": [
+   "v = u + at",
+   "v = u − at",
+   "v = a ÷ t",
+   "v = t ÷ a"
+  ],
+  "correct": "v = u + at",
+  "model": "v = u + at.",
+  "unit": "",
+  "why": {
+   "v = u − at": "The stone speeds up, so add at to u.",
+   "v = a ÷ t": "Multiply the acceleration by the time.",
+   "v = t ÷ a": "Multiply the acceleration by the time."
+  },
+  "objective": "LOi",
+  "kind": "choice"
+ },
+ {
+  "id": "m4-g2",
+  "slide": "m4-calc2",
+  "question": "Calculate the speed of the stone just before it hits the ground, in metres per second (m/s). [2]",
+  "options": [],
+  "correct": 40,
+  "model": "v = 0 + 10 × 4.0 = 40 m/s.",
+  "unit": "m/s",
+  "why": {},
+  "objective": "LOi",
+  "kind": "number"
+ },
+ {
+  "id": "m4-g3",
+  "slide": "m4-calc2",
+  "question": "Calculate the height of the cliff, in metres (m). [2]",
+  "options": [],
+  "correct": 80,
+  "model": "The area is a triangle: ½ × 4.0 × 40 = 80 m.",
+  "unit": "m",
+  "why": {},
+  "objective": "LOh",
+  "kind": "number"
+ },
+ {
+  "id": "m4-g4",
+  "slide": "m4-calc2",
+  "question": "A stone is dropped from rest and falls freely. Calculate the time it takes to reach a speed of 25 m/s, in seconds (s). [1]",
+  "options": [],
+  "correct": 2.5,
+  "model": "t = 25 ÷ 10 = 2.5 s.",
+  "unit": "s",
+  "why": {},
+  "objective": "LOi",
+  "kind": "number"
+ },
+ {
+  "id": "m4-x1",
+  "slide": "m4-exit",
+  "kind": "choice",
+  "question": "A car moves at a uniform speed of 15 m/s for 8.0 s. How far does the car travel?",
+  "options": [
+   "1.9 m",
+   "120 m",
+   "23 m",
+   "60 m"
+  ],
+  "correct": "120 m",
+  "model": "distance = area of the rectangle = 8.0 s × 15 m/s = 120 m.",
+  "unit": "",
+  "why": {
+   "1.9 m": "You divided. Multiply the speed by the time.",
+   "23 m": "You added. Multiply the speed by the time.",
+   "60 m": "The area under a horizontal line is a rectangle, so do not halve it."
+  },
+  "objective": "LOh"
+ },
+ {
+  "id": "m4-x2",
+  "slide": "m4-exit",
+  "kind": "choice",
+  "question": "A cyclist speeds up uniformly from rest to 6.0 m/s in 10 s. How far does she travel in the 10 s?",
+  "options": [
+   "60 m",
+   "0.6 m",
+   "30 m",
+   "16 m"
+  ],
+  "correct": "30 m",
+  "model": "distance = area of the triangle = ½ × 10 × 6.0 = 30 m.",
+  "unit": "",
+  "why": {
+   "60 m": "60 m is the rectangle. The area under a uniform acceleration from rest is a triangle.",
+   "0.6 m": "That is the acceleration in m/s². Find the area.",
+   "16 m": "You added. Find the area of the triangle."
+  },
+  "objective": "LOh"
+ },
+ {
+  "id": "m4-x3",
+  "slide": "m4-exit",
+  "kind": "choice",
+  "question": "A hammer and a feather are dropped together from the same height on the Moon, where there is no air. Which statement is correct?",
+  "options": [
+   "The hammer lands first, because it is heavier.",
+   "The feather floats, because the Moon has no gravity.",
+   "The feather lands first, because it is lighter.",
+   "They land together, because they have the same acceleration."
+  ],
+  "correct": "They land together, because they have the same acceleration.",
+  "model": "Without air resistance, all objects fall with the same acceleration, so the hammer and the feather land together.",
+  "unit": "",
+  "why": {
+   "The hammer lands first, because it is heavier.": "Without air resistance, does mass change the acceleration?",
+   "The feather floats, because the Moon has no gravity.": "The Moon does have gravity. Things fall there, more slowly than on Earth.",
+   "The feather lands first, because it is lighter.": "Without air resistance, does mass change the acceleration?"
+  },
+  "objective": "LOi"
+ },
+ {
+  "id": "m4-x4",
+  "slide": "m4-exit",
+  "kind": "choice",
+  "question": "Eliud Kipchoge ran at an almost constant speed of 5.88 m/s for 7180 s. Use the area under his speed-time graph to estimate the distance he ran.",
+  "options": [
+   "About 1220 m",
+   "About 21 100 m",
+   "About 42 200 m",
+   "About 0.0008 m"
+  ],
+  "correct": "About 42 200 m",
+  "model": "distance = area of the rectangle = 5.88 m/s × 7180 s ≈ 42 200 m.",
+  "unit": "",
+  "why": {
+   "About 1220 m": "You divided. Multiply the speed by the time.",
+   "About 21 100 m": "His speed was constant, so the area is a rectangle. Do not halve it.",
+   "About 0.0008 m": "You divided the speed by the time. Multiply them."
+  },
+  "objective": "LOh"
+ }
+]

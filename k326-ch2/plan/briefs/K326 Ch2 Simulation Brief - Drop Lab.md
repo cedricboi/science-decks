@@ -1,0 +1,237 @@
+# Simulation brief: Drop Lab (K326 Chapter 2 Kinematics)
+
+Written 11 December 2026 for Mr Cedric to build himself, as the lesson-gold-standard skill asks (section 10). Until the finished file comes back, each lab slide below shows "Coming soon" and its questions are left out of the Hub. File name to use: `K326-Ch2-Sim-DropLab.html`.
+
+## Where it opens
+
+| Lesson and slide id | Opens with | Task ids |
+|---|---|---|
+| L4 `m4-lab-drop` | no parameter (opens on the air scene) | m4-dl-1 to m4-dl-5 |
+
+## 1. Why it is needed
+
+Lesson 4 part 2.8 teaches free fall (notes 2.3, paragraphs 40 to 44). The vacuum chamber video shows the result. Students now drop the objects themselves in air, in a vacuum and on the Moon, read the speed every second, and find the acceleration of free fall from the gradient.
+
+## 2. What students must learn from it
+
+5086 syllabus, Topic 2 Kinematics, quoted:
+
+- (i) state that the acceleration of free fall for a body near to the Earth is constant and is approximately 10 m/s²
+- (e) plot and interpret a distance-time graph and a speed-time graph for motion in one direction
+- (g) deduce from the shape of a speed-time graph when a body travelling in one direction is: (i) at rest (ii) moving with uniform speed (iii) moving with uniform acceleration (iv) moving with non-uniform acceleration
+
+Misconceptions it must break:
+
+- K10. Heavier objects fall with a greater acceleration.
+- K12. At the top of a throw the acceleration is zero.
+- The Moon has no gravity.
+
+## 3. The idea in one line
+
+Drop a hammer and a feather side by side in air, in a vacuum chamber and on the Moon, and watch their speed-time graphs.
+
+## 4. What is on screen
+
+- A tall glass drop tube (or the Moon surface in the Moon scene) 1.6 m high with a ruler beside it, a hammer sprite and a feather sprite held at the same height.
+- Tray groups: "Where" (In air, In a vacuum, On the Moon), "Do" (Drop both, Throw up the ball), "Time and reset" (Pause, Slower 1/4, Replay with a time scrubber, Back to the starting set-up, Undo).
+- A speed-time graph (speed / (m/s) against time / s) that plots both objects in different colours with labels, and a readout "Hammer: 4.9 m/s at 0.49 s".
+- The "Throw up the ball" scene: a ball thrown up at 10 m/s on Earth with no air, with its velocity arrow and its acceleration arrow drawn; the acceleration arrow stays pointing down and the same length all the time.
+- A "Science view: a model" card when the speed-time graph is shown in slow motion.
+
+## 5. The numbers (keep these, they are checked)
+
+- Earth, no air: acceleration 10 m/s² (the syllabus value). From 1.6 m, the fall takes about 0.57 s and the final speed is about 5.7 m/s.
+- Moon: acceleration 1.6 m/s² (notes). From 1.6 m, about 1.41 s and about 2.3 m/s.
+- In air: the hammer is very close to free fall; the feather reaches a terminal speed of about 0.5 m/s quickly (use a simple drag model). Do not show any number for the feather's drag.
+- Thrown up at 10 m/s: highest point after 1.0 s, 5.0 m up; acceleration 10 m/s² downwards throughout.
+- Apollo 15 (2 August 1971): hammer 1.32 kg, drop height about 1.6 m (NASA).
+
+## 6. The questions
+
+One question at a time in the side panel. Each stem carries its own context. Exam voice: condition first, a command word, the unit in brackets. Feedback for a wrong answer is a hint question that points to the evidence on screen, never the answer.
+
+- `m4-dl-1` (choice) In the vacuum, the hammer and the feather are dropped together. Which statement is correct? A. The hammer lands first. B. The feather lands first. C. They land together. D. The feather floats. Answer C.
+- `m4-dl-2` (number) In the vacuum, use the graph or the replay to state the speed of the hammer 0.50 s after it is dropped, in metres per second (m/s). Answer 5.
+- `m4-dl-3` (number) Calculate the gradient of the speed-time graph of the falling hammer in the vacuum, in metres per second squared (m/s²). Answer 10.
+- `m4-dl-4` (choice) On the Moon, the hammer and the feather are dropped together. Which statement is correct? A. They land together, more slowly than in the vacuum on Earth. B. The hammer lands first. C. They float, because the Moon has no gravity. D. They land together, faster than on Earth. Answer A.
+- `m4-dl-5` (written) Explain why the feather falls slowly in air but lands with the hammer in a vacuum. [2] Model: In air, air resistance has a much greater effect on the feather. In a vacuum there is no air resistance, so both fall with the same acceleration.
+
+## 7. What makes it fun
+
+- Slow-motion replay with a scrubber and a "photo finish" line at the bottom of the tube.
+- The vacuum pump hisses and a pressure needle drops before the drop is allowed; the feather stops fluttering as the air goes.
+- A Moon scene with the lunar module in the distance and a gentle low-gravity fall.
+
+## 8. Rules it must meet
+
+These are the teacher's iPad rules (1 to 37) and scaffolding rules (S1 to S26), written out in full. Every one applies.
+
+
+
+**Layout**
+
+1. Landscape on an iPad comes first. The target screens are 1180 x 820 (iPad Air and 10th generation) and 1024 x 768 (older iPads), both landscape, and 820 x 1180 portrait. The teacher also shows them from his laptop to the class, so they must work at 1280 x 720 (his 1080p screen at 150 %, full screen) and 1277 x 633 (in a Chrome window), with a mouse as well as touch.
+2. Never three columns. The experiment and one side panel share the screen. The experiment gets at least 60% of the width in landscape.
+3. The side panel holds everything that is not the experiment, in tabs: Steps, Results and Questions. Only one tab shows at a time. The panel collapses to a narrow edge tab or a chip, and the experiment then fills the screen. The question window can still pop out as a floating window.
+4. Portrait has its own stacked layout. The experiment is on top, and the one panel sits below it as a drawer with the same tabs. Portrait is never the landscape screen scaled down.
+5. Resize the layout, never shrink the whole interface. Measured on screen in the browser: words inside the drawing are at least 13 px, interface text is at least 15 px, and live readouts (time, temperature, distance) are at least 22 px.
+6. Materials and tools sit in a compact tray along the bottom of the experiment. The tray and the main action button are always inside the visible screen. Size the page to the visible viewport (`100dvh`, and `visualViewport` when the keyboard opens), so the browser bar or the keyboard never pushes them off. Only secondary content scrolls, and it scrolls inside its own panel.
+
+**Touch**
+
+7. Tap to place is the main way to do every task: tap an item, then tap where it goes. Every task can be finished with taps alone. Dragging is a second way, never the only way.
+8. Every touch target is at least 44 x 44 px on screen. Small parts (a hole, a pin position, a probe tip, a "+" button) get a larger invisible hit area around them.
+9. When an item is selected, it is highlighted and every place it can go is highlighted too. When a dragged item is near a valid place, it snaps there.
+10. A dragged item is drawn above the finger, not under it, so the finger never hides the place it is going to. The place it will snap to is highlighted while dragging.
+11. Gestures are handled inside the experiment: `touch-action: none` on the experiment only, pointer capture so a drag keeps going when the finger slides off the item, and `pointercancel` handled so an interrupted drag leaves the item in a sensible place. Text panels still scroll normally.
+12. Positions that matter are marked on the object itself. When a rod (or any object with set positions) is selected, labelled attachment points appear directly on it, for example 5 cm, 10 cm and 15 cm. A ruler set apart from the object, at a different angle, is never the way students find a position. It may stay as context.
+13. A measuring tool (probe, thermometer, ruler, timer) has a large readout in a fixed place in the panel or on the screen edge, and the readout names what it is measuring ("Copper rod, 10 cm: 61.0 °C, 334 K"). Students can also tap a point to measure it, as well as drag the tool.
+
+**States in words**
+
+14. Every state is written in words, not shown by dimming alone: "Placed", "Selected", "Ready", "Done".
+15. A button that cannot be used yet says what is missing, on the button or right under it: "Add pins to continue", "Vote to continue", "Put in at least one rod".
+
+**Results and time**
+
+16. Every event is recorded automatically in a results table that stays (for example material, distance and fall time for each pin). The table lives in the Results tab and can be seen while answering a question.
+17. Pause is always available. When the model clock runs faster than real time, offer a slower speed as well, and say the speed on screen. After a run, a replay or a time scrubber lets students see any event again.
+
+**Questions**
+
+18. The question, its answer box and the result it needs are visible together. A question that needs a reading shows the relevant results row inside the question card.
+19. Number answers use `inputmode="decimal"` so the iPad shows the number keypad. When the keyboard opens, the question, the box and the Check button stay in view, and the question navigation is not hidden.
+20. The question panel still minimises to a chip and returns as a floating window, and answers still reach the Teacher Hub with stable task ids.
+
+**Games**
+
+21. Games follow every rule above. The score, timer and lives sit inside the visible screen. Every control works by tap. Nothing depends on hover, a mouse or a keyboard.
+
+**Testing, before delivery**
+
+22. Test in Playwright with touch turned on (`has_touch=True`, real taps) at 1180 x 820, 1024 x 768 and 820 x 1180. At each size:
+    - finish every task with taps only, then again by dragging
+    - interrupt a drag halfway (`pointercancel`) and check where the item ends up
+    - shrink the viewport height by 40% to stand in for the keyboard, and check that the question, the box, Check and the main action button are still visible
+    - measure the smallest on-screen font in the drawing and in the interface, and the smallest touch target, from bounding boxes
+    - screenshot every state, with the panel open and with it collapsed
+23. The report lists each size, each check and its result. It also names what can only be confirmed on a real iPad: Safari scrolling and gestures, and full screen. iPad Safari may not allow full screen, so offer "Add to Home Screen" as the way to get it.
+
+**More interface rules (set 6 December 2026, from the teacher's 50 design principles)**
+
+Later on 6 December 2026 the teacher shared a list of 50 design principles for simulations on iPads. It ends with the review question: "Can a student tell what to do, perform the action comfortably, see what happened and use the result—without needing the teacher to explain the interface?" Rules 1 to 23 already cover most of the list. Rules 24 to 37 add the rest, together with what was learned when the list was applied to the Convection Tank (LSS Chapter 10.3) the same day.
+
+24. Text keeps its size when the scene scales. Labels, readouts, keys and cards are drawn in screen pixels after the scene is drawn (or as HTML over it), never inside the scaled drawing. When space runs short, the less important labels hide. Essential text never drops below the sizes in rule 5.
+25. Crop the scene to its content. Each scene has its own bounds, so empty background never takes space. Size the panel, the tray and the instruction line first, then fit the scene into what is left.
+26. Messages never cover the experiment. Confirmations, Undo offers and explanations of a blocked button appear in the instruction line beside the tray, never as a toast over the apparatus. On the Convection Tank a toast once sat on top of the candle and blocked a tap.
+27. Controls stay where they are. Challenge, game and stage controls appear in their own strip or in the panel, and never push the tray's buttons sideways. A tool that cannot be used in a mode stays in place, greyed, with its reason (rule 15). It does not disappear.
+28. The tray is grouped by purpose, with a short caption over each group, for example "Add", "Heat", "Science views (models)", "Time and reset". Button labels are short and explicit ("Refill beaker", "Leave challenge", "Next question"), never an icon without words. A switch shows its state in words on the button: On, Off, Lit, Paused.
+29. Every action that clears something says what it cleared, and can be undone. Refill, Clear and Reset each show what they cleared, say that answers are kept, and offer Undo for several seconds. Each one clears one named thing only: "Clear smoke" clears the smoke, not the candle. Answers, settings and results survive rotation, opening or closing the panel, and changing scene.
+30. Explanation layers are labelled as models. A colour map, particle view, arrows or field lines show a card such as "Science view: a model. You cannot see this in real water." Students can switch the layer off without losing the experiment's state.
+31. Never use colour alone. A colour scale has words at both ends (Warmer, Cooler). A probe shows words or values. States are in words.
+32. Keep comparisons on screen. When students must compare runs (high against low, copper against glass), each finished run stays visible side by side, as a small snapshot or a results row, so no one has to remember the last run.
+33. Every control has an accessible name and state (`aria-label`, `aria-pressed`, `aria-disabled`) and a visible focus outline. Nothing essential depends on sound alone.
+34. One control language across every simulation: the same tray, panel, chip, instruction line, Pause, Undo and question patterns, so students learn them once.
+35. Match the help to the learning goal. If the task is to read a scale or a graph, do not show the value automatically. If the task is to explain, an automatic readout is fine. The brief states which.
+36. Fix in this order: blocked actions, unreadable content, lost work and misleading states first. Visual polish comes last. Settle the layout with plain graphics before asking the teacher for sprites or artwork.
+37. Testing adds to rule 22: check that no message or card covers anything students tap, check sizes with the panel open in portrait, check that Undo restores the state, and check that changing scene and rotating keep answers and results. The report says what still needs a real iPad and real students: finger cover, Safari gestures, and where students hesitate.
+
+#### Scaffolding and comfort: students begin, then grow independent (set 6 December 2026)
+
+The same day the teacher shared 58 guidelines with this aim: "Design the simulation so that students feel able to begin, understand what to do next, and gradually become confident enough to explore independently. Interface clarity, emotional comfort and scaffolding should work together." Scaffolding here means "providing useful support early, then reducing it as students gain confidence—not making them follow a rigid sequence of clicks." Every simulation, game and interactive meets these rules as well as the iPad rules above. Every brief lists them in its section 8, "Rules it must meet".
+
+**The first minute**
+
+S1. The first screen feels manageable. It shows the essential apparatus, a short aim and one clear first action. Secondary tools come in later, in fixed places (rule 27), or sit in a group labelled "Explore further".
+S2. The aim is concrete and on the first screen, in the activity's own words: "Find out where the heat must go to warm all the water."
+S3. There is one prominent first action with a specific label, and it is the amber next press: "Light the Bunsen burner", not "Start".
+S4. The first action is safe and succeeds at once with visible feedback: a prepared set-up, or an easy placement that answers back with motion.
+S5. Test the first minute. Can a student who has never seen the simulation say the aim, find the first action and see its result without help?
+
+**Stages and instructions**
+
+S6. The activity is organised in meaningful stages, and a short label shows the current one. For these simulations the stages are Set up, Explore and observe, Explain, and Explore further. Predict appears only for everyday phenomena, as this standard already says: never a reading or result before students have explored the model.
+S7. One main instruction at a time, specific enough to act on ("Move the burner to the left side and watch where the purple goes"), in the instruction line beside the tray. The full list of steps stays in the Steps tab.
+S8. Scaffold what to notice, not only what to press. Name the observation: "Watch the bottom of the beaker."
+S9. Link each step to the one before: "You saw the purple rise above the flame. Now heat the top instead."
+S10. Bring in a tool when it becomes useful: the probe when students need to compare density, the colour map when they need to see where the water is warm.
+S11. Guidance directs attention and strategy. It never states the comparison or the explanation the activity is meant to produce.
+
+**Support that fades**
+
+S12. Support reduces as students succeed: full instructions first, then shorter prompts, then an open question. Help stays one tap away.
+S13. Confident students can go ahead. A labelled "Explore on my own" switch hides the step prompts and the amber, and turns them back on. The layout does not move when support changes.
+
+**Words and tone**
+
+S14. Welcoming, direct words: "Choose a material", not "Configure material parameters". Keep a scientific term where the term is what students are learning.
+S15. Do not assume confidence or prior knowledge. Begin with noticing or comparing. Where students predict, offer "Not sure yet", say that a prediction can change after seeing the evidence, and never mark a prediction as wrong.
+S16. Feedback helps students think. A wrong answer gets a pointer to the evidence ("Look at the bottom of the beaker after one minute"), not only "Incorrect". A slip in using the interface gets a neutral message ("That spot is taken. Tap an empty spot.").
+
+**Safe to explore**
+
+S17. Exploring feels safe. Every change can be reversed, Undo follows every reset, and "Back to the starting set-up" is always available.
+S18. Mistakes can be recovered. Items can be moved again, and a placement that is not allowed returns the item to a predictable place with a neutral message.
+
+**Progress and a clear end**
+
+S19. Progress shows milestones, not a workload: "Experiment done. Now explain what you noticed." No long counters and no locked stages.
+S20. There is a clear stopping point: a short completion card once the essential work is done (the core stages and the questions). "Explore further" and the challenges are offered after it, marked as optional.
+
+**Evidence and questions**
+
+S21. A question never covers the evidence. The question panel sits beside or below the apparatus and the results, and the evidence a question needs stays visible (rule 18).
+S22. Questions, results and instructions always have a labelled way back: the chip and the panel tabs.
+
+**A calm screen**
+
+S23. The current task and the main action stand out. Strong colour is used sparingly, with amber only for the next press. Optional features look clearly secondary.
+S24. Things students can touch look touchable (a highlight, a label, drag arrows), and decoration does not look like a button.
+
+**Trying it with students**
+
+S25. When the teacher trials a simulation, he asks students "When did you feel unsure?", "Was anything overwhelming?" and "What helped you know what to do?". He watches for hesitation (looking around the screen, tentative taps, switching back and forth, asking for reassurance), not only errors, and tries it with a beginner and with a confident student. The build report lists these as checks for his trial, because they cannot be done in a browser test.
+S26. Fix what makes students feel lost or stuck before any polish: unclear beginnings, blocked actions, unreadable content and lost evidence.
+
+**The four review questions, asked of every stage**
+
+- Orientation: does the student know where they are and what to do next?
+- Confidence: does the next action feel manageable and safe to try?
+- Understanding: can they see what happened and connect it to the investigation?
+- Independence: is the support helping them become more capable, with room to make their own decisions?
+
+The build report answers the four questions for each stage of the simulation.
+
+
+### How it talks to the deck
+
+- The file is a single offline HTML file (no network), opened inside the deck in a full-screen iframe (srcdoc).
+- Read the scene from the page address: `?scene=...` (and `?teacher=1` in the teacher's presenter view, which shows the model answers in the panel).
+- Send every answer to the deck as soon as the student checks it:
+  `parent.postMessage({type:'answer', taskId:'<task id>', answer:'<what the student gave>', correct:true|false, feedback:'<the feedback shown>'}, '*')`.
+  Use exactly the task ids listed in section 6, so the answers reach the Teacher Hub with the same wording as the deck's task list.
+- Listen for `{type:'pause'}` (the student pressed Back to the slides) and `{type:'resume'}` (the lab was opened again). Pause all motion and timers on pause. Also pause on `visibilitychange` and `pagehide`. The deck unloads the frame when the student leaves the lab slide, so keep progress in `localStorage` (inside try/catch) if it must survive.
+- Never call `alert`, `confirm` or `prompt`.
+
+## 9. The build prompt
+
+Paste this into your builder as it is.
+
+```
+Build "Drop Lab", a single offline HTML file named K326-Ch2-Sim-DropLab.html, for Secondary 3 Combined Science (Physics) students in Singapore, chapter "Kinematics". It must run on iPads (Safari, touch) and on a laptop with a mouse. Target screens: 1180 x 820 and 1024 x 768 landscape, 820 x 1180 portrait, 1280 x 720 and 1277 x 633 on the teacher's laptop.
+
+Scenes: In air, In a vacuum, On the Moon, and Throw up the ball. A 1.6 m drop tube with a ruler, a hammer and a feather side by side, a two-colour speed-time graph, slow motion and a replay scrubber. Earth g = 10 m/s², Moon g = 1.6 m/s², a simple drag model for the feather in air only. In the throw scene a ball goes up at 10 m/s with its velocity and acceleration arrows drawn; the acceleration arrow always points down.
+
+Layout: the experiment takes at least 60% of the width in landscape. One collapsible side panel with three tabs (Steps, Results, Questions); in portrait the panel is a drawer under the experiment. A compact tray along the bottom of the experiment holds the controls, grouped with short captions. An instruction line beside the tray carries one instruction at a time and every message (never a toast over the apparatus). The amber colour #F2B84B is used only for the one control the student should press next. Night-sky dark background (#0B1030 to #1A2050), white text, Bricolage Grotesque for headings and Nunito Sans for text (fall back to system fonts offline). Interface text at least 15 px, words inside the drawing at least 13 px, live readouts at least 22 px. Every touch target at least 44 x 44 px. Every task can be done by taps alone; dragging is a second way. Pause, a slower speed and Undo are always available, and every reset says what it cleared and offers Undo. Results are recorded automatically in the Results tab and stay. Number answers use inputmode="decimal". The question panel minimises to a chip and returns as a floating window.
+
+Questions (show one at a time, with its feedback; use these exact task ids and send each answer with parent.postMessage({type:'answer', taskId, answer, correct, feedback}, '*')):
+- `m4-dl-1` (choice) In the vacuum, the hammer and the feather are dropped together. Which statement is correct? A. The hammer lands first. B. The feather lands first. C. They land together. D. The feather floats. Answer C.
+- `m4-dl-2` (number) In the vacuum, use the graph or the replay to state the speed of the hammer 0.50 s after it is dropped, in metres per second (m/s). Answer 5.
+- `m4-dl-3` (number) Calculate the gradient of the speed-time graph of the falling hammer in the vacuum, in metres per second squared (m/s²). Answer 10.
+- `m4-dl-4` (choice) On the Moon, the hammer and the feather are dropped together. Which statement is correct? A. They land together, more slowly than in the vacuum on Earth. B. The hammer lands first. C. They float, because the Moon has no gravity. D. They land together, faster than on Earth. Answer A.
+- `m4-dl-5` (written) Explain why the feather falls slowly in air but lands with the hammer in a vacuum. [2] Model: In air, air resistance has a much greater effect on the feather. In a vacuum there is no air resistance, so both fall with the same acceleration.
+
+Read ?scene= from the address and open that scene. Read ?teacher=1 to show the model answers. Pause on a {type:'pause'} message, on visibilitychange and on pagehide; continue on {type:'resume'}. No alert, confirm or prompt. No network requests. Keep progress in localStorage inside try/catch.
+
+Test it with touch at 1180 x 820, 1024 x 768 and 820 x 1180: finish every task by taps only and again by dragging, interrupt a drag, shrink the height by 40% for the keyboard, measure the smallest text and touch target, and screenshot every state with the panel open and collapsed.
+```

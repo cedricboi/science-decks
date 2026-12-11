@@ -1,0 +1,33 @@
+/* qc-polish: the K326 QC polish pass (11 Dec 2026), from the independent critic's report */
+/* every slide heading wraps evenly, with no word alone on its last line */
+body.newlook main section.slide > h1{text-wrap:balance}
+/* staged slides: a photo stays inside the content edge */
+body.newlook main section.slide .rl-lab.nl-photo:not(.qz-lab) > .rl-fig .rl-svgwrap{overflow:hidden;border-radius:16px}
+/* one amber thing per step: the Hint link is a quiet link, like Back a step */
+body.newlook .rl-card .rl-act .rl-hint,body.newlook .rl-card a.rl-hint{color:rgba(238,241,248,.78) !important;text-decoration-color:rgba(238,241,248,.45) !important}
+/* lab slides: the screenshot needs no caption, and the open pill sits at the centre of the picture */
+body.newlook .h10-simhost .k1-labcredit{display:none !important}
+body.newlook button.h10-simshot>span{left:50% !important;transform:translateX(-50%);bottom:16px !important;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+/* key idea: the two cards line up at the top and size to their words */
+body.newlook .sx-f-key ol.sx-points{align-items:start !important}
+/* sorter: four bins in two rows of two, never three and one, and the card as wide as the bins */
+body.newlook .en-bins:has(> .en-bin:nth-of-type(4)):not(:has(> .en-bin:nth-of-type(5))){display:grid !important;grid-template-columns:repeat(2,minmax(0,390px)) !important;justify-content:center !important;gap:12px !important}
+body.newlook .en-bins:has(> .en-bin:nth-of-type(4)):not(:has(> .en-bin:nth-of-type(5))) > .en-bin{width:auto !important}
+body.newlook .en-sort:has(.en-bin:nth-of-type(4)) .en-sort-card{width:min(792px,100%) !important}
+body.newlook .en-bin{min-height:84px}
+/* exit ticket: a wider photo column, so the caption under the photo sets in one line */
+body.newlook main section.slide .rl-lab.qz-lab.nl-photo:not(:has(.xt-marked)){grid-template-columns:minmax(0,230px) minmax(0,1fr) !important}
+/* story beats: a deeper dark band under the words, so the kicker and the headline read over a bright photo */
+body.newlook .l-story-stage .l-story-pics::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(7,10,28,.05) 10%,rgba(7,10,28,.62) 34%,rgba(7,10,28,.88) 62%)}
+body.newlook .l-story-lines .l-kicker{text-shadow:0 1px 10px rgba(0,0,0,.9)}
+body.newlook .l-story-stage .l-story-pics::after{z-index:2}
+body.newlook .l-story-stage .l-story-pics .l-credit{z-index:3}
+body.newlook .l-story-stage .l-story-lines{z-index:4}
+/* the choose cue sits above the first choice, not on it (it shows only before the first tap) */
+body.newlook main section.slide .rl-card .rl-opts.nl-pick-wait{margin-top:32px !important}
+body.newlook main section.slide .quiz-item .task-options.nl-pick-wait{margin-top:30px !important}
+/* vote frames: the question runs across the content width and the two cards and the prompt sit clear below it */
+body.newlook .slide.sx-made .sx-f-live .sx-stage > div:first-child:has(> h1):has(+ div:not(.sx-video) > div + div){width:940px !important;max-width:calc(100% - 84px) !important}
+body.newlook .slide.sx-made .sx-f-live .sx-stage > div:first-child:has(> h1) + div:not(.sx-video):has(> div + div){margin-top:24px !important}
+body.newlook .slide.sx-made .sx-f-live .sx-stage > div:first-child:has(> h1) + div:not(.sx-video):has(> div + div) ~ p{margin-top:24px !important}
+/* /qc-polish */
