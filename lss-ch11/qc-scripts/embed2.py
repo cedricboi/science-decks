@@ -22,9 +22,12 @@ INFO = {
  'gr': ('Acid Test Gold Rush', 'c4-lab-gr'),
  'pr': ('pH Rescue', 'c5-lab-pr'),
  'rl': ('Reactions of Acids Lab', 'c4-lab-rl'),
+ 'ep': ('Electroplating Bench', 'c6-lab-ep'),
+ 'ch': ('Cause Hunter', 'c6-lab-ch'),
+ 'ru': ('Rust Race', 'c7-lab-rr'),
 }
-DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl']}
-NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl']}   # lab slides still showing "Coming soon"
+DECK = {'L1': ['cd', 'ef'], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl'], 'L6': ['ep', 'ch'], 'L7': ['ru']}
+NEW = {'L1': [], 'L2': ['aa', 'mb'], 'L3': ['rr'], 'L5': ['il', 'pr'], 'L4': ['gr', 'rl'], 'L6': ['ep', 'ch'], 'L7': ['ru']}   # lab slides still showing "Coming soon"
 
 def optlist(q):
     o = q.get('opts')
@@ -159,7 +162,7 @@ def run(deck, twin, fn, out):
         oldimg = s[m.end(1):m.start(2)]; reps.append((oldimg, 'data:image/webp;base64,' + shot('cd')))
     for k in NEW[deck]:
         sid = INFO[k][1]; i = s.find('<section class="slide" id="%s"' % sid); j = s.find('</section>', i)
-        h0 = s.find('<div class="h10-simhost c11-soon" data-sim="%s">' % k, i); assert i < h0 < j
+        h0 = s.find('<div class="h10-simhost c11-soon" data-sim="%s">' % {'ru':'rr'}.get(k,k), i); assert i < h0 < j
         oldhost = s[h0:j]; blurb = re.search(r'<p class="h10-simname">[^<]*</p><p>(.*?)</p>', oldhost).group(1)
         assert oldhost.endswith('</div></div>'); reps.append((oldhost, host(k, blurb)))
     if twin:
