@@ -1,6 +1,6 @@
 # G1 Chapter 2 Electricity: questions as built
 
-Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). 173 tasks in all. The 12 simulation tasks (Multimeter Bench in Lesson 1, Wire the Flat in Lesson 4) are answered inside the simulation and use its own task ids. The questions of the labs that still show Coming soon (Lights On, Two Paths Lab, Plug Meter Lab, Bill Buster) are listed in their simulation briefs.
+Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). 189 tasks in all. The 28 simulation tasks (Multimeter Bench in Lesson 1, Lights On in Lesson 2, Two Paths Lab in Lessons 3 and 4, Wire the Flat in Lesson 4) are answered inside the simulation and use its own task ids. The questions of the labs that still show Coming soon (Plug Meter Lab, Bill Buster) are listed in their simulation briefs.
 
 ## Lesson 1
 
@@ -58,9 +58,15 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c2-dr1 | c2-draw | (a) | A battery of two cells is connected to two lamps, one after the other, in a single loop. Which circuit diagram represents this circuit? | Diagram C |
 | c2-dr2 | c2-draw | (a) | A battery, a fixed resistor and an ammeter are connected in a single loop. Which circuit diagram represents this circuit? | Diagram B |
 | c2-dr3 | c2-draw | (b) | A battery is connected to two lamps. Each lamp is on its own separate path. Which circuit diagram represents this circuit? | Diagram A |
+| g1c2l2-lo-1 | c2-lab-lights | (a) | Which circuit symbol represents a variable resistor? | The variable resistor symbol |
+| g1c2l2-lo-2 | c2-lab-lights | (a) | State the function of a fuse in a circuit. [1] | A fuse breaks the circuit when the current becomes too large. |
+| g1c2l2-lo-3 | c2-lab-lights | (a) | In the diagram for level 3, round 4, switch S1 is opened. Which statement describes what happens? | All the lamps go out. |
+| g1c2l2-lo-6 | c2-lab-lights | (a) | A multimeter is shown in a circuit diagram as a circle with the letter V. State what the multimeter is measuring. [1] | voltage |
 | c2-se1 | c2-series | (b) | A fixed resistor and a lamp are connected in series to two cells. The fixed resistor is removed. Which statement describes what happens? | The lamp goes out, because the circuit is opened. |
 | c2-se2 | c2-series | (b) | A fixed resistor and a lamp are connected in parallel to two cells. How many paths can current pass through? | Two |
 | c2-se3 | c2-series | (b) | The fixed resistor is removed from a parallel circuit of a resistor and a lamp. Explain why the lamp stays lit. [2] | The lamp is on a separate path. The circuit still forms a closed loop with the lamp, so current can pass through the lamp. |
+| g1c2l2-lo-4 | c2-lab-lights2 | (b) | Lamps P and Q are connected so that current can pass through two separate paths. State whether lamps P and Q are connected in series or in parallel. [1] | parallel |
+| g1c2l2-lo-5 | c2-lab-lights2 | (b) | A fixed resistor and a lamp are connected in series. Explain why the lamp does not light up when the resistor is removed. [2] | There is only one path for current in a series circuit. Removing the resistor opens the circuit, so no current passes through the lamp. |
 | c2-sort-1 | c2-sorter | (b) | Is circuit 1 (a battery and two lamps) a series circuit or a parallel circuit? | Series |
 | c2-sort-2 | c2-sorter | (b) | Is circuit 2 (a battery and two lamps) a series circuit or a parallel circuit? | Parallel |
 | c2-sort-3 | c2-sorter | (b) | Is circuit 3 (a battery and two lamps facing each other) a series circuit or a parallel circuit? | Series |
@@ -85,6 +91,8 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c3-cu1 | c3-cur | (d) | Two lamps are in series with three ammeters. A₁ and A₂ both read 0.10 A. State the reading on A₃, in amperes (A). [1] | 0.10 A. The current is the same at every point of a series circuit. |
 | c3-cu2 | c3-cur | (e) | Two lamps are in parallel. A₁ is next to the battery, and A₂ and A₃ are in the branches. Which statement about the readings is correct? | A₁ = A₂ + A₃ |
 | c3-cu3 | c3-cur | (d) | Explain why the three ammeters in a series circuit show the same reading. [1] | There is only one path for current to pass through in a series circuit. Hence, current is the same at every point of a series circuit. |
+| g1c2l3-tp-1 | c3-lab-cur | (d) | Lamps P and Q are connected in series. Ammeters measure the current at three points in the circuit. Which statement about the three readings is correct? | The three readings are the same. |
+| g1c2l3-tp-2 | c3-lab-cur | (d) | Lamps P and Q are connected in parallel. The current through lamp P is 0.30 A and the current through lamp Q is 0.15 A. State the current through the power source, in amperes (A). | 0.45 A |
 | c3-c1a | c3-calc1 | (e) | Which rule gives the current through the power source, A₁, of a parallel circuit with branch ammeters A₂ and A₃? | A₁ = A₂ + A₃ |
 | c3-c1b | c3-calc1 | (e) | State the current in the branch with lamp 1, in amperes (A). | 0.35 A |
 | c3-c1c | c3-calc1 | (e) | State the current in the branch with lamp 2, in amperes (A). | 0.15 A |
@@ -93,6 +101,10 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c3-vo1 | c3-volt | (f) | Two lamps are in series. V₁ across both lamps reads 3.0 V and V₂ across the first lamp reads 1.5 V. State the reading on V₃ across the second lamp, in volts (V). [1] | 3.0 − 1.5 = 1.5 V |
 | c3-vo2 | c3-volt | (g) | Two lamps are in parallel with a 3.0 V battery. Which statement about the voltage across each branch is correct? | Each branch has 3.0 V. |
 | c3-vo3 | c3-volt | (g) | Two identical lamps are connected in parallel to a battery. Explain why each lamp is as bright as one lamp alone. [2] | The voltage is the same across the separate branches of a parallel circuit. Each lamp has the full battery voltage across it, so each lamp is as bright as one lamp alone. |
+| g1c2l3-tp-3 | c3-lab-volt | (f) | Two identical lamps are connected in series to a 3.0 V battery. State the voltage across each lamp, in volts (V). | 1.5 V |
+| g1c2l3-tp-4 | c3-lab-volt | (f) | Two identical lamps are connected in parallel to a 3.0 V battery. Which statement about the voltage across each lamp is correct? | Each lamp has 3.0 V across it. |
+| g1c2l3-tp-5 | c3-lab-volt | (f) | Two identical lamps are connected to the same battery, first in series and then in parallel. Which statement about the brightness of the lamps is correct? | The lamps in parallel are brighter, because each lamp has the full voltage across it. |
+| g1c2l3-tp-6 | c3-lab-volt | (f) | Explain why each lamp in parallel is as bright as one lamp connected alone to the same battery. [2] | The voltage is the same across the separate branches of a parallel circuit. Each lamp has 3.0 V across it, the same as one lamp alone, so each lamp is as bright. |
 | c3-c2a | c3-calc2 | (f) | Two different lamps are in series with a battery. Which rule gives the voltage across lamp 2? | V₂ = V(battery) − V₁ |
 | c3-c2b | c3-calc2 | (f) | A 4.5 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.0 V. Calculate the voltage across lamp 2, in volts (V). [1] | 4.5 − 2.0 = 2.5 V |
 | c3-c2c | c3-calc2 | (f) | A 6.0 V battery is connected to two lamps in series. The voltage across lamp 1 is 2.4 V. Calculate the voltage across lamp 2, in volts (V). [1] | 6.0 − 2.4 = 3.6 V |
@@ -115,6 +127,10 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c4-ef2 | c4-eff | (i) | One more identical resistor is connected in parallel. What happens to the effective resistance? | It decreases. |
 | c4-ef3 | c4-eff | (i) | Which arrangement of identical resistors has the lowest effective resistance? | Three resistors in parallel |
 | c4-ef4 | c4-eff | (i) | More identical resistors are connected in parallel to a battery. Explain why the current through the battery increases. [2] | When the number of resistors connected in parallel increases, the effective resistance decreases. The lower the resistance in a circuit, the higher the current, so the current through the battery increases. |
+| g1c2l4-tp-7 | c4-lab-eff | (h) | Identical 10 Ω resistors are connected in parallel, one at a time. State what happens to the effective resistance as each resistor is added. [1] | It decreases. |
+| g1c2l4-tp-8 | c4-lab-eff | (h) | Which arrangement of three identical resistors has the highest effective resistance? | three in series |
+| g1c2l4-tp-9 | c4-lab-eff | (h) | Two lamps are connected in parallel. One lamp becomes faulty. State what happens to the other lamp. [1] | It stays lit. |
+| g1c2l4-tp-10 | c4-lab-eff | (h) | Explain why the current through the battery increases when more lamps are connected in parallel. [2] | When more lamps are connected in parallel, the effective resistance decreases. The lower the resistance in a circuit, the higher the current passing through it (or: the current through the power source is the sum of the currents in the separate branches). |
 | c4-ho1 | c4-home | (b) | The cells, switch and lamp of a torch are connected in a single path. One cell is taken out. What happens to the lamp? | It goes out, because the circuit is opened. |
 | c4-ho2 | c4-home | (j) | In a kitchen, the kettle is switched off. What happens to the rice cooker and the refrigerator? | They keep working, because each is on its own path. |
 | c4-ho3 | c4-home | (j) | The refrigerator in a flat becomes faulty and stops working. Why do the other appliances keep working? | Each appliance is on a separate branch. |

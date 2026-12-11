@@ -20,14 +20,14 @@ All six decks are on the K123 row of the Decks 2027 launcher. The sources are on
 
 ## Lab slides
 
-Multimeter Bench and Wire the Flat are in the decks (round 2, below). Every other lab slide still shows Coming soon, and its questions are not in the Hub yet.
+Multimeter Bench and Wire the Flat (round 2) and Lights On and Two Paths Lab (round 3) are in the decks. Plug Meter Lab and Bill Buster still show Coming soon, and their questions are not in the Hub yet.
 
 | Lesson | Slide ids | Simulation |
 |---|---|---|
 | L1 | c1-lab-current, c1-lab-voltage, c1-lab-resist | Multimeter Bench, in the deck since 11 Dec (round 2) |
-| L2 | c2-lab-lights, c2-lab-lights2 | Lights On |
-| L3 | c3-lab-cur, c3-lab-volt | Two Paths Lab |
-| L4 | c4-lab-eff | Two Paths Lab |
+| L2 | c2-lab-lights, c2-lab-lights2 | Lights On, in the deck since 11 Dec (round 3) |
+| L3 | c3-lab-cur, c3-lab-volt | Two Paths Lab, in the deck since 11 Dec (round 3) |
+| L4 | c4-lab-eff | Two Paths Lab, in the deck since 11 Dec (round 3) |
 | L4 | c4-lab-flat | Wire the Flat, in the deck since 11 Dec (round 2) |
 | L5 | c5-lab-ratings, c5-lab-bench | Plug Meter Lab |
 | L6 | c6-lab-bill, c6-lab-bill2 | Bill Buster |
@@ -105,3 +105,24 @@ Four more real photos from Wikimedia Commons, downloaded one at a time with paus
 Each lab walk: the lab opens full screen with the right scene, every task id sent the way the simulation sends it reaches the Hub record, Back sends {type:'pause'} (the simulation confirms it), the frame is gone, every dot is green and the count is right, the lab reopens fresh and Escape closes it. No script errors anywhere. L6 did not change in this round.
 
 The simulations' own questions were not played inside the deck. Your simcheck audit and the build records cover them.
+
+## Round 3, 11 December 2026: Lights On and Two Paths Lab in
+
+| Simulation | Artifact and version | Slides | Opens with | Task ids |
+|---|---|---|---|---|
+| Lights On | "G1 Ch2 Sim Lights On", 6f388920-d664-48fa-8753-c26a9c04819e, v1796939956-3540 (latest published), 618 528 bytes, sha256 a19e5cf5… | c2-lab-lights | `?level=1` (Levels 1 to 3, from its build record) | g1c2l2-lo-1, 2, 3 and 6 |
+| | | c2-lab-lights2 | `?level=4` | g1c2l2-lo-4 and 5 |
+| Two Paths Lab | "G1 Ch2 Sim Two Paths Lab", 1208c1a5-f24c-48b9-b11f-e9afc320f9b7, v1796942783-c1ee, 300 352 bytes, sha256 8f205b3b… | c3-lab-cur | `?scene=current` | g1c2l3-tp-1 and 2 |
+| | | c3-lab-volt | `?scene=voltage` | g1c2l3-tp-3 to 6 |
+| | | c4-lab-eff | `?scene=resistance` | g1c2l4-tp-7 to 10 |
+
+- Put in the same way as round 2: copied byte for byte (each copy decodes to the artifact's sha256), registered in the twin's stored source, the Heat lab look with each opening screen, Back pauses and unloads, task ids kept. "questions as built.md" now lists 189 tasks, 28 of them answered inside the simulations.
+- **Scene 4 of Two Paths Lab (faulty component).** Its build record places it in Lesson 4 after c4-lab-eff, but no slide opens it with `?scene=faulty`. Students reach it inside the lab from c4-lab-eff (the scene buttons and "Next scene"), so its two questions (tp-9 and tp-10) are listed on c4-lab-eff with the effective resistance questions. Tell me if you would rather give it its own lab slide.
+- **Lights On reads its level differently.** It reads the page address directly instead of through URLSearchParams, so the bridge now passes the slide's parameter to every `location.search` read in a simulation. Multimeter Bench and Wire the Flat behave exactly as before.
+- **Lights On keeps progress on the device.** Inside the deck it still saves its progress in the browser, so a student who opens c2-lab-lights2 after c2-lab-lights finds their earlier levels lit. The level in the slide's address always wins.
+- Polish: both pass your simcheck audit. Lights On's critic scores are 4 to 7 and its six blockers to 8 (side panel width, questions in the panel, two amber items, feedback in two places, type sizes, sprites) are in its build record for your design call. Two Paths Lab scores 4 to 7 and waits for its photo and sprites.
+- Plug Meter Lab (being built) and Bill Buster (to follow) still show Coming soon.
+
+### The Escape key (for Mr Cedric)
+
+Escape closes a lab only when the deck has the keyboard. Once a student taps or clicks inside a simulation, the keyboard belongs to the simulation, so Escape does nothing there and **Back to the slides** is the way out. On an iPad there is no Escape key, so this only matters on your laptop. The Ch1 and Heat decks work the same way. The tests now press Escape after putting the focus back on the deck, and use Back everywhere else. If you want Escape to work from inside a simulation too, each simulation would need to pass the key to the deck (for example `{type:'close'}` on Escape), which is a change for its builder.

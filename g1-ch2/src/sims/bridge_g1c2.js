@@ -3,7 +3,7 @@ var frames={},ov=null,cur=null;
 function teacher(){var b=document.body,d=document.documentElement;return b.classList.contains('lb-presenter')||d.classList.contains('lb-presenter')}
 function src(k){var it=INST[k],el=document.getElementById('g1c2-sim-'+it[0]);if(!el)return '<p>This lab is missing from the file.</p>';var b=atob(el.textContent.trim()),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);
  var h=new TextDecoder('utf-8').decode(u),q=it[1];if(teacher())q+=(q?'&':'?')+'teacher=1';
- h=h.replace(/new URLSearchParams\(location\.search\)/g,'new URLSearchParams(window.__SIMQ||location.search)');
+ h=h.replace(/location\.search/g,'(window.__SIMQ||location.search)');
  var shim='<script>window.__SIMQ='+JSON.stringify(q)+';<\/script>';var m=h.match(/<head[^>]*>/i);return m?h.replace(m[0],m[0]+shim):shim+h}
 function build(){ov=document.createElement('div');ov.className='h10-simov';ov.hidden=true;ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');
  ov.innerHTML='<div class="h10-simbar"><button type="button" class="h10-simback">← Back to the slides</button><b></b></div><div class="h10-simstage"></div>';
