@@ -2,7 +2,7 @@
 // send every task id the way the simulation sends it, press Back, and check that the simulation got {type:'pause'},
 // that its frame is gone, that every dot is green and the count is right. Then open it again (fresh frame) and leave with Escape.
 // Used by play.js and studio.js.
-const SCENE={mbcur:/current passing through the lamp/i,mbvolt:/voltage across the lamp/i,mbres:/resistance of X, Y and Z/i,wf:/Wire the Tan family/i,tpcur:/how the current changes from one point/i,tpvolt:/how the voltage is shared/i,tpres:/effective resistance changes/i,locircuits:/Level 1: Symbol Match/i,lopaths:/Level 4: One Path or Two/i};
+const SCENE={mbcur:/current passing through the lamp/i,mbvolt:/voltage across the lamp/i,mbres:/resistance of X, Y and Z/i,wf:/Wire the Tan family/i,tpcur:/how the current changes from one point/i,tpvolt:/how the voltage is shared/i,tpres:/effective resistance changes/i,locircuits:/Level 1: Symbol Match/i,lopaths:/Level 4: One Path or Two/i,pmratings:/voltage rating and the power rating on each label/i,pmbench:/work out its power with P = IV/i};
 module.exports=async function(p,sid,tap,log){
  const key=await p.evaluate(id=>{const b=document.querySelector('#'+id+' .h10-simgo');return b?b.getAttribute('data-sim-open'):''},sid);
  if(!key){log(false,sid+' has no Open button');return}

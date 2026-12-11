@@ -20,7 +20,7 @@ All six decks are on the K123 row of the Decks 2027 launcher. The sources are on
 
 ## Lab slides
 
-Multimeter Bench and Wire the Flat (round 2) and Lights On and Two Paths Lab (round 3) are in the decks. Plug Meter Lab and Bill Buster still show Coming soon, and their questions are not in the Hub yet.
+Multimeter Bench and Wire the Flat (round 2), Lights On and Two Paths Lab (round 3) and Plug Meter Lab (round 4) are in the decks. Only Bill Buster still shows Coming soon, and its questions are not in the Hub yet.
 
 | Lesson | Slide ids | Simulation |
 |---|---|---|
@@ -29,7 +29,7 @@ Multimeter Bench and Wire the Flat (round 2) and Lights On and Two Paths Lab (ro
 | L3 | c3-lab-cur, c3-lab-volt | Two Paths Lab, in the deck since 11 Dec (round 3) |
 | L4 | c4-lab-eff | Two Paths Lab, in the deck since 11 Dec (round 3) |
 | L4 | c4-lab-flat | Wire the Flat, in the deck since 11 Dec (round 2) |
-| L5 | c5-lab-ratings, c5-lab-bench | Plug Meter Lab |
+| L5 | c5-lab-ratings, c5-lab-bench | Plug Meter Lab, in the deck since 11 Dec (round 4) |
 | L6 | c6-lab-bill, c6-lab-bill2 | Bill Buster |
 
 ## Checks run on the final builds
@@ -137,3 +137,29 @@ Escape closes a lab only when the deck has the keyboard. Once a student taps or 
 | Studio test (both saves keep the simulations byte for byte, a lab opens and closes in each saved file) | STUDIO OK | STUDIO OK | STUDIO OK |
 
 Every lab walk passed (16 of 16 across the runs): the right level or scene opens, every task id reaches the Hub record, Back sends {type:'pause'} and the simulation confirms it, the frame is gone, the dots and count are right, the lab reopens fresh and Escape (with the deck focused) closes it. No script errors. L1, L5 and L6 did not change in this round.
+
+## Round 4, 11 December 2026: Plug Meter Lab in, Bill Buster not published yet
+
+| Simulation | Artifact and version | Slides | Opens with | Task ids |
+|---|---|---|---|---|
+| Plug Meter Lab | "G1 Ch2 Sim Plug Meter Lab", 53cd9359-f4c9-4fbd-bc1a-25c6012c07fc, v1796953573-b7d7 (latest published), 313 907 bytes, sha256 e54314cc… | c5-lab-ratings | `?part=ratings` (from its build record) | g1c2l5-pm-1 to 4 |
+| | | c5-lab-bench | `?part=bench` | g1c2l5-pm-5 and 6 |
+
+- **Quick simcheck audit before embedding** (simaudit.py at all five sizes): every source check passes and there are no FAIL lines at any size.
+- **Pause on hide**, checked through the simulation's own test hook in Chromium and WebKit: running at load, halted on the deck's {type:'pause'}, running on {type:'resume'}, halted when the page is hidden, running when it is visible again, halted on pagehide, running on pageshow. No script errors.
+- Put in the same way as rounds 2 and 3: byte for byte (the copy decodes to the artifact's sha256), registered in the twin's stored source, the Heat lab look with each part's opening screen, Back pauses and unloads, task ids kept. "questions as built.md" now lists 195 tasks, 34 of them answered inside the simulations.
+- Polish: the build record's final critic scores are 4 to 7, with five blockers to 8 for your design call (the model is not the focal point, the cramped 1277x633 layout, P = IV typed in two places, the panel swinging between crowded and empty, and the sprites). The three photo licences inside the simulation still need reading from their Commons pages.
+- **Bill Buster** ("G1 Ch2 Game Bill Buster") is not published yet: no artifact of that name was found. c6-lab-bill and c6-lab-bill2 still show Coming soon.
+
+### Checks on the round 4 build (L5)
+
+| Check | L5 |
+|---|---|
+| checks.js at four sizes, voicecheck, storyfit, photofit, framefit, flicker, present, opens, comics, warp | all pass |
+| Lab play-through, Chrome 1280x720 and 1277x633, every wrong option | PLAY OK, 111 states, 2 labs |
+| Lab play-through and walk, WebKit with touch, 1024x768 | PLAY OK, 2 of 2 labs |
+| Studio test (both saves keep Plug Meter Lab byte for byte, a lab opens and closes in each saved file) | STUDIO OK |
+
+Each lab walk opened the right part, every task id reached the Hub record, Back sent {type:'pause'} and the simulation confirmed it, the frame was gone, the dots and count were right, and the lab reopened fresh. No script errors. L1 to L4 and L6 did not change in this round.
+
+**A small thing the 1280x720 run found.** The first L5 run at 1280x720 stopped on c5-rate: the mouse, left where the previous slide's button had been, rested on the bottom edge of the next Check button. The engine lifts every button by 1 px on hover (`button:not(:disabled):hover{translate:-1px -1px}`), so the button moved off the pointer, dropped back under it and lifted again, every frame. It only happens with a mouse resting exactly on a button's edge, it is in every deck built on this engine (not new in this round), and a click still works. The play-through now moves the mouse away between slides, and the rerun passed. If you ever see a button shiver on your laptop, that is the cause, and removing that hover line from the engine would stop it.

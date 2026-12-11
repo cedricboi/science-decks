@@ -12,7 +12,7 @@ await c.route(/script\.google\.com|googleusercontent|youtube|ytimg/,r=>r.fulfill
 const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e).slice(0,200)));
 await p.goto('file://'+require('path').resolve(process.argv[2])+'?present=0');await p.waitForTimeout(4000);
 const tap=async loc=>{if(webkit)await loc.tap();else await loc.click()};
-const show=async id=>{await p.evaluate(id=>document.querySelectorAll('section.slide').forEach(x=>x.hidden=x.id!==id),id);await p.waitForTimeout(1700)};
+const show=async id=>{if(!webkit)await p.mouse.move(2,2);await p.evaluate(id=>document.querySelectorAll('section.slide').forEach(x=>x.hidden=x.id!==id),id);await p.waitForTimeout(1700)};
 const TASKS=await p.evaluate(()=>{const o={};JSON.parse(document.getElementById('lesson-tasks').textContent).forEach(t=>o[t.id]=t);return o});
 let fails=0,states=0;const log=(ok,m)=>{if(!ok)fails++;console.log((ok?'ok  ':'FAIL')+' '+m)};
 const slides=await p.evaluate(()=>[...document.querySelectorAll('main section.slide')].map(s=>s.id));

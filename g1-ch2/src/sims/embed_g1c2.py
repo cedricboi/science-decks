@@ -13,7 +13,8 @@ MARK = '<!-- g1c2-sims -->'
 FILES = {'mb': ('mb.html', 'cda5015719722cba5be3fcf923255b91b43daddd5a4dd9481eeaa91d90d8c33f'),   # G1 Ch2 Sim Multimeter Bench, v1796936960-7191
          'wf': ('wf.html', '9a8b758f06e1e8ca16383a7a0df7e149d74f1d804132f009052341d8f40263b0'),   # G1 Ch2 Game Wire the Flat, v1796932395-2c37
          'tp': ('tp.html', '8f205b3b8ca5a960583e89e2650be47deeb566e34f4c53d59d90a4122f8d7e24'),   # G1 Ch2 Sim Two Paths Lab, v1796942783-c1ee
-         'lo': ('lo.html', 'a19e5cf53c0a6fa03ce269cd97a8c38b9bd83584c5bd5ede91a12c15b99dda03')}   # G1 Ch2 Sim Lights On, v1796939956-3540
+         'lo': ('lo.html', 'a19e5cf53c0a6fa03ce269cd97a8c38b9bd83584c5bd5ede91a12c15b99dda03'),   # G1 Ch2 Sim Lights On, v1796939956-3540
+         'pm': ('pm.html', 'e54314cc6581ffc318ddf5a8272b2d9fa575eaca432225725bb1ee6b7347714b')}   # G1 Ch2 Sim Plug Meter Lab, v1796953573-b7d7
 # key: slide, simulation file, query, name, kick, picture description, task ids
 LABS = {
  'mbcur':  ('c1-lab-current', 'mb', '?scene=current', 'Multimeter Bench', 'Open the lab',
@@ -32,10 +33,14 @@ LABS = {
             'The Two Paths Lab set up to measure voltage, with a battery, a switch, two lamps and voltmeters', ['g1c2l3-tp-%d' % i for i in (3, 4, 5, 6)]),
  'tpres':  ('c4-lab-eff', 'tp', '?scene=resistance', 'Two Paths Lab', 'Open the lab',
             'The Two Paths Lab set up to measure effective resistance, with a 10 ohm resistor and a multimeter on the board', ['g1c2l4-tp-%d' % i for i in (7, 8, 9, 10)]),
+ 'pmratings': ('c5-lab-ratings', 'pm', '?part=ratings', 'Plug Meter Lab', 'Open the lab',
+            'The Plug Meter Lab: a kitchen counter with a socket, a plug-in power meter and a shelf of appliances', ['g1c2l5-pm-%d' % i for i in (1, 2, 3, 4)]),
+ 'pmbench': ('c5-lab-bench', 'pm', '?part=bench', 'Plug Meter Lab', 'Open the lab',
+            'The Plug Meter Lab bench: a power supply, a switch, an ammeter, a lamp and a voltmeter, with the circuit diagram', ['g1c2l5-pm-%d' % i for i in (5, 6)]),
  'wf':     ('c4-lab-flat', 'wf', '', 'Wire the Flat', 'Play the game',
             'The Wire the Flat game: a kitchen with a kettle, a rice cooker and a refrigerator, a fuse box and the 230 V supply', ['g1c2l4-wf-%d' % i for i in range(1, 6)]),
 }
-QJ = {q['id']: q for f in ('mb', 'wf', 'tp', 'lo') for q in json.load(open(os.path.join(F, f + '-q.json'), encoding='utf-8'))}
+QJ = {q['id']: q for f in ('mb', 'wf', 'tp', 'lo', 'pm') for q in json.load(open(os.path.join(F, f + '-q.json'), encoding='utf-8'))}
 
 def shot(key):
     im = Image.open(os.path.join(F, 'shot-%s.png' % key)).convert('RGB'); im.thumbnail((1120, 1120))
@@ -45,7 +50,7 @@ SYM = {'fixed': 'The fixed resistor symbol', 'variable': 'The variable resistor 
 def opts(q):
     o = q.get('options') or []
     if q['type'] == 'mcq-symbol': return [SYM.get(x, x) for x in o]
-    return [re.sub(r'^[A-D]\s+', '', x) for x in o]
+    return [x[1] if isinstance(x, (list, tuple)) else re.sub(r'^[A-D]\s+', '', x) for x in o]
 def model(q):
     a = q.get('answer'); o = opts(q)
     if q['type'] == 'mcq-symbol': return SYM.get(a, a)
@@ -68,7 +73,7 @@ def host(key, what):
 
 # outcome letters as used in the lesson scripts
 OBJ = {'c1-lab-current': 'LOc', 'c1-lab-voltage': 'LOc', 'c1-lab-resist': 'LOc', 'c2-lab-lights': 'LOa', 'c2-lab-lights2': 'LOb',
-       'c3-lab-cur': 'LOd', 'c3-lab-volt': 'LOf', 'c4-lab-eff': 'LOh', 'c4-lab-flat': 'LOj'}
+       'c3-lab-cur': 'LOd', 'c3-lab-volt': 'LOf', 'c4-lab-eff': 'LOh', 'c4-lab-flat': 'LOj', 'c5-lab-ratings': 'LOk', 'c5-lab-bench': 'LOl'}
 
 def tasks():
     """The Hub entries for every simulation question, for the lesson scripts (T(**t))."""

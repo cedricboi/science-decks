@@ -1,6 +1,6 @@
 # G1 Chapter 2 Electricity: questions as built
 
-Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). 189 tasks in all. The 28 simulation tasks (Multimeter Bench in Lesson 1, Lights On in Lesson 2, Two Paths Lab in Lessons 3 and 4, Wire the Flat in Lesson 4) are answered inside the simulation and use its own task ids. The questions of the labs that still show Coming soon (Plug Meter Lab, Bill Buster) are listed in their simulation briefs.
+Every Hub task in the six lesson decks as students see it, read from each built deck (11 Dec 2026). 195 tasks in all. The 34 simulation tasks (Multimeter Bench in Lesson 1, Lights On in Lesson 2, Two Paths Lab in Lessons 3 and 4, Wire the Flat in Lesson 4, Plug Meter Lab in Lesson 5) are answered inside the simulation and use its own task ids. The questions of Bill Buster, which still shows Coming soon, are listed in its simulation brief.
 
 ## Lesson 1
 
@@ -162,8 +162,14 @@ Every Hub task in the six lesson decks as students see it, read from each built 
 | c5-ra1 | c5-rate | (k) | An electric kettle has a power rating of 1800 W. State the electrical energy it converts in one second, in joules (J). [1] | 1800 J |
 | c5-ra2 | c5-rate | (k) | A kettle is rated 1800 W, a rice cooker 500 W, a refrigerator 200 W and a microwave oven 800 W. Which appliance converts the least electrical energy in one second? | Refrigerator |
 | c5-ra3 | c5-rate | (k) | A microwave oven has a power rating of 800 W. Explain what this means. [1] | The microwave oven converts 800 J of electrical energy to other forms of energy in one second. |
+| g1c2l5-pm-1 | c5-lab-ratings | (k) | The kettle is plugged into the meter. The meter reads 230 V and 9.00 A. Calculate the power of the kettle, in watts (W). [2] | Power = current × voltage = 9.00 A × 230 V = 2070 W |
+| g1c2l5-pm-2 | c5-lab-ratings | (k) | State the electrical energy converted by the kettle to other forms of energy in one second, in joules (J). [1] | 2070 J. A power of 2070 W means 2070 J of electrical energy is converted to other forms of energy in one second. |
+| g1c2l5-pm-3 | c5-lab-ratings | (k) | The hair dryer made for use in country Z has a voltage rating of 110 V. It is plugged into the 230 V supply. Which statement explains why the fuse in the plug broke the circuit? | The current is too large, because the supply voltage is higher than its voltage rating. |
+| g1c2l5-pm-4 | c5-lab-ratings | (k) | State the device that is needed so that the hair dryer from country Z can be used safely in Singapore. [1] | A step-down transformer (230 V to 110 V). |
 | c5-pi1 | c5-piv | (l) | The current through a lamp is 2 A and the voltage across it is 12 V. Which calculation gives the power of the lamp? | 2 A × 12 V |
 | c5-pi2 | c5-piv | (l) | The current through a lamp is 2 A and the voltage across it is 12 V. Calculate the power of the lamp, in watts (W). [1] | P = IV = 2 × 12 = 24 W |
+| g1c2l5-pm-5 | c5-lab-bench | (l) | The lamp has a current of 1.5 A passing through it and a voltage of 9.0 V across it. Calculate the power of the lamp, in watts (W). [2] | Power = current × voltage = 1.5 A × 9.0 V = 13.5 W |
+| g1c2l5-pm-6 | c5-lab-bench | (l) | The lamp is switched on for 20 s at a power of 13.5 W. Calculate the electrical energy converted by the lamp, in joules (J). [2] | Energy = power × time taken = 13.5 W × 20 s = 270 J |
 | c5-c1a | c5-calc1 | (l) | Which formula is used to calculate the power of a lamp from its current and voltage? | P = IV |
 | c5-c1b | c5-calc1 | (l) | State the current passing through the lamp, in amperes (A). | 0.5 A |
 | c5-c1c | c5-calc1 | (l) | State the voltage across the lamp, in volts (V). | 6 V |
