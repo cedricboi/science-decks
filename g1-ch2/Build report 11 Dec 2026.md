@@ -126,3 +126,14 @@ The simulations' own questions were not played inside the deck. Your simcheck au
 ### The Escape key (for Mr Cedric)
 
 Escape closes a lab only when the deck has the keyboard. Once a student taps or clicks inside a simulation, the keyboard belongs to the simulation, so Escape does nothing there and **Back to the slides** is the way out. On an iPad there is no Escape key, so this only matters on your laptop. The Ch1 and Heat decks work the same way. The tests now press Escape after putting the focus back on the deck, and use Back everywhere else. If you want Escape to work from inside a simulation too, each simulation would need to pass the key to the deck (for example `{type:'close'}` on Escape), which is a change for its builder.
+
+### Checks on the round 3 builds (L2, L3, L4)
+
+| Check | L2 | L3 | L4 |
+|---|---|---|---|
+| checks.js at four sizes, voicecheck, storyfit, photofit, framefit, flicker, present, opens, comics, warp | all pass | all pass | all pass |
+| Lab play-through, Chrome 1280x720 and 1277x633, every wrong option | PLAY OK, 125 states, 2 labs | PLAY OK, 90 states, 2 labs | PLAY OK, 74 states, 2 labs |
+| Lab play-through and walk, WebKit with touch, 1024x768 | PLAY OK, 2 of 2 labs | PLAY OK, 2 of 2 labs | PLAY OK, 2 of 2 labs |
+| Studio test (both saves keep the simulations byte for byte, a lab opens and closes in each saved file) | STUDIO OK | STUDIO OK | STUDIO OK |
+
+Every lab walk passed (16 of 16 across the runs): the right level or scene opens, every task id reaches the Hub record, Back sends {type:'pause'} and the simulation confirms it, the frame is gone, the dots and count are right, the lab reopens fresh and Escape (with the deck focused) closes it. No script errors. L1, L5 and L6 did not change in this round.
