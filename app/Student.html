@@ -2409,6 +2409,24 @@ function BayUI(host) {
   /* The newest carnival and avatar (the Arcade page beside the bay's pictures), over the whole screen. It is given the
      student's points and what they own, and says what changed. It keeps nothing itself. */
   var ARC_URL = BAY_ART.replace(/bay\/$/, 'arcade/index.html'), arc = null;
+  /* Release 53: the server keeps the points, tokens, clothes and prize tickets. The Arcade asks for one thing at a time, in
+     order, and the balance comes back with each answer. What was asked still finishes after the Arcade is closed. */
+  var ARCQ = { p: Promise.resolve(), n: 0 };
+  function arcPost(m) { if (arc && arc.open && arc.f.contentWindow) arc.f.contentWindow.postMessage(m, '*'); }
+  function arcMoney(s) { if (s && D) { D.wallet = { points: s.points, tokens: s.plays }; if (!arc) { drawWallet(); drawMe(); if (BAYUI.isOn()) BAYUI.update(); } } }
+  function arcAsk(op, a) {
+    var st = me && me.st; if (!st) return;
+    ARCQ.n++;
+    ARCQ.p = ARCQ.p.then(function () { return call('s_arc', st, op, a == null ? '' : a); }).then(function (s) {
+      ARCQ.n--; arcMoney(s);
+      arcPost({ arc: 'state', n: arc && arc.n || 0, srv: ARCQ.n ? null : s, bought: s.bought || '' });
+    }, function (e) {
+      ARCQ.n--;
+      if (isSignedOut(e)) { arcClose(); signedOutNow(); return; }
+      arcPost({ arc: 'state', srv: null, err: String(e.message || '').replace(/^[A-Z_]+: /, '') });
+      if (!ARCQ.n && op) arcAsk('', '');      // back to what is really theirs
+    });
+  }
   function arcLoad() { var a = load('lb_arc'); return a && a.who === who() ? a : { who: who(), net: 0 }; }
   function arcPic() { var a = arcLoad(); return a.pic || BAY_ART + 'n_avatar.webp'; }
   function arcClose() { if (!arc) return; arc.box.remove(); arc = null; document.body.style.overflow = ''; drawMe(); baySync(); if (BAYUI.isOn()) BAYUI.update(); }
@@ -2421,12 +2439,28 @@ function BayUI(host) {
     b.firstChild.onclick = arcClose;
     var f = document.createElement('iframe'); f.title = 'Arcade'; f.allow = 'autoplay; fullscreen'; f.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;border:0;visibility:hidden'; f.src = ARC_URL;
     b.appendChild(f); arc = { box: b, f: f, tab: tab === 'market' ? 'midway' : 'avatar' }; document.body.appendChild(b); document.body.style.overflow = 'hidden';
+    var mine = arc, st = me && me.st;
+    arc.got = ARCQ.p.then(function () { return call('s_arc', st, '', ''); });
+    arc.got.then(arcMoney, function (e) {
+      if (arc !== mine) return;
+      arcClose();
+      if (isSignedOut(e)) { signedOutNow(); return; }
+      toast(String(e.message || '').replace(/^[A-Z_]+: /, '') || 'The Arcade did not open. Try again.');
+    });
   }
   window.addEventListener('message', function (e) {
     if (!arc || e.source !== arc.f.contentWindow || !e.data || !e.data.arc) return;
     var m = e.data, a = arcLoad(), pts = Number(wallet().points) || 0;
-    if (m.arc === 'ready') { arc.f.style.visibility = 'visible'; arc.f.contentWindow.postMessage({ arc: 'open', tab: arc.tab, points: Math.max(0, pts + (a.net || 0)), av: a.av || null, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, pic: !!a.pic }, '*'); arc.f.focus(); }
-    else if (m.arc === 'save' && m.av && m.av.o) { a.av = m.av; a.net = (Number(m.av.points) || 0) - pts; store('lb_arc', a); }
+    if (m.arc === 'ready') {
+      var mine = arc;
+      mine.got.then(function (s) {
+        if (arc !== mine) return;
+        mine.open = true; mine.f.style.visibility = 'visible';
+        mine.f.contentWindow.postMessage({ arc: 'open', tab: mine.tab, srv: s, best: a.best || {}, calm: matchMedia('(prefers-reduced-motion: reduce)').matches, pic: !!a.pic }, '*'); mine.f.focus();
+      }, function () { /* said when it was asked */ });
+    }
+    else if (m.arc === 'op' && /^(pay|win|sell|swap|say|buy|wear)$/.test(m.op)) { arc.n = Number(m.n) || 0; arcAsk(m.op, String(m.a || '').slice(0, 600)); }
+    else if (m.arc === 'save' && m.av && m.av.o) { a.best = m.av.best || {}; delete a.av; delete a.net; store('lb_arc', a); }
     else if (m.arc === 'close') { if (/^data:image\/(webp|png);base64,/.test(m.pic || '')) { a.pic = m.pic; store('lb_arc', a); } arcClose(); }
     else if (m.arc === 'homework') { arcClose(); if (BAYUI.isOn()) { BAYUI.home(); BAYUI.go && BAYUI.go('homework'); } }
   });

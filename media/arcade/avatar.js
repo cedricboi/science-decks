@@ -64,15 +64,18 @@ HUB.screens.avatar = api => {
   const list = () => Object.values(IT).filter(i => (SL[tab] || [tab]).includes(i.s)).sort((a, b) => own(b.id) - own(a.id) || D.T[a.t] - D.T[b.t]);
   const cols = () => tab === 'face' ? ['skin', D.COL.skin, 'Skin'] : tab === 'hair' ? ['hair', D.COL.hair, 'Hair colour'] : ['top', 'bottom', 'shoes'].includes(tab) && D.tint(now()[tab] || '') ? [tab, D.COL.kit, 'Colour'] : null;
   function html() {
-    return `<div class="scr avr"><canvas id="gc" aria-label="Your avatar. Drag to turn it round."></canvas><div class="top"><button class="back" data-do="back" aria-label="Back">${BACK}</button><h1>My avatar</h1></div><div class="purse">${coin}<b id="pts">${S.points}</b></div><div class="acts" id="acts"></div><section class="rack" id="rack"></section></div>`;
+    return `<div class="scr avr"><canvas id="gc" aria-label="Your avatar. Drag to turn it round."></canvas><div class="top"><button class="back" data-do="back" aria-label="Back">${BACK}</button><h1>My avatar</h1></div><div class="purse">${coin}<b id="pts">${S.points}</b><img class="cn tk2" src="img/fair/token.webp" alt="free tokens"><b id="tkn">${S.plays}</b></div><div class="acts" id="acts"></div><section class="rack" id="rack"></section></div>`;
   }
   function acts() {
     const e = document.getElementById('acts'); if (!e) return; const i = trying && IT[trying];
 /* new pieces are only ever won, in packs from the carnival's booths */
-    e.innerHTML = i ? `<span class="nm">${i.n}<small style="color:${D.TC[i.t]}">${D.TN[i.t]}</small></span><button class="go" data-do="play:midway">${i.p === 'all' ? 'Win it at the carnival' : `Win it at ${{ street: 'Ring Toss', explore: 'Milk Bottles', legend: 'High Striker', night: 'the Shooting Gallery' }[i.p]}`}</button>` : `<button class="go" data-do="play:midway">Win a pack</button><button class="ql" data-av="mix">Mix it up</button>`;
+    const lk = HUB.look(S), won = lk.pay(); if (won) { api.save(true); }
+    const chip = i ? '' : `<p class="lk"><b>${lk.name}</b><span>${lk.done ? 'Done this week' : `Wear ${lk.need} from this pack, win`}</span>${lk.done ? '' : '<img src="img/fair/token.webp" alt="a free token">'}</p>`;
+    if (won && api.gift) api.gift();
+    e.innerHTML = i ? `<span class="nm">${i.n}<small style="color:${D.TC[i.t]}">${D.TN[i.t]}</small></span><button class="go" data-do="play:midway">${i.p === 'all' ? 'Win it at the carnival' : `Win it at ${{ street: 'Ring Toss', explore: 'Milk Bottles', legend: 'High Striker', night: 'the Shooting Gallery' }[i.p]}`}</button>` : `${chip}<button class="go" data-do="play:midway">Win a pack</button><button class="ql" data-av="mix">Mix it up</button>`;
   }
   function rack() {
-    const e = document.getElementById('rack'); if (!e) return; document.getElementById('pts').textContent = S.points; acts(); const sc = e.querySelector('.tiles'), y = sc && sc.dataset.t === tab ? sc.scrollTop : 0;
+    const e = document.getElementById('rack'); if (!e) return; document.getElementById('pts').textContent = S.points; acts(); document.getElementById('tkn').textContent = S.plays; const sc = e.querySelector('.tiles'), y = sc && sc.dataset.t === tab ? sc.scrollTop : 0;
     const o = now(), k = cols();
     e.innerHTML = `<nav class="rt" aria-label="Clothes">${TABS.map(([k, l]) => `<button data-av="tab:${k}" aria-pressed="${tab === k}">${l}</button>`).join('')}</nav><div class="tiles" data-t="${tab}">${['hat', 'extra', 'pet'].includes(tab) && (SL[tab] || [tab]).some(s => S.o[s]) ? `<button class="tl off" data-av="none"><span class="no"></span><small>Take off</small></button>` : ''}${list().map(i => { const h = own(i.id), w = o[i.s] === i.id; return `<button class="tl ${h ? '' : 'lock'}" data-av="put:${i.id}" aria-pressed="${w}" aria-label="${i.n}${h ? '' : ', not yours yet, try it on'}">${D.thumb(i.id)}<small>${i.n}</small></button>`; }).join('')}</div>${k ? `<div class="sws" role="group" aria-label="${k[2]}">${k[1].map(x => `<button data-av="col:${k[0]}:${x}" aria-label="${k[2]} ${x}" aria-pressed="${(S.o.c || {})[k[0]] === x}" style="--sw:${x}"></button>`).join('')}</div>` : ''}`; const n = e.querySelector('.tiles'); if (n) n.scrollTop = y;
   }
@@ -101,5 +104,12 @@ HUB.screens.avatar = api => {
     cv.onpointerdown = e => { drag = [e.clientX, turn]; try { cv.setPointerCapture(e.pointerId); } catch (x) { } }; cv.onpointermove = e => { if (drag) { turn = drag[1] - (drag[0] - e.clientX) / 26; if (api.calm()) paint(); } }; cv.onpointerup = cv.onpointercancel = () => { if (!drag) return; drag = null; turn = ((turn % 16) + 16) % 16; want = round(turn) % 16; if (want === 0 || want === 14) want = 15; if (abs(want - turn) > 8) turn += want > turn ? 16 : -16; if (api.calm()) { turn = want; paint(); } };
     rack(); size(...api.size()); Promise.all([HUB.sheet('pod'), HUB.sheet('coin'), D.ready(now(), 0)]).then(() => { paint(); requestAnimationFrame(tick); });
   }
-  return { html, after, size, act, stop() { on = false; }, get S() { return S; } };
+  return { html, after, size, act, state() { rack(); }, stop() { on = false; }, get S() { return S; } };
 };
+
+/* the look of the week: one pack is in fashion, Monday to Sunday. Two of its pieces worn together win one free token, once a week */
+HUB.look = (T, now = Date.now()) => {
+  const D = HUB.dress, w = Math.floor((now / 864e5 + 3 + 8 / 24) / 7), k = ['explore', 'legend', 'street', 'night'][w % 4], on = Object.values(T.o).filter(v => typeof v === 'string' && D.IT[v] && (D.IT[v].p === k || D.IT[v].p === 'all') && T.owned[v] > 0).length;
+  return { week: w, pack: k, need: 2, on, name: { explore: 'Sea and sky week', legend: 'Lab and legends week', street: 'Street week', night: 'After dark week' }[k], get done() { return T.look === w; }, pay() { if (T.look === w || on < 2) return false; T.look = w; T.plays++; return true; } };
+};
+HUB.pieces = T => Object.keys(T.owned).filter(i => T.owned[i] > 0 && HUB.dress.IT[i] && HUB.dress.IT[i].t !== 'free').length;

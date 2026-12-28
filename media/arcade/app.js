@@ -6,11 +6,21 @@
   let S = fresh(), told = false, sent = 0;
   /* this page keeps nothing: the Student Hub it opens in gives the points and what the student owns, and is told of each change */
   const up = m => { if (window.parent !== window) window.parent.postMessage(m, '*'); };
+  /* what the hub's server says is true: the balance, the clothes, the tickets and what each booth's next pack holds */
+  const PZ = { lollipop: 'lolly', gummies: 'sweets', stickers: 'sticker', cookie: 'biscuits', chocolate: 'choco', milktea: 'boba', plushie: 'plush' }, art = k => PZ[k] || k;
+  const take = (s, first) => {
+    const A = S.av; A.points = s.points; A.plays = s.plays; A.dry = s.dry; A.look = s.look; A.owned = s.owned || {}; A.next = s.next || {}; A.pend = s.pend || {}; A.stickers = s.stickers || []; if (first && s.o) { A.o = s.o; sentO = JSON.stringify(s.o); }
+    HUB.treats = (s.treats || []).map(t => [t.n, t.k, art(t.art), t.need || 0, t.id, t.left]); const by = {}; (s.treats || []).forEach(t => { by[t.id] = art(t.art); }); A.tickets = (s.tickets || []).map(t => ({ n: t.n, art: by[t.id] || 'sticker', code: t.code, done: t.done }));
+    HUB.stick = s.stick || HUB.stick; HUB.swap = s.swap || HUB.swap; HUB.srv = { open: s.open !== false, note: s.note || '', kept: s.kept || 0, cap: s.cap || 100, board: s.board || (HUB.srv && HUB.srv.board) || null, mates: s.mates || (HUB.srv && HUB.srv.mates) || [] };
+  };
+  let sentO = '', wearT = 0, asked = 0; const op = (o, x) => { if (!HUB.srv) return false; if (o !== 'wear') wearNow(); up({ arc: 'op', n: ++asked, op: o, a: x === undefined ? '' : String(x) }); return true; };
+  /* the outfit goes to the hub a moment after the last change, and at once before anything is spent */
+  const wearNow = () => { clearTimeout(wearT); wearT = 0; const o = JSON.stringify(S.av.o); if (!HUB.srv || o === sentO) return; sentO = o; up({ arc: 'op', n: ++asked, op: 'wear', a: o }); };
   const pose = () => { const D = HUB.dress, o = copy(S.av.o); return D.ready(o, 0).then(() => { const c = document.createElement('canvas'); c.width = 300; c.height = 420; D.stand(c.getContext('2d'), o, 15, 150, 396, 62); return c.toDataURL('image/webp', .86); }).catch(() => ''); };
   /* older saves kept treats money as tokens: turn it back into points. plays = free tokens, one a game */
   if (S.av.plays === undefined) { S.av.points += (S.av.tokens || 0) * 20; delete S.av.tokens; S.av.plays = 3; }
   const token = n => { S.av.plays += n; save(); const e = document.createElement('div'); e.className = 'gift'; e.setAttribute('role', 'status'); e.innerHTML = `<img src="img/fair/token.webp" alt="">You got ${n === 1 ? 'a free token' : n + ' free tokens'}`; stage.querySelectorAll('.gift').forEach(x => x.remove()); stage.append(e); setTimeout(() => e.remove(), 3600); if (live && live.tokens) live.tokens(); };
-  const save = () => { if (!told || sent) return; sent = setTimeout(() => { sent = 0; up({ arc: 'save', av: copy(S.av), calm: S.calm }); }, 60); }, calm = () => calmQ.matches || S.calm, scene = new Bay();
+  const save = again => { if (again) sentO = ''; if (HUB.srv && !wearT && JSON.stringify(S.av.o) !== sentO) wearT = setTimeout(wearNow, again ? 0 : 1500); if (!told || sent) return; sent = setTimeout(() => { sent = 0; up({ arc: 'save', av: copy(S.av), calm: S.calm }); }, 60); }, calm = () => calmQ.matches || S.calm, scene = new Bay();
   let zoom = 1, dpr = 1, ease = 1, clock = 0, last = 0, sig = '', slow = 0, frames = 0, nav = [], tool = '', tabY = -1, live = null;
 
   /* ---- pictures ---- */
@@ -20,7 +30,8 @@
   const top = (h, r = '', sub = '') => `<div class="top"><button class="back" data-do="back" aria-label="Back">${BACK}</button><h1>${esc(h)}</h1>${sub ? `<span class="sub">${esc(sub)}</span>` : ''}<div class="r">${r}</div></div>`;
 
   /* ---- the two places that draw themselves: the dressing room and the carnival ---- */
-  const api = { get S() { return S; }, bar: () => refresh(), esc, img, BACK, calm, dpr: () => dprNow() * Math.max(.7, ease), size: () => [stage.clientWidth, stage.clientHeight], save, sky(c, W, H, d) { clock += calm() ? 0 : .012; scene.t = clock; c.setTransform(d / zoom, 0, 0, d / zoom, 0, 0); scene.bay(c, 0); c.setTransform(d, 0, 0, d, 0, 0); } };
+  const api = { get S() { return S; }, op, gift: () => { const e = document.createElement('div'); e.className = 'gift'; e.setAttribute('role', 'status'); e.innerHTML = '<img src="img/fair/token.webp" alt="">You got a free token'; stage.querySelectorAll('.gift').forEach(x => x.remove()); stage.append(e); setTimeout(() => e.remove(), 3600); }, bar: () => refresh(), esc, img, BACK, calm, dpr: () => dprNow() * Math.max(.7, ease), size: () => [stage.clientWidth, stage.clientHeight], save, sky(c, W, H, d) { clock += calm() ? 0 : .012; scene.t = clock; c.setTransform(d / zoom, 0, 0, d / zoom, 0, 0); scene.bay(c, 0); c.setTransform(d, 0, 0, d, 0, 0); } };
+  const note = t => { const e = document.createElement('div'); e.className = 'gift'; e.setAttribute('role', 'alert'); e.textContent = t; stage.querySelectorAll('.gift').forEach(x => x.remove()); stage.append(e); setTimeout(() => e.remove(), 4200); };
   const leave = () => { if (live) live.stop(); live = null; };
 
   /* ---- the student's work ---- */
@@ -46,7 +57,7 @@
 
   /* ---- opening and closing: straight away, nothing plays ---- */
   function go(to) { nav.push(to); ui.hidden = false; draw(); paint(); }
-  function back() { tool = ''; leave(); nav.pop(); if (!nav.length) { clearTimeout(sent); sent = 0; up({ arc: 'save', av: copy(S.av), calm: S.calm }); const id = JSON.stringify(S.av.o); if (id !== pose.was) return pose().then(p => { pose.was = id; up({ arc: 'close', pic: p }); }); return up({ arc: 'close', pic: '' }); } if (nav.length) draw(); else { ui.hidden = true; ui.innerHTML = ''; } refresh(); }
+  function back() { tool = ''; leave(); nav.pop(); if (!nav.length) { clearTimeout(sent); sent = 0; wearNow(); up({ arc: 'save', av: copy(S.av), calm: S.calm }); const id = JSON.stringify(S.av.o); if (id !== pose.was) return pose().then(p => { pose.was = id; up({ arc: 'close', pic: p }); }); return up({ arc: 'close', pic: '' }); } if (nav.length) draw(); else { ui.hidden = true; ui.innerHTML = ''; } refresh(); }
   function home() { tool = ''; leave(); nav = []; ui.hidden = true; ui.innerHTML = ''; }
   function draw() { leave(); const [id, ...a] = nav[nav.length - 1]; if (HUB.screens[id]) { live = HUB.screens[id](api); ui.classList.toggle('big', !!S.big); ui.innerHTML = live.html(); live.after(ui); return; } ui.classList.toggle('big', !!S.big); ui.innerHTML = SCREENS[id](...a); after(id, a); const f = ui.querySelector('h1'); if (f) { f.tabIndex = -1; f.style.outline = 'none'; f.focus({ preventScroll: true }); } }
   const redraw = () => { if (nav.length && !live) { const y = (ui.querySelector('.desk') || {}).scrollTop || 0; draw(); const D = ui.querySelector('.desk'); if (D) D.scrollTop = y; } };
@@ -213,11 +224,14 @@ if (id === 'sheet') paper(a[0], modeOf(a[0], a[1]));
   }
   const FIRST = ['a_plate', 'a_board', 'a_frond', 'a_cloud0', 'a_cloud1', 'a_cloud2', 'a_plane', 'a_arc'];
   let map = 0; async function begin(m) {
-    if (m.av && m.av.o && m.av.owned) S.av = Object.assign(copy(HUB.dress.START), m.av); if (typeof m.points === 'number') S.av.points = m.points; S.calm = !!m.calm; pose.was = m.pic ? JSON.stringify(S.av.o) : ''; told = true;
+    HUB.srv = null; asked = 0; if (m.srv) { S.av = Object.assign(copy(HUB.dress.START), { best: m.best || {}, tickets: [] }); take(m.srv, true); m.points = undefined; } else if (m.av && m.av.o && m.av.owned) S.av = Object.assign(copy(HUB.dress.START), m.av); if (typeof m.points === 'number') S.av.points = m.points; S.calm = !!m.calm; pose.was = m.pic ? JSON.stringify(S.av.o) : ''; told = true;
     try { await Promise.all((m.tab === 'midway' ? ['a_plate'] : FIRST).map(pic).concat(['HubBay', 'HubBayText'].map(f => document.fonts ? document.fonts.load('40px ' + f).catch(() => 0) : 0))); } catch (e) { $('wait').textContent = 'The pictures did not load. Go back and open it again.'; return; }
     $('wait').hidden = true; document.body.classList.toggle('calm', S.calm); size(); go([m.tab === 'midway' ? 'midway' : 'avatar']); if (!map) { map = 1; new ResizeObserver(size).observe(stage); }
   }
   addEventListener('message', e => { if (e.source === parent && e.data && e.data.arc === 'open') { leave(); nav = []; begin(e.data); } });
+  addEventListener('message', e => {
+    const m = e.data; if (e.source !== parent || !m || m.arc !== 'state' || !HUB.srv) return; if (m.srv && m.n < asked) m.srv = null; if (m.srv) take(m.srv); if (m.err) note(m.err); if (live && live.state) live.state(m);
+  });
   up({ arc: 'ready' });
   requestAnimationFrame(t => { last = t; tick(t); });
   HUB.test = { act, press, tap, get S() { return S; }, scene, get live() { return live; } };

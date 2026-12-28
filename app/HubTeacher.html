@@ -3303,7 +3303,7 @@
   html[data-tb]:not(.tb-words) .adm43-srow .adm43-pill.none { display: none; }
   @media (max-width: 1100px) { html[data-tb] .adm43-si { grid-template-columns: repeat(2, minmax(0, 1fr)); } } @media (max-width: 700px) { html[data-tb] .adm43-si { grid-template-columns: minmax(0, 1fr); } }
   html[data-tb] .tb-cls { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 2px; } html[data-tb]:not(.tb-words) #view-rw .pt43-track, html[data-tb]:not(.tb-words) #view-rw .w43-ph, html[data-tb]:not(.tb-words) #view-rw .pt43-side, html[data-tb]:not(.tb-words) #view-rw .lbp small { display: none; }
-  html[data-tb] #view-rw[data-tbp="Carnival"] .tb-cls, html[data-tb] #view-rw[data-tbp="Prizes to hand out"] .tb-cls, html[data-tb] #view-rw[data-tbp="Prizes"] .tb-cls, html[data-tb] #view-rw[data-tbp="How points are earned"] .tb-cls { display: none; }
+  html[data-tb] #view-rw[data-tbp="Carnival"] .tb-cls, html[data-tb] #view-rw[data-tbp="Prizes to hand out"] .tb-cls, html[data-tb] #view-rw[data-tbp="Prizes"] .tb-cls, html[data-tb] #view-rw[data-tbp="Arcade prizes"] .tb-cls, html[data-tb] #view-rw[data-tbp="How points are earned"] .tb-cls { display: none; }
   html[data-tb]:not(.tb-words) #view-rw .pt43-lbg { grid-template-columns: minmax(0, 1fr); } html[data-tb]:not(.tb-words) #view-rw ol.lb { columns: 2; column-gap: 34px; } html[data-tb] #view-rw ol.lb li { break-inside: avoid; }
   @media (max-width: 760px) { html[data-tb]:not(.tb-words) #view-rw ol.lb { columns: 1; } }
   html[data-tb] #view-tr .follow .fcards, html[data-tb] #view-tr .fgrid { gap: 10px; } html[data-tb]:not(.tb-words) #view-tr .fcard .probs, html[data-tb]:not(.tb-words) #view-tr .fcard .facts, html[data-tb]:not(.tb-words) #view-tr .fcard .fx > .muted, html[data-tb]:not(.tb-words) #view-tr .fcard .fx > small, html[data-tb]:not(.tb-words) #view-tr .fcard .fx > p, html[data-tb]:not(.tb-words) #view-tr .fcard .pcount { display: none; }
@@ -8806,7 +8806,7 @@
   function renderRewards() {
     var r = H.rw, m = r.market, ru = r.rules;
     var waiting = r.orders.filter(function (o) { return !o.done; }), done = r.orders.filter(function (o) { return o.done; });
-    var artOf = {}; r.prizes.forEach(function (p) { artOf[p.name] = p.art; });
+    var artOf = {}; r.prizes.concat(r.arc || []).forEach(function (p) { artOf[p.name] = p.art; });
     var classes = pt43Classes(r), pick = H.rwPick && classes.indexOf(H.rwPick) >= 0 ? H.rwPick : null;
     H.rwCls = pick || H.rwCls;
     var studentsIn = function (c) { return r.students.filter(function (s) { return s.cls === c; }); };
@@ -8897,7 +8897,8 @@
         '<div class="pt43-pzf"><label class="switch"><input type="checkbox" data-pzsale="' + i + '"' + (pz.onSale !== false ? ' checked' : '') + '><span class="track"></span><span>On sale</span></label><span class="nx-grow"></span><button type="button" class="btn ghost small" data-pzedit="' + i + '">Edit</button></div>' +
         '<small class="pt43-sold">' + (pz.onSale === false ? 'Not on sale · ' : '') + (pz.sold ? plural(pz.sold, 'got so far', 'got so far') : 'No one has got it yet') + '</small></div>';
     }).join('') + '<button type="button" class="pt43-pz add" id="rw-addp">' + ICON.plus + '<b>Add a prize</b></button>';
-    h += pt43Sec('prizes', '#FFC86B', 11, PT43_IC.gift, 'Prizes', '', '',
+    if (r.arc) h += pt43Sec('aprizes', '#FFC86B', 12, PT43_IC.gift, r.arcFor === 'on' ? 'Prizes' : 'Arcade prizes', '', '', arcCards(r));
+    if (!r.arc || r.arcFor !== 'on') h += pt43Sec('prizes', '#FFC86B', 11, PT43_IC.gift, 'Prizes', '', '',
       '<p class="pt43-note">Change tokens and how many right on a prize, or tap <b>Edit</b> for its name and picture. The prize with the most tokens is the grand prize.</p><div class="pt43-pzs" id="rw-prizes">' + cards + '</div>');
     // how points are earned (the rules, as before)
     var step = function (k, label, unit, inc) {
@@ -8920,21 +8921,55 @@
   window.addEventListener('pagehide', function () { PENDING.slice().forEach(function (j) { j.go(); }); });
   document.addEventListener('visibilitychange', function () { if (document.hidden) PENDING.slice().forEach(function (j) { j.go(); }); });
   function rwErr(e) { if (!/TEACHER_SIGNED_OUT/.test(e.message)) alertBox('Not saved', msg(e)); }
-  function savePrizes(list, note) {
+  // Release 53: the new Arcade's prizes. They cost points, and "how many" is for each class each term.
+  function arcSave(list) { return tcall('api_t_arcPrizes', list.map(function (p) { return { id: p.id || '', name: p.name, art: p.art, price: p.tokens, stock: p.stock == null ? '' : p.stock, onSale: p.onSale !== false }; })); }
+  function arcMany(p) { return p.stock == null || p.stock === '' ? 'No limit' : p.stock + ' a class'; }
+  var ARC_SAVE = null;
+  function arcSoon() {
+    clearTimeout(ARC_SAVE);
+    ARC_SAVE = setTimeout(function () { arcSave(H.rw.arc).then(function (got) { H.rw.arc = got; toast('Saved'); if (H.view === 'rw') renderRewards(); }).catch(function (e) { rwErr(e); loadRewards(); }); }, 600);
+  }
+  function arcCards(r) {
+    return '<p class="pt43-note">' + (r.arcFor === 'on' ? '' : 'For the new Arcade, <b>TEST class only</b> for now. ') + 'Prizes cost points. Nobody can save more than ' + (r.arcCap || 100) + ' points a week, so 800 points takes 8 good weeks. ' +
+      'Students can get prizes only while the carnival is open.</p><div class="pt43-pzs" id="rw-aprizes">' + r.arc.map(function (pz, i) {
+      return '<div class="pt43-pz' + (pz.onSale === false ? ' off' : '') + '"><div class="pt43-pzh">' + prizePic(pz.art) + '<b>' + esc(pz.name) + '</b></div>' +
+        '<div class="pt43-st"><span>Points</span><span class="sp"><button type="button" class="spb" data-apz="' + i + '|tokens|-50" aria-label="50 points less">−</button><output>' + pz.tokens + '</output><button type="button" class="spb" data-apz="' + i + '|tokens|50" aria-label="50 points more">+</button></span></div>' +
+        '<div class="pt43-st"><span>Each term</span><span class="sp"><button type="button" class="spb" data-apz="' + i + '|stock|-1" aria-label="One fewer for each class">−</button><output>' + arcMany(pz) + '</output><button type="button" class="spb" data-apz="' + i + '|stock|1" aria-label="One more for each class">+</button></span></div>' +
+        '<div class="pt43-pzf"><label class="switch"><input type="checkbox" data-apzsale="' + i + '"' + (pz.onSale !== false ? ' checked' : '') + '><span class="track"></span><span>On sale</span></label><span class="nx-grow"></span><button type="button" class="btn ghost small" data-apzedit="' + i + '">Edit</button></div>' +
+        '<small class="pt43-sold">' + (pz.onSale === false ? 'Not on sale · ' : '') + (pz.sold ? pz.sold + ' got so far' : 'No one has got it yet') + '</small></div>';
+    }).join('') + '<button type="button" class="pt43-pz add" id="rw-addap">' + ICON.plus + '<b>Add a prize</b></button></div>';
+  }
+  function arcBind(v) {
+    if (!$('rw-addap')) return;
+    $('rw-addap').onclick = function () { prizeBox(null, 1); };
+    [].forEach.call(v.querySelectorAll('[data-apzedit]'), function (b) { b.onclick = function () { prizeBox(Number(b.getAttribute('data-apzedit')), 1); }; });
+    [].forEach.call(v.querySelectorAll('[data-apzsale]'), function (c) { c.onchange = function () { H.rw.arc[Number(c.getAttribute('data-apzsale'))].onSale = c.checked; renderRewards(); arcSoon(); }; });
+    [].forEach.call(v.querySelectorAll('[data-apz]'), function (b) {
+      b.onclick = function () {
+        var k = b.getAttribute('data-apz'), x = k.split('|'), pz = H.rw.arc[Number(x[0])], d = Number(x[2]);
+        if (x[1] === 'tokens') pz.tokens = Math.max(5, (pz.tokens <= 50 && d > 0 ? 0 : pz.tokens) + d);
+        else pz.stock = pz.stock == null ? (d > 0 ? 1 : 0) : Math.max(0, pz.stock + d);     // the edit box sets it back to No limit
+        renderRewards(); arcSoon();
+        var again = $('view-rw').querySelector('[data-apz="' + k + '"]'); if (again) again.focus();
+      };
+    });
+  }
+  function savePrizes(list, note, A) {
     busy('Saving the carnival...');
+    if (A) return arcSave(list).then(function () { closeModal(); toast(note || 'Prizes saved'); return loadRewards(); }).catch(rwErr);
     return tcall('api_t_rwPrizes', list.map(function (p) { return { id: p.id || '', name: p.name, art: p.art, tokens: p.tokens, stock: p.stock == null ? '' : p.stock, onSale: p.onSale !== false }; }))
       .then(function () { closeModal(); toast(note || 'Prizes saved'); return loadRewards(); }).catch(rwErr);
   }
   // One prize, with its picture, price and how many there are.
-  function prizeBox(i) {
-    var list = H.rw.prizes, isNew = i == null, pz = isNew ? { name: '', art: 'mystery', tokens: 2, stock: null, onSale: true } : list[i];
+  function prizeBox(i, A) {
+    var list = A ? H.rw.arc : H.rw.prizes, isNew = i == null, pz = isNew ? { name: '', art: 'mystery', tokens: A ? 300 : 2, stock: null, onSale: true } : list[i];
     var arts = Object.keys(PRIZE_ARTS);
     modal('<h2>' + (isNew ? 'Add a prize' : esc(pz.name)) + '</h2>' +
       '<div class="field"><label for="pz-name">Name</label><input type="text" id="pz-name" maxlength="40" value="' + esc(pz.name) + '" placeholder="Chupa Chups"></div>' +
       '<div class="field"><label>Picture</label><div class="artpick" role="radiogroup" aria-label="Picture">' + arts.map(function (a) {
         return '<button type="button" role="radio" data-art="' + a + '" aria-checked="' + (a === pz.art) + '" title="' + esc(PRIZE_ARTS[a]) + '">' + prizePic(a) + '<span>' + esc(PRIZE_ARTS[a]) + '</span></button>'; }).join('') + '</div></div>' +
-      '<div class="two"><div class="field"><label for="pz-tok">Tokens</label><div class="sp"><button type="button" class="spb" data-pz="-1" aria-label="Less">−</button><input type="number" id="pz-tok" min="1" value="' + esc(pz.tokens) + '"><button type="button" class="spb" data-pz="1" aria-label="More">+</button></div></div>' +
-      '<div class="field"><label for="pz-stock">How many (blank for no limit)</label><input type="number" id="pz-stock" min="0" value="' + (pz.stock == null ? '' : esc(pz.stock)) + '" placeholder="No limit"></div></div>' +
+      '<div class="two"><div class="field"><label for="pz-tok">' + (A ? 'Points' : 'Tokens') + '</label><div class="sp"><button type="button" class="spb" data-pz="' + (A ? -50 : -1) + '" aria-label="Less">−</button><input type="number" id="pz-tok" min="1" value="' + esc(pz.tokens) + '"><button type="button" class="spb" data-pz="' + (A ? 50 : 1) + '" aria-label="More">+</button></div></div>' +
+      '<div class="field"><label for="pz-stock">' + (A ? 'How many for each class each term (blank for no limit)' : 'How many (blank for no limit)') + '</label><input type="number" id="pz-stock" min="0" value="' + (pz.stock == null ? '' : esc(pz.stock)) + '" placeholder="No limit"></div></div>' +
       '<label class="switch" style="margin-top:6px"><input type="checkbox" id="pz-sale"' + (pz.onSale !== false ? ' checked' : '') + '><span class="track"></span><span>On sale</span></label>' +
       (pz.sold ? '<p class="muted small" style="margin-top:10px">' + plural(pz.sold, 'student has', 'students have') + ' got this prize.</p>' : '') +
       '<div class="foot">' + (isNew ? '' : '<button class="btn quiet" id="pz-del">Remove</button><span class="spacer"></span>') + '<button class="btn ghost" id="pz-x">Cancel</button><button class="btn" id="pz-go">' + (isNew ? 'Add' : 'Save') + '</button></div>', 'wide');
@@ -8943,13 +8978,13 @@
       Array.prototype.forEach.call(document.querySelectorAll('#modal [data-art]'), function (x) { x.setAttribute('aria-checked', String(x === b)); }); }; });
     Array.prototype.forEach.call(document.querySelectorAll('#modal [data-pz]'), function (b) { b.onclick = function () { var v = Math.max(1, (Number($('pz-tok').value) || 1) + Number(b.getAttribute('data-pz'))); $('pz-tok').value = v; }; });
     $('pz-x').onclick = closeModal;
-    if ($('pz-del')) $('pz-del').onclick = function () { var l = list.slice(); l.splice(i, 1); savePrizes(l, pz.name + ' removed'); };
+    if ($('pz-del')) $('pz-del').onclick = function () { var l = list.slice(); l.splice(i, 1); savePrizes(l, pz.name + ' removed', A); };
     $('pz-go').onclick = function () {
       var name = $('pz-name').value.trim(); if (!name) { $('pz-name').focus(); return; }
       var st = $('pz-stock').value.trim();
       var one = { id: pz.id || '', name: name, art: pick, tokens: Math.max(1, Math.round(Number($('pz-tok').value) || 1)), stock: st === '' ? null : Math.max(0, Math.round(Number(st) || 0)), onSale: $('pz-sale').checked };
       var l = list.slice(); if (isNew) l.push(one); else l[i] = one;
-      savePrizes(l, isNew ? name + ' added' : name + ' saved');
+      savePrizes(l, isNew ? name + ' added' : name + ' saved', A);
     };
   }
   // Give or take points: quick bonuses, or any number with a note.
@@ -9172,7 +9207,8 @@
     if ($('rw-clearat')) $('rw-clearat').onclick = function () { tcall('api_t_rwMarket', { opensAt: '' }).then(function () { toast('Countdown stopped'); return loadRewards(); }).catch(rwErr); };
     Array.prototype.forEach.call(v.querySelectorAll('[data-goal]'), function (b) { b.onclick = function () { goalBox(b.getAttribute('data-goal')); }; });
     $('rw-preview').onclick = studentPreview;
-    $('rw-addp').onclick = function () { prizeBox(null); };
+    arcBind(v);
+    if ($('rw-addp')) $('rw-addp').onclick = function () { prizeBox(null); };
     Array.prototype.forEach.call(v.querySelectorAll('[data-pzedit]'), function (b) { b.onclick = function () { prizeBox(Number(b.getAttribute('data-pzedit'))); }; });
     Array.prototype.forEach.call(v.querySelectorAll('[data-pzs]'), function (b) {
       b.onclick = function () {
@@ -14671,8 +14707,8 @@ function TBayUI(host) {
 
   /* The pages behind the bay: one part of a page at a time, picked from pictures in the bar, with short words on the
      buttons. The page itself is drawn by the same code as before; this only shows, hides and shortens (the ? shows it all). */
-  var TBT = { at: {}, key: '', busy: 0, ic: { 'Class list': 'list', 'Sign-in': 'key', 'You': 'user', 'Choose a class': 'all', 'Leaderboard': 'cup', 'Class goal': 'flag', 'Carnival': 'tent', 'Prizes to hand out': 'give', 'Prizes': 'tag', 'How points are earned': 'rule', 'Homework': 'sheet', 'New Student Hub': 'user', 'Marking with Claude': 'spark', 'Your phone and laptop': 'phone', 'Sheets and setup': 'chart', 'Look and shortcuts': 'eye', 'Follow up': 'bell', 'Everyone': 'all', 'Overview': 'chart' },
-    say: { 'Class list': 'Paste a list', 'Sign-in': 'Passwords', 'Choose a class': 'Class', 'Prizes to hand out': 'Hand out', 'How points are earned': 'Rules', 'New Student Hub': 'Students', 'Marking with Claude': 'Marking', 'Your phone and laptop': 'Phone', 'Sheets and setup': 'Setup', 'Look and shortcuts': 'Look' },
+  var TBT = { at: {}, key: '', busy: 0, ic: { 'Class list': 'list', 'Sign-in': 'key', 'You': 'user', 'Choose a class': 'all', 'Leaderboard': 'cup', 'Class goal': 'flag', 'Carnival': 'tent', 'Prizes to hand out': 'give', 'Prizes': 'tag', 'Arcade prizes': 'star', 'How points are earned': 'rule', 'Homework': 'sheet', 'New Student Hub': 'user', 'Marking with Claude': 'spark', 'Your phone and laptop': 'phone', 'Sheets and setup': 'chart', 'Look and shortcuts': 'eye', 'Follow up': 'bell', 'Everyone': 'all', 'Overview': 'chart' },
+    say: { 'Class list': 'Paste a list', 'Sign-in': 'Passwords', 'Choose a class': 'Class', 'Prizes to hand out': 'Hand out', 'Arcade prizes': 'Arcade', 'How points are earned': 'Rules', 'New Student Hub': 'Students', 'Marking with Claude': 'Marking', 'Your phone and laptop': 'Phone', 'Sheets and setup': 'Setup', 'Look and shortcuts': 'Look' },
     short: [[/^Temporary passwords for the (\d+) not set up$/, 'Passwords for $1', 'key'], [/^Temporary password$/, 'Password', 'key'], [/^Print sign-in slips$/, 'Print slips', 'print'], [/^Print$/, 'Print', 'print'], [/^Open the Students tab$/, 'Open the sheet', 'open'], [/^Open the folder$/, 'Folder', 'open'], [/^Change username or password$/, 'Change', 'pen'], [/^Change the PIN$/, 'Change', 'pen'], [/^Change$/, 'Change', 'pen'], [/^Edit$/, 'Edit', 'pen'], [/^Check the list$/, 'Check', 'tick'], [/^Choose a file$/, 'File', 'up'], [/^Add one student$/, 'Add', 'plus'],  [/^Sign out$/, 'Sign out', 'away'],
       [/^Message parent$/, 'Message', 'msg'], [/^Parent messaged( today)?$/, 'Messaged', 'tick'], [/^Seen today$/, 'Seen', 'eye'], [/^Update Sheet now$/, 'Update', 'ret'], [/^See it as a student$/, 'Student view', 'eye'], [/^Rewards log$/, 'Log', 'list'], [/^Save the rules$/, 'Save', 'save'], [/^Save$/, 'Save', 'save'], [/^Start the countdown$/, 'Start', 'out'], [/^Copy the students' link$/, 'Copy the link', 'link'], [/^Class lists$/, 'Class lists', 'list'], [/^Check again$/, 'Check', 'ret'], [/^Give whole chapter to (.+)$/, 'Give all to $1', 'give'], [/^Pair a phone$/, 'Pair', 'phone'], [/^Projector screen$/, 'Projector', 'open'], [/^Set up$/, 'Set up', 'pen'],
       [/^Make the one sheet$/, 'Make one sheet', 'chart'], [/^Keyboard shortcuts$/, 'Shortcuts', 'list'], [/^What's new$/, "What's new", 'spark'], [/^Open Admin$/, 'Classes', 'list'], [/^Student page$/, 'Student page', 'user'], [/^Class site$/, 'Class site', 'open'], [/^Reset password$/, 'Password', 'key'], [/^Sign out this iPad$/, 'Sign out iPad', 'away'], [/^Lessons and slides$/, 'Lessons', 'chart'], [/^\+ Points$/, 'Points', 'plus'], [/^Upload$/, 'Upload', 'up'], [/^View$/, 'View', 'open']] };

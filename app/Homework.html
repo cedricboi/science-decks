@@ -2733,7 +2733,7 @@
     var sum = S.sum || {}, r = S.rules, p = Number(sum.points) || 0, t = Number(sum.tokens) || 0, h = '';
     h += '<section class="r38-ar" aria-label="Your points and tokens"><div class="r38-ava" aria-hidden="true">' + (S.ava ? '<img alt="" src="' + esc(S.ava) + '">' : '<span>' + esc(S.avaIni || '') + '</span>') + '</div><div><div class="wal"><div><span class="n pt">' + p.toLocaleString('en-GB') + '</span><span class="u">' + (p === 1 ? 'point' : 'points') + '</span></div>' +
       '<div><span class="n tk">' + t + '</span><span class="u">' + (t === 1 ? 'token' : 'tokens') + '</span></div></div>' +
-      '<p class="note">' + (r ? esc(String(r.perToken)) + ' points make 1 token. Change them at the carnival, and spend tokens on real prizes.' : 'Points come from your worksheets, puzzles and quests.') + '</p></div>';
+      '<p class="note">' + (sum.arc ? 'Points buy prizes, up to ' + esc(String(sum.arc.cap)) + ' a week. Each worksheet on time gives a token, and tokens win clothes for your avatar.' : r ? esc(String(r.perToken)) + ' points make 1 token. Change them at the carnival, and spend tokens on real prizes.' : 'Points come from your worksheets, puzzles and quests.') + '</p></div>';
     if (r) {
       h += '<div class="r38-earn"><h3>How you earn</h3><ul>' +
         '<li><span>Hand it in on time</span><b>+' + esc(String(r.onTime)) + '</b></li>' +
@@ -2749,6 +2749,7 @@
     var m = (S.sum && S.sum.market) || {}, icon = '<span class="mi" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v7h14v-7"/><path d="M10 20v-4h4v4"/></svg></span>';
     var go = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     var t = Number((S.sum && S.sum.tokens) || 0);
+    if (S.sum && S.sum.arc) return '<div class="r38-mk">' + icon + '<span class="mt"><b>Carnival</b><small>You have ' + t + (t === 1 ? ' token' : ' tokens') + ' to win clothes with.' + (m.open ? ' The prize stall is open.' : '') + '</small></span><button class="mg" id="r38-mk-go" data-tab="market" type="button">Go in' + go + '</button></div>';
     if (m.open) return '<div class="r38-mk">' + icon + '<span class="mt"><b>Carnival</b><small>The stalls are open. Spend your ' + t + (t === 1 ? ' token' : ' tokens') + ' on prizes, and dress your avatar.</small></span><button class="mg" id="r38-mk-go" data-tab="market" type="button">Go in' + go + '</button></div>';
     var when = m.opensAt && m.opensAt > Date.now() ? new Date(m.opensAt).toLocaleString('en-GB', { weekday: 'long', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true }) : '';
     return '<div class="r38-mk">' + icon + '<span class="mt"><b>Carnival</b><small>' + (when ? 'The stalls open ' + esc(when) + '.' : 'The stalls are closed for now.') + ' You can still dress your avatar.</small>' +

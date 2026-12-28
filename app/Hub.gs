@@ -3523,6 +3523,7 @@ function rwSubEvents_(a, sub, rules) {
 
 // Everything that happened to one student's points and tokens, oldest first, with the balance.
 function rwLedger_(s, assigns, subs, log, rules, items) {
+  if (arcFor_(s.cls)) return arcLedger_(s, assigns, subs, log, rules);
   var ev = [];
   assigns.forEach(function (a) {
     if (!a.fileId || !canSee_(a, s)) return;
@@ -3537,6 +3538,7 @@ function rwLedger_(s, assigns, subs, log, rules, items) {
   var onTimes = ev.filter(function (e) { return e.onTime; }).map(function (e) { return e.t; });
   log.forEach(function (e) {
     if (e.cls !== s.cls || hubNormName_(e.name) !== hubNormName_(s.name)) return;
+    if (e.what === 'Game' || e.what === 'Look' || e.what === 'Swap' || e.what === 'Say') return;   // the new Arcade's own rows
     if (e.what === 'Daily') {
       var d = e.item.split(':'), right = e.note === 'right';
       daily.push({ key: d[0], day: d[1], choice: d[2] || '', right: right });
@@ -3639,14 +3641,14 @@ function api_rw_summary(token) {
   return { points: L.points, tokens: L.tokens, outfit: av ? av.outfit : null, from: rules.from || '', stickers: L.stickers,
     theme: av && av.theme ? av.theme : 'sky', themes: rwThemes_(rules, L), quests: rwQuestsNow_(L, rules),
     goal: rwGoalFor_(s.cls, function () { return { assigns: assigns, subs: subs, log: log, rules: rules, items: items }; }),
-    market: { open: m.open, opensAt: m.opensAt },
+    market: { open: m.open, opensAt: m.opensAt }, arc: arcFor_(s.cls) ? { cap: ARC.cap, swap: ARC.swap } : undefined,
     stats: { earned: L.earned, items: L.owned.length, stickers: L.stickers.length, quests: L.quests,
       dailyRight: L.rights.length, dailyStreak: rwDailyStreak_(L.qDays, new Date()), onTime: L.onTimes.length } };
 }
 
 function api_rw_buy(token, id) {
   needUnfrozen_();
-  var s = funGuard_(who_(token));
+  var s = arcOld_(funGuard_(who_(token)));
   var lock = hubLock_();
   lock.waitLock(30000);
   try {
@@ -3664,7 +3666,7 @@ function api_rw_buy(token, id) {
 // Opens one pack: takes the points and gives 3 pieces. The server chooses the pieces.
 function api_rw_pack(token, packId) {
   needUnfrozen_();
-  var s = funGuard_(who_(token)), cards;
+  var s = arcOld_(funGuard_(who_(token))), cards;
   var lock = hubLock_();
   lock.waitLock(30000);
   try {
@@ -3683,7 +3685,7 @@ function api_rw_pack(token, packId) {
 // The student always keeps one of every piece.
 function api_rw_sell(token, json) {
   needUnfrozen_();
-  var s = funGuard_(who_(token)), ids = parseJson_(String(json || '')) || [];
+  var s = arcOld_(funGuard_(who_(token))), ids = parseJson_(String(json || '')) || [];
   if (!ids.length || ids.length > 500) throw new Error('Choose which spare pieces to sell.');
   var lock = hubLock_();
   lock.waitLock(30000);
@@ -3706,7 +3708,7 @@ function api_rw_sell(token, json) {
 
 function api_rw_exchange(token, n) {
   needUnfrozen_();
-  var s = funGuard_(who_(token));
+  var s = arcOld_(funGuard_(who_(token)));
   n = Math.round(Number(n) || 0);
   if (n < 1 || n > 1000) throw new Error('Choose how many tokens.');
   var lock = hubLock_();
@@ -3722,7 +3724,7 @@ function api_rw_exchange(token, n) {
 // Buys a sticker with tokens. Stickers are shown at the carnival, so they cost tokens, not points.
 function api_rw_sticker(token, id) {
   needUnfrozen_();
-  var s = funGuard_(who_(token)), x = null;
+  var s = arcOld_(funGuard_(who_(token))), x = null;
   RW_STICKERS.forEach(function (r) { if (r[0] === id) x = r; });
   if (!x) throw new Error('That sticker is not on sale.');
   var lock = hubLock_();
@@ -3787,7 +3789,7 @@ function api_rw_market(token) {
 
 function api_rw_order(token, prizeId) {
   needUnfrozen_();
-  var s = funGuard_(who_(token)), code = '', prize = null;
+  var s = arcOld_(funGuard_(who_(token))), code = '', prize = null;
   var lock = hubLock_();
   lock.waitLock(30000);
   try {
@@ -3877,7 +3879,7 @@ function api_t_rewards(token) {
   var m = rwMarketState_();
   var byWeek = {};
   Object.keys(weeks).forEach(function (c) { byWeek[c] = Object.keys(weeks[c]).sort().map(function (w) { return weeks[c][w]; }); });
-  return { rules: rules, market: m, prizes: rwPrizes_(log), arts: RW_ARTS, students: students, orders: orders,
+  return { rules: rules, market: m, prizes: rwPrizes_(log), arc: arcPrizes_(log), arcFor: bayFlag_(), arcCap: ARC.cap, arts: RW_ARTS, students: students, orders: orders,
     classes: Object.keys(studentsByClass_()).sort(), sheet: hubSheet_(TABS.students.name).getParent().getUrl(),
     weeks: byWeek, stickers: stickers, bonus: rwBonus_(),
     goals: Object.keys(goals).sort().map(function (c) { var g = goals[c]; return { cls: c, text: g.text, target: g.target, have: goalHave[c] || 0, since: Utilities.formatDate(new Date(g.from), TZ, 'd MMM') }; }),
@@ -4174,6 +4176,7 @@ function rwQuestList_(rules) {
   ].filter(function (q) { return q.points > 0; });
 }
 function rwQuestsNow_(L, rules) {
+  if (L.arc) return L.arc.quests;
   var now = new Date(), w = weekOf_(now), end = new Date(Utilities.parseDate(w, TZ, 'yyyy-MM-dd').getTime() + 7 * 86400000);
   return rwQuestList_(rules).map(function (q) {
     var have = (q.id === 'onTime' ? L.onTimes : L.rights).filter(function (t) { return weekOf_(t) === w; }).length;
@@ -5312,7 +5315,7 @@ function s_home(st, have) {
   try { hubUrl = getSetting_('Worksheet Hub link') || selfUrl_(); } catch (e) { hubUrl = ''; }
   var out = { ok: true, hub: hubUrl, me: { cls: who.cls, name: name, first: String(name).split(' ')[0] },
     now: { lesson: run ? { deckId: run.id, title: run.title, url: run.url, at: run.at } : null, ask: run ? ask : null, quick: quick, before: before },
-    eyes: !!sgGet_(cls).eyes, wallet: me ? { points: me.points, tokens: me.tokens } : { points: 0, tokens: 0 }, fun: fun,
+    eyes: !!sgGet_(cls).eyes, wallet: arcWallet_(s, me, cm.at), fun: fun,
     binder: { chapters: chapters, loose: loose }, back: back, puzzle: null, remind: [], bay: bayFor_(who.cls), look: lookFor_(cls), taught: taughtLast_(cls), front: front, helper: atHelpHome_(who) };
   out.poll = run || out.eyes ? 5000 : (before || CacheService.getScriptCache().get('rmh_' + normClass_(cls)) ? 10000 : 60000);
   var v = hash_(JSON.stringify(out));
@@ -6327,3 +6330,320 @@ function apiStSee(code) {
   var a = acctGet_(acctId_(s.cls, s.name)), st = stIssue_({ cls: s.cls, name: s.name }, a ? a.v || 0 : '-');
   return { cls: s.cls, name: s.name, st: st, own: p.own || '' };
 }
+
+/* ------------------------------------------------------------------ */
+/* Release 53: the new Arcade on real points                           */
+/* ------------------------------------------------------------------ */
+// Two kinds of money. Points buy real prizes and are slow to save: no week gives more than ARC.cap. Tokens only win
+// clothes and are easy to get: one for each worksheet on time, and whatever a week earns over the cap turns into more.
+// It is on for the classes that have the new Student Hub (Settings > New Student Hub). The others keep the old carnival.
+// Every spend is a row in the Rewards log, and the server picks the clothes, so nothing can be made up on an iPad.
+var ARC = { cap: 100, allIn: 40, quizGoal: 3, quiz: 10, swap: 25, start: 3, big: 600, need: 20, from: '2027-01-01' };
+// What each booth's packs hold: booth -> pack.
+var ARC_BOOTH = { striker: 'legend', ring: 'street', bottle: 'explore', duck: 'night' };
+var ARC_ODDS = [{ common: 7000, rare: 2300, epic: 600, legendary: 85, mythic: 15 }, { rare: 7600, epic: 1900, legendary: 410, mythic: 90 }];
+// Which pack is in fashion each week, in turn.
+var ARC_LOOKS = ['explore', 'legend', 'street', 'night'];
+// Things to say over an avatar's head: [the words, points].
+var ARC_STICK = [['Nice!', 20], ['Wow', 20], ['Shiok!', 20], ['Hello', 20], ['So close', 20], ['GG', 40], ['Let\u2019s go', 40], ['Alamak', 40], ['Again!', 40], ['Champion', 60]];
+// The clothes: id|name|rarity|pack. Made from the Arcade's own list when the hub is built.
+var ARC_ITEMS = 'skin||free|;face_smile|Smile|free|;face_grin|Grin|free|;face_cool|Cool|free|;face_determined|Focused|free|;face_wink|Wink|free|;face_sleepy|Sleepy|free|;hair_short|Short|free|;hair_swoop|Swoop|free|;hair_buzz|Buzz|free|;hair_spiky|Spiky|free|;hair_bob|Bob|free|;hair_long|Long|free|;hair_ponytail|Ponytail|free|;hair_buns|Buns|free|;hair_afro|Afro|free|;top_tee|Tee|free|;bottom_joggers|Joggers|free|;shoes_trainers|Trainers|free|;top_hoodie|Hoodie|common|street;bottom_jeans|Jeans|common|street;bottom_cargo|Cargos|common|street;shoes_boots|Boots|common|street;hat_cap|Cap|common|street;hat_bucket|Bucket hat|common|street;hat_beanie|Beanie|common|street;eyes_round|Round glasses|common|street;eyes_shades|Shades|common|street;back_pack|Backpack|common|street;hand_boba|Bubble tea|common|street;top_varsity|Varsity jacket|rare|street;top_puffer|Puffer jacket|rare|street;shoes_hightop|High-tops|rare|street;hat_phones|Headphones|rare|street;back_guitar|Guitar|epic|street;eyes_goggles|Lab goggles|common|legend;top_labcoat|Lab coat|rare|legend;hat_grad|Grad cap|rare|legend;hand_flask|Bubbling flask|epic|legend;bottom_knight|Knight greaves|common|legend;shoes_knight|Steel boots|common|legend;hand_shield|Star shield|rare|legend;back_cape|Red cape|rare|legend;hat_knight|Knight helmet|epic|legend;top_knight|Knight armour|legendary|legend;shoes_diver|Lead boots|common|explore;bottom_diver|Diving trousers|common|explore;top_diver|Diving suit|rare|explore;back_tanks|Air tanks|rare|explore;hat_pilot|Pilot goggles|rare|explore;shoes_astro|Moon boots|common|explore;bottom_astro|Space trousers|rare|explore;top_pilot|Pilot jacket|epic|explore;hat_diver|Brass helmet|epic|explore;top_astro|Space suit|epic|explore;hat_astro|Space helmet|legendary|explore;back_jet|Jetpack|legendary|explore;hat_nova|Supernova crown|mythic|all;top_nova|Supernova armour|mythic|all;bottom_nova|Supernova greaves|mythic|all;shoes_nova|Comet boots|mythic|all;back_nova|Nebula wings|mythic|all;top_jersey|Football jersey|common|street;top_denim|Denim jacket|common|street;top_flannel|Checked shirt|common|street;top_batik|Batik shirt|rare|street;top_galaxy|Galaxy hoodie|legendary|street;bottom_shorts|Shorts|common|street;bottom_track|Track pants|common|street;shoes_slides|Slides|common|street;shoes_skate|Skate shoes|common|street;shoes_gold|Gold trainers|legendary|street;hat_back|Snapback|rare|street;hat_durian|Durian helmet|epic|street;eyes_aviator|Aviators|common|street;back_board|Skateboard|rare|street;hand_kopi|Iced kopi|common|street;hand_ball|Basketball|rare|street;pet_cat|Cat|rare|street;pet_dog|Puppy|epic|street;hat_explorer|Explorer hat|common|explore;top_vest|Field vest|common|explore;bottom_trek|Hiking trousers|common|explore;shoes_trek|Hiking boots|common|explore;hand_spyglass|Spyglass|common|explore;eyes_snorkel|Snorkel mask|rare|explore;hat_captain|Captain’s cap|rare|explore;back_surf|Surfboard|rare|explore;hat_pirate|Pirate hat|rare|explore;top_captain|Captain’s coat|epic|explore;back_glider|Glider wings|epic|explore;pet_penguin|Penguin|rare|explore;pet_turtle|Turtle|rare|explore;pet_otter|Otter|epic|explore;pet_axolotl|Axolotl|epic|explore;pet_jelly|Sky jellyfish|legendary|explore;bottom_ninja|Ninja trousers|common|legend;shoes_ninja|Ninja shoes|common|legend;hand_magnet|Magnet|common|legend;top_ninja|Ninja jacket|rare|legend;hat_ninja|Ninja hood|rare|legend;back_scroll|Great scroll|rare|legend;hat_wizard|Wizard hat|rare|legend;hat_viking|Viking helmet|rare|legend;hand_atom|Pocket atom|rare|legend;pet_owl|Owl|rare|legend;top_wizard|Wizard robe|epic|legend;hand_wand|Star wand|epic|legend;pet_robot|Robot|epic|legend;back_dragon|Dragon wings|legendary|legend;pet_dragon|Baby dragon|legendary|legend;bottom_suit|Suit trousers|common|night;shoes_smart|Smart shoes|common|night;bottom_racer|Racing trousers|common|night;shoes_racer|Racing boots|common|night;eyes_mask|Party mask|common|night;hand_glow|Glow sticks|common|night;hand_lantern|Paper lantern|common|night;top_tux|Dinner jacket|rare|night;hat_top|Top hat|rare|night;top_neon|Neon jacket|rare|night;bottom_neon|Neon joggers|rare|night;eyes_led|LED shades|rare|night;hand_mic|Microphone|rare|night;pet_fox|Fox|rare|night;top_racer|Racing suit|epic|night;hat_racer|Racing helmet|epic|night;top_ringmaster|Ringmaster coat|epic|night;shoes_light|Light-up trainers|epic|night;back_boom|Boombox|epic|night;pet_drone|Drone|epic|night;pet_moon|Little moon|epic|night;hat_halo|Halo|legendary|night;back_phoenix|Phoenix wings|legendary|night;hat_eclipse|Eclipse crown|mythic|all;top_eclipse|Eclipse armour|mythic|all;bottom_eclipse|Eclipse greaves|mythic|all;shoes_eclipse|Eclipse boots|mythic|all;back_eclipse|Eclipse ring|mythic|all;pet_whale|Star whale|mythic|all';
+var ARC_FREE = { face: 'face_smile', hair: 'hair_swoop', top: 'top_tee', bottom: 'bottom_joggers', shoes: 'shoes_trainers', c: { skin: '#F0B78C', hair: '#3A241A', top: '#FF5A3C', bottom: '#33415C', shoes: '#FFFFFF' } };
+RW_TABS.aprizes = { name: 'Arcade prizes', headers: ['ID', 'Prize', 'Picture', 'Points', 'How many for each class each term (blank = no limit)', 'On sale'] };
+RW_TABS.avatars.headers.push('Arcade look');
+var ARC_PRIZES = [['A1', 'Lollipop', 'lollipop', 300, ''], ['A2', 'Sweets', 'gummies', 300, ''], ['A3', 'Stickers', 'stickers', 300, ''], ['A4', 'Eraser', 'eraser', 300, ''],
+  ['A5', 'Biscuits', 'cookie', 400, ''], ['A6', 'Popcorn', 'popcorn', 400, ''], ['A7', 'Chocolate', 'chocolate', 400, ''], ['A8', 'Chagee', 'milktea', 800, 2]];
+
+var ARC_ON_ = {}, ARC_IT_ = null, ARC_WK_ = {};
+function arcFor_(cls) { cls = hubNormClass_(cls); if (ARC_ON_[cls] === undefined) ARC_ON_[cls] = bayFor_(cls); return ARC_ON_[cls]; }
+function arcItems_() {
+  if (!ARC_IT_) { ARC_IT_ = {}; ARC_ITEMS.split(';').forEach(function (r) { var x = r.split('|'); ARC_IT_[x[0]] = { id: x[0], name: x[1], tier: x[2], pack: x[3], slot: x[0].split('_')[0] }; }); }
+  return ARC_IT_;
+}
+// The school term a day falls in, so "each term" starts again by itself: 2027-1 and so on. A holiday counts with the term after it.
+function arcTerm_(d) {
+  var y = Utilities.formatDate(d, TZ, 'yyyy'), m = Utilities.formatDate(d, TZ, 'MM-dd');
+  return y + '-' + (m < '03-13' ? 1 : m < '05-29' ? 2 : m < '09-04' ? 3 : 4);
+}
+function arcWeekNo_(ms) { return Math.floor((ms / 864e5 + 3 + 8 / 24) / 7); }
+
+// One student's points, tokens and clothes, worked out from the same worksheets and log as before. It gives back the
+// same things rwLedger_ does, so every page that shows points shows these.
+function arcLedger_(s, assigns, subs, log, rules) {
+  var fromDay = s.cls === 'TEST' ? '' : (rules.from && String(rules.from) > ARC.from ? String(rules.from) : ARC.from);
+  var from = fromDay ? Utilities.parseDate(fromDay, TZ, 'yyyy-MM-dd') : new Date(0), now = new Date(), nowW = '';
+  var IT = arcItems_(), wk = {}, out = [], onTimes = [], rights = [], daily = [], qDays = {}, need = {};
+  nowW = week(now);
+  function week(t) { var k = Math.floor((t.getTime() + 8 * 36e5) / 864e5); return ARC_WK_[k] || (ARC_WK_[k] = weekOf_(t)); }
+  // a point event belongs to the week the work was handed in, so marking late or in one go never costs anyone points
+  function gain(w, t, text, points) { if (points) (wk[w] = wk[w] || []).push({ t: t, text: text, points: points, tokens: 0, spend: false }); }
+  function spend(t, text, points, tokens) { out.push({ t: t, text: text, points: points, tokens: tokens, spend: true }); }
+  assigns.forEach(function (a) {
+    if (!a.fileId || !canSee_(a, s)) return;
+    var sub = subs[a.id + '|' + studentKey_(s)], first = sub && sub.first instanceof Date ? sub.first : null;
+    if (!a.practice && a.dueAt && a.dueAt >= from) { var dw = week(a.dueAt); (need[dw] = need[dw] || []).push(first && first <= a.dueAt ? first : null); }
+    if (!first || first < from) return;
+    rwSubEvents_(a, sub, rules).forEach(function (e) {
+      gain(week(first), e.t, e.text, e.points);
+      if (e.onTime) { onTimes.push(e.t); out.push({ t: e.t, text: a.title + ': a token for clothes', points: 0, tokens: 1, spend: false }); }
+    });
+  });
+  var have = {}, dry = 0, packs = 0, pend = {}, orders = [], stickers = [], themes = [], look = -1, swaps = 0;
+  log.forEach(function (e) {
+    if (e.cls !== s.cls || !(e.time >= from) || hubNormName_(e.name) !== hubNormName_(s.name)) return;
+    var w = e.what;
+    if (w === 'Daily') {
+      var d = e.item.split(':'), right = e.note === 'right';
+      daily.push({ key: d[0], day: d[1], choice: d[2] || '', right: right });
+      if (right) rights.push(e.time);
+      if (d[0] === 'q') qDays[d[1]] = true;
+      gain(week(e.time), e.time, d[0] === 'r' ? 'Revision rush: ' + (Number(d[2]) || 0) + ' right' : (RW_DAILY_NAMES[d[0]] || 'Daily puzzle') + ': right', e.points);
+    } else if (w === 'Game') {
+      var got = e.note ? e.note.split(' ').filter(function (id) { return IT[id]; }) : [];
+      spend(e.time, got.length ? 'Won at the carnival: ' + got.map(function (id) { return IT[id].name; }).join(', ') : 'Played a carnival game', 0, e.tokens);
+      if (got.length) {
+        got.forEach(function (id) { have[id] = (have[id] || 0) + 1; }); packs++;
+        dry = got.some(function (id) { return IT[id].tier === 'legendary' || IT[id].tier === 'mythic'; }) ? 0 : dry + 1;
+        if (pend[e.item] === e.row) delete pend[e.item];
+      } else pend[e.item] = e.row;
+    } else if (w === 'Look') { look = Math.max(look, Number(e.item) || 0); out.push({ t: e.time, text: 'Look of the week', points: 0, tokens: e.tokens, spend: false }); }
+    else if (w === 'Swap') { swaps++; spend(e.time, 'Changed points into a token', e.points, e.tokens); }
+    else if (w === 'Say') { if (stickers.indexOf(e.item) < 0) stickers.push(e.item); spend(e.time, 'Bought \u201c' + e.item + '\u201d', e.points, 0); }
+    else if (w === 'Sell') { if (!IT[e.item]) return; if (have[e.item] > 0) have[e.item]--; gain(week(e.time), e.time, 'Sold a spare ' + IT[e.item].name, e.points); }
+    else if (w === 'Market') {
+      if (!e.points) return;                      // a prize from the old carnival, paid in the old tokens
+      spend(e.time, 'Carnival: ' + (e.note || e.item), e.points, 0);
+      orders.push({ row: e.row, code: e.code, prize: e.note || e.item, id: e.item, when: Utilities.formatDate(e.time, TZ, 'd MMM'), done: !!e.done });
+    } else if (w === 'Theme') { if (themes.indexOf(e.item) < 0) themes.push(e.item); spend(e.time, 'Unlocked the ' + (e.note || e.item) + ' colour theme', e.points, 0); }
+    else if (w === 'Hint') spend(e.time, 'Used a hint' + (e.note ? ': ' + e.note : ''), e.points, 0);
+    else if (w === 'Shop' || w === 'Pack' || w === 'Tokens' || w === 'Sticker') return;   // the old carnival's own money
+    else gain(week(e.time), e.time, e.note || 'From your teacher', e.points);
+  });
+  // the two weekly quests: everything due this week in on time (puzzles instead when nothing is due), and three puzzles right
+  var rightsIn = {}, weeks = {}, quests = 0;
+  rights.sort(function (x, y) { return x - y; }).forEach(function (t) { var w = week(t); (rightsIn[w] = rightsIn[w] || []).push(t); weeks[w] = 1; });
+  Object.keys(need).forEach(function (w) { weeks[w] = 1; });
+  Object.keys(weeks).forEach(function (w) {
+    var n = need[w], r = rightsIn[w] || [], all = n && n.every(Boolean), third = r[ARC.quizGoal - 1];
+    if (all) { gain(w, n.slice().sort(function (x, y) { return y - x; })[0], 'Everything in on time this week', ARC.allIn); quests++; }
+    else if (!n && third) { gain(w, third, 'A good week of puzzles', ARC.allIn); quests++; }
+    if (third) { gain(w, third, 'Weekly quest done: ' + ARC.quizGoal + ' daily puzzles right', ARC.quiz); quests++; }
+  });
+  // the weekly cap: what goes over it turns into tokens
+  var kept = 0;
+  Object.keys(wk).forEach(function (w) {
+    var run = 0, over = 0, given = 0;
+    wk[w].sort(function (x, y) { return x.t - y.t; }).forEach(function (e) {
+      if (e.points > 0) { var k = Math.max(0, Math.min(e.points, ARC.cap - run)); over += e.points - k; e.points = k; }
+      run += e.points; out.push(e);
+      var n = Math.floor(over / ARC.swap) - given;
+      if (n > 0) { given += n; out.push({ t: e.t, text: 'Over ' + ARC.cap + ' points this week', points: 0, tokens: n, spend: false }); }
+    });
+    if (w === nowW) kept = Math.max(0, run);
+  });
+  out.sort(function (x, y) { return x.t - y.t; });
+  var p = 0, t = ARC.start, earned = 0, lost = 0, ev = [];
+  for (var i = 0; i < out.length; ) {
+    var j = i, net = 0, tk = 0;
+    while (j < out.length && out[j].t - out[i].t === 0) { net += out[j].points || 0; tk += out[j].tokens || 0; ev.push(out[j]); j++; }
+    t = Math.max(0, t + tk);
+    for (var q = i; q < j; q++) if (!out[q].spend && out[q].points > 0) earned += out[q].points;
+    var before = p; p = Math.max(0, p + net);
+    if (before + net < 0) { lost += before; ev.push({ t: out[i].t, text: 'Your points stayed at 0. They never go below zero.', points: 0, tokens: 0, floor: -(before + net) }); }
+    else for (var z = i; z < j; z++) if (!out[z].spend && out[z].points < 0) lost -= out[z].points;
+    i = j;
+  }
+  var owned = Object.keys(have).filter(function (id) { return have[id] > 0; }), endMs = Utilities.parseDate(nowW, TZ, 'yyyy-MM-dd').getTime() + 7 * 864e5;
+  Object.keys(have).forEach(function (id) { if (!(have[id] > 0)) delete have[id]; });
+  var due = need[nowW] || null, rn = Math.min(ARC.quizGoal, (rightsIn[nowW] || []).length);
+  var now2 = [due ? { id: 'onTime', text: 'Hand in everything due this week on time', goal: due.length, have: due.filter(Boolean).length, points: ARC.allIn, ends: endMs }
+    : { id: 'onTime', text: 'Nothing is due: get ' + ARC.quizGoal + ' daily puzzles right', goal: ARC.quizGoal, have: rn, points: ARC.allIn, ends: endMs },
+    { id: 'quiz', text: 'Get ' + ARC.quizGoal + ' daily puzzles right', goal: ARC.quizGoal, have: rn, points: ARC.quiz, ends: endMs }];
+  now2.forEach(function (x) { x.done = x.have >= x.goal; });
+  return { points: p, tokens: t, earned: earned, lost: lost, events: ev, owned: owned, orders: orders, stickers: stickers, themes: themes, onTimes: onTimes,
+    rights: rights, qDays: qDays, daily: daily, quests: quests, have: have, dry: dry, packs: packs, arc: { pend: pend, look: look, kept: kept, quests: now2, wins: packs } };
+}
+
+/* ---------- the packs ---------- */
+// The same student, booth and number of packs always gives the same three, so the page can show the pack at the moment it
+// is won and the server, which works it out again, writes down the same one.
+function arcRnd_(text) {
+  var h = 2166136261; for (var i = 0; i < text.length; i++) { h ^= text.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return function () { h = (h + 0x6D2B79F5) | 0; var x = Math.imul(h ^ (h >>> 15), 1 | h); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+}
+function arcDraw_(s, booth, L) {
+  var IT = arcItems_(), pack = ARC_BOOTH[booth], pool = {}, out = [], have = L.have, rank = { common: 1, rare: 2, epic: 3, legendary: 4, mythic: 5 };
+  var rnd = arcRnd_(PropertiesService.getScriptProperties().getProperty('ARC_SEED') + '|' + studentCode_(s) + '|' + booth + '|' + L.packs);
+  Object.keys(IT).forEach(function (id) { var x = IT[id]; if (x.tier !== 'free' && (x.pack === pack || x.pack === 'all')) (pool[x.tier] = pool[x.tier] || []).push(id); });
+  for (var n = 0; n < 3; n++) {
+    var o = ARC_ODDS[n < 2 ? 0 : 1], ks = Object.keys(o).filter(function (k) { return pool[k]; }), r = rnd() * ks.reduce(function (a, k) { return a + o[k]; }, 0), t = ks[0];
+    for (var i = 0; i < ks.length; i++) { r -= o[ks[i]]; if (r < 0) { t = ks[i]; break; } }
+    if (n === 2 && L.dry >= 24 && pool.legendary && t !== 'mythic') t = 'legendary';
+    var fresh = function (id) { return out.indexOf(id) < 0; }, l = pool[t].filter(fresh);
+    if (!l.length) l = (n < 2 ? pool.common : [].concat(pool.rare || [], pool.epic || [], pool.legendary || [])).filter(fresh);
+    out.push(l[Math.floor(rnd() * l.length)]);
+  }
+  // at least one new piece in every pack while there are common or rare ones left
+  if (out.every(function (id) { return have[id]; })) {
+    var left = [].concat(pool.common || [], pool.rare || []).filter(function (id) { return !have[id]; });
+    if (left.length) { var g = left[Math.floor(rnd() * left.length)]; out[rank[IT[g].tier] > 1 ? 2 : 0] = g; }
+  }
+  return out;
+}
+
+/* ---------- the prizes ---------- */
+function arcPrizes_(log, cls) {
+  var sh = null, all = {}, mine = {}, term = arcTerm_(new Date());
+  try { sh = hubSheet_(TABS.students.name).getParent().getSheetByName(RW_TABS.aprizes.name); } catch (e) { sh = null; }
+  (log || []).forEach(function (e) {
+    if (e.what !== 'Market' || !e.points) return;
+    all[e.item] = (all[e.item] || 0) + 1;
+    if (e.cls === cls && arcTerm_(e.time) === term) mine[e.item] = (mine[e.item] || 0) + 1;
+  });
+  var rows = sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, 6).getValues() : sh ? [] : ARC_PRIZES.map(function (p) { return p.concat([true]); });
+  return rows.map(function (r) {
+    var id = String(r[0] || '').trim(), stock = String(r[4]).trim() === '' ? null : Math.max(0, Math.round(Number(r[4]) || 0));
+    return { id: id, name: String(r[1] || '').trim(), art: RW_ARTS.indexOf(String(r[2]).trim()) >= 0 ? String(r[2]).trim() : 'mystery', price: Math.max(5, Math.round(Number(r[3]) || 5)), tokens: Math.max(5, Math.round(Number(r[3]) || 5)),
+      stock: stock, sold: all[id] || 0, left: stock === null ? null : Math.max(0, stock - (mine[id] || 0)), onSale: r[5] === true || isYes_(r[5]) };
+  }).filter(function (p) { return p.id && p.name; });
+}
+// prizes: [{ id (blank for a new one), name, art, price, stock ('' = no limit), onSale }]
+function api_t_arcPrizes(token, prizes) {
+  teacher_(token);
+  var lock = hubLock_();
+  lock.waitLock(30000);
+  try {
+    var max = 0, seen = {};
+    arcPrizes_([]).concat(rwLog_().filter(function (e) { return e.what === 'Market'; }).map(function (e) { return { id: e.item }; })).forEach(function (p) { var m = String(p.id).match(/^A(\d+)$/); if (m) max = Math.max(max, Number(m[1])); });
+    var rows = (prizes || []).filter(function (p) { return String(p.name || '').trim(); }).slice(0, 24).map(function (p) {
+      var id = String(p.id || '').trim(); if (!/^A\d+$/.test(id) || seen[id]) id = 'A' + (++max); seen[id] = 1;
+      var stock = String(p.stock == null ? '' : p.stock).trim(), name = String(p.name).trim().replace(/^[=+@-]+/, '').slice(0, 40) || 'Prize';
+      return [id, name, RW_ARTS.indexOf(p.art) >= 0 ? p.art : 'mystery', Math.max(5, Math.min(100000, Math.round(Number(p.price) || 5))), stock === '' ? '' : Math.max(0, Math.round(Number(stock) || 0)), p.onSale !== false];
+    });
+    var sh = rwSheet_('aprizes'), last = sh.getLastRow();
+    if (last >= 2) sh.getRange(2, 1, last - 1, 6).clearContent();
+    if (rows.length) sh.getRange(2, 1, rows.length, 6).setValues(rows);
+  } finally { lock.releaseLock(); }
+  return arcPrizes_(rwLog_());
+}
+
+/* ---------- the student's calls ---------- */
+function arcOpen_(cls) { return cls === 'TEST' || rwMarketState_().open; }
+function arcOutfit_(r) { var o = r && String(r[6] || '').trim() ? parseJson_(String(r[6])) : null; return o && typeof o === 'object' ? o : null; }
+function arcAvatarRow_(s) {
+  var rows = rwRows_('avatars'), hit = null;
+  rows.forEach(function (r, i) { if (!hit && hubNormClass_(r[0]) === s.cls && hubNormName_(r[2]) === hubNormName_(s.name)) hit = { row: i + 2, r: r }; });
+  return { rows: rows, mine: hit };
+}
+// Only pieces that are free or theirs, each in its own place, and real colours.
+function arcClean_(o, have) {
+  var IT = arcItems_(), out = { c: {} }; o = o && typeof o === 'object' ? o : {};
+  ['face', 'hair', 'top', 'bottom', 'shoes', 'hat', 'eyes', 'back', 'hand', 'pet'].forEach(function (k) { var x = IT[String(o[k] || '')]; if (x && x.slot === k && (x.tier === 'free' || have[x.id] > 0)) out[k] = x.id; });
+  ['skin', 'hair', 'top', 'bottom', 'shoes'].forEach(function (k) { var v = String((o.c || {})[k] || ''); if (/^#[0-9A-F]{6}$/i.test(v)) out.c[k] = v.toUpperCase(); });
+  return out;
+}
+function arcSeed_() { var p = PropertiesService.getScriptProperties(); if (!p.getProperty('ARC_SEED')) p.setProperty('ARC_SEED', Utilities.getUuid()); }
+function arcRow_(s, what, item, points, tokens, code, note) { rwSheet_('log').appendRow([new Date(), s.cls, s.reg, s.name, what, item, points, tokens, code || '', '', note || '']); }
+
+function arcState_(s, whole, work) {
+  var log = rwLog_(), rules = rwRules_(), L = arcLedger_(s, work.a, work.s, log, rules), av = arcAvatarRow_(s), m = rwMarketState_(), next = {}, pend = {};
+  Object.keys(ARC_BOOTH).forEach(function (b) { next[b] = arcDraw_(s, b, L); if (L.arc.pend[b]) pend[b] = 1; });
+  var out = { points: L.points, plays: L.tokens, owned: L.have, dry: L.dry, look: L.arc.look, next: next, pend: pend, stickers: L.stickers, kept: L.arc.kept, cap: ARC.cap, swap: ARC.swap,
+    tickets: L.orders.slice().reverse().map(function (o) { return { n: o.prize, code: o.code, done: o.done, id: o.id }; }),
+    treats: arcPrizes_(log, s.cls).filter(function (p) { return p.onSale; }).map(function (p) { return { id: p.id, n: p.name, art: p.art, k: p.price, left: p.left, need: p.price >= ARC.big ? ARC.need : 0 }; }),
+    stick: ARC_STICK, open: arcOpen_(s.cls), note: m.note };
+  out.o = arcClean_(arcOutfit_(av.mine && av.mine.r) || ARC_FREE, L.have);
+  if (whole) {
+    var known = {};
+    getStudents_().forEach(function (x) { if (x.cls === s.cls) known[hubNormName_(x.name)] = 1; });
+    // classmates walk about in what they really wear, with no names
+    out.mates = av.rows.filter(function (r) { return hubNormClass_(r[0]) === s.cls && known[hubNormName_(r[2])] && hubNormName_(r[2]) !== hubNormName_(s.name); }).map(arcOutfit_).filter(Boolean)
+      .map(function (o) { return [Math.random(), o]; }).sort(function (x, y) { return x[0] - y[0]; }).slice(0, 8).map(function (x) { return x[1]; });
+    var b = rwLeaderboard_(s, log);
+    out.board = b.rows.slice(0, 6).map(function (r) { return [r.name, r.points, r.me ? 1 : 0]; });
+    if (!out.board.some(function (r) { return r[2]; })) { if (out.board.length > 5) out.board.pop(); out.board.push(['You', b.me ? b.me.points : Math.max(0, L.earned - L.lost), 1]); }
+  }
+  cachePut_('arcw_' + hash_(studentKey_(s)), JSON.stringify({ p: L.points, t: L.tokens, at: Date.now() }), 600);
+  return out;
+}
+// The Arcade asks for everything (op ''), or does one thing and gets the new balance back.
+function s_arc(st, op, a) {
+  var who = stWho_(st), cls = hubNormClass_(who.cls), s = hubFindStudent_(cls, who.name);
+  if (!s) throw new Error('You are not on the class list yet. Tell your teacher.');
+  if (!arcFor_(s.cls)) throw new Error('The new Arcade is not open for your class yet.');
+  funGuard_(s); arcSeed_();
+  var extra = null, work = { a: getAssignments_(), s: submissionIndex_() };
+  if (op) {
+    needUnfrozen_();
+    var lock = hubLock_();
+    lock.waitLock(30000);
+    try { extra = arcDo_(s, String(op), a, work); } finally { lock.releaseLock(); }
+  }
+  var out = arcState_(s, !op, work);
+  if (extra) for (var k in extra) out[k] = extra[k];
+  return out;
+}
+function arcDo_(s, op, a, work) {
+  var log = rwLog_(), L = arcLedger_(s, work.a, work.s, log, rwRules_()), IT = arcItems_();
+  var short = function (k) { if (L.points < k) throw new Error('You need ' + rwN_(k - L.points, 'more point', 'more points') + '.'); };
+  if (op === 'pay') {
+    if (!ARC_BOOTH[a]) throw new Error('That booth is closed.');
+    if (L.arc.pend[a]) return null;                 // the last game here has not given its pack yet: the same token goes on
+    if (L.tokens < 1) throw new Error('You have no tokens left. Hand in homework on time to get one.');
+    arcRow_(s, 'Game', a, 0, -1);
+    return null;
+  }
+  if (op === 'win') {
+    var row = L.arc.pend[a];
+    if (!ARC_BOOTH[a] || !row) return null;
+    var ids = arcDraw_(s, a, L);
+    rwSheet_('log').getRange(row, 11).setValue(ids.join(' '));
+    return { won: ids };
+  }
+  if (op === 'sell') {
+    if (!IT[a] || !(L.have[a] >= 2)) throw new Error('That is not a spare.');
+    arcRow_(s, 'Sell', a, RW_SELL[IT[a].tier], 0, '', IT[a].name);
+    return null;
+  }
+  if (op === 'swap') { short(ARC.swap); arcRow_(s, 'Swap', '', -ARC.swap, 1); return null; }
+  if (op === 'say') {
+    var x = ARC_STICK.filter(function (y) { return y[0] === a; })[0];
+    if (!x) throw new Error('That is not on sale.');
+    if (L.stickers.indexOf(x[0]) >= 0) return null;
+    short(x[1]); arcRow_(s, 'Say', x[0], -x[1], 0);
+    return null;
+  }
+  if (op === 'buy') {
+    if (!arcOpen_(s.cls)) throw new Error('The prize stall is closed right now.');
+    var p = arcPrizes_(log, s.cls).filter(function (y) { return y.id === a && y.onSale; })[0];
+    if (!p) throw new Error('That prize is not on sale.');
+    if (p.left === 0) throw new Error('No more ' + p.name + ' this term.');
+    if (p.price >= ARC.big && L.owned.length < ARC.need) throw new Error('Collect ' + ARC.need + ' pieces of clothing first. You have ' + L.owned.length + '.');
+    short(p.price);
+    var used = {}, abc = 'ACDEFHJKMNPRTUVWXY34679', code;
+    log.forEach(function (e) { if (e.code) used[e.code] = true; });
+    do { code = ''; for (var i = 0; i < 4; i++) code += abc.charAt(Math.floor(Math.random() * abc.length)); } while (used[code]);
+    arcRow_(s, 'Market', p.id, -p.price, 0, code, p.name);
+    return { bought: code };
+  }
+  if (op === 'wear') {
+    var o = arcClean_(parseJson_(String(a || '')) || {}, L.have), av = arcAvatarRow_(s).mine, sh = rwSheet_('avatars'), text = JSON.stringify(o);
+    if (String(sh.getRange(1, 7).getValue()) !== 'Arcade look') sh.getRange(1, 7).setValue('Arcade look').setFontWeight('bold').setBackground('#e8eef7');
+    if (av) sh.getRange(av.row, 7).setValue(text); else sh.appendRow([s.cls, s.reg, s.name, '', new Date(), '', text]);
+    // the look of the week: two pieces from the pack in fashion, once a week
+    var w = arcWeekNo_(Date.now()), k = ARC_LOOKS[w % 4], n = 0;
+    Object.keys(o).forEach(function (y) { var z = IT[o[y]]; if (z && (z.pack === k || z.pack === 'all') && L.have[z.id] > 0) n++; });
+    if (n >= 2 && L.arc.look < w) { arcRow_(s, 'Look', String(w), 0, 1); return { looked: 1 }; }
+    return null;
+  }
+  throw new Error('The Arcade did not understand that.');
+}
+// The home page's balance. The class's numbers are kept for a few minutes, so a student who has just spent something sees the newer one.
+function arcWallet_(s, me, at) {
+  var w = me ? { points: me.points, tokens: me.tokens } : { points: 0, tokens: 0 }, hit = null;
+  if (!arcFor_(s.cls)) return w;
+  try { hit = parseJson_(CacheService.getScriptCache().get('arcw_' + hash_(studentKey_(s)))); } catch (e) { hit = null; }
+  return hit && hit.at > (Number(at) || 0) ? { points: hit.p, tokens: hit.t } : w;
+}
+// The old carnival took tokens for real prizes. In the new Arcade a token only wins clothes, so the old stalls stay shut there.
+function arcOld_(s) { if (arcFor_(s.cls)) throw new Error('The carnival is in the new Arcade now. Open it from your front page.'); return s; }
