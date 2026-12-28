@@ -1,694 +1,777 @@
 {
-  "build": "2026-11-17-foil-packs",
-  "seq": 51,
-  "ref": "d7177d96492cc9549eb1ffd8872b814d4ccbc36e",
-  "title": "learnwithmrcedric: foil packs, new cards and tidier avatars",
-  "notes": [
-    "No new server code. These pages need the release 50 server code. If you have already pasted and deployed it, the pages update themselves within about ten minutes. If not, paste App.gs and Hub.gs from the code page first",
-    "Costume packs are now real 3D foil packs. Opening one is a short film: the top tears off, the cards rise out, and each card is turned one at a time at full size",
-    "Every costume piece has its own card with a short description, many with a bit of science in them. Legendary and Mythic pieces are full-picture cards",
-    "Avatars: hair now fits the head and sits properly under hats, the fringe no longer covers the eyes, and things in the hand are held instead of sticking out of the arm"
-  ],
-  "files": [
+ "build": "2026-12-28-seats-and-attendance",
+ "seq": 52,
+ "ref": "77c44e1ba6ffdc3d3f8726f7225df0251655abd6",
+ "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
+ "notes": [
+  "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
+  "Your phone pairs once with a code on the screen: slides, timer, Eyes on me, toilet list and stars",
+  "The new Student Hub and the seashore writing page show for the TEST class only until you turn it on in Settings",
+  "These pages need the release 52 server code: App.gs, Hub.gs, Code.gs and ComputingCode.gs. Until it is deployed, everything works as before"
+ ],
+ "files": [
+  {
+   "name": "App",
+   "type": "SERVER_JS",
+   "path": "App.gs",
+   "sha256": "48a7d5851d6c5d7305fd080c38ed22423b7df61ee307cc0f0eb53ec9c7eb6c29"
+  },
+  {
+   "name": "Code",
+   "type": "SERVER_JS",
+   "path": "Code.gs",
+   "sha256": "0977518448d2f7e8c0497a6867e98246ceeddfe9ce31c3724bc447429d729f31"
+  },
+  {
+   "name": "Computing",
+   "type": "HTML",
+   "path": "Computing.html",
+   "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+  },
+  {
+   "name": "ComputingCode",
+   "type": "SERVER_JS",
+   "path": "ComputingCode.gs",
+   "sha256": "37d40f90ad433f4338beaa7d51a5a23ec1116e8f3c8dc648c045b9f1bd6367c2"
+  },
+  {
+   "name": "Guide",
+   "type": "HTML",
+   "path": "Guide.html",
+   "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+  },
+  {
+   "name": "Homework",
+   "type": "HTML",
+   "path": "Homework.html",
+   "sha256": "3f7f18ab71b241bac64f28bb1f66df302b3ea34bf40223229d71ba31dcc0c271"
+  },
+  {
+   "name": "Hub",
+   "type": "SERVER_JS",
+   "path": "Hub.gs",
+   "sha256": "0e754f482bf486055dd40fa6c867230cd1ea73a3e6f56e418414c4049f96c220"
+  },
+  {
+   "name": "HubTeacher",
+   "type": "HTML",
+   "path": "HubTeacher.html",
+   "sha256": "9fe0305570a4159d77329904e73555748ea3ec5d4d2bc87447112010a20404af"
+  },
+  {
+   "name": "Ink",
+   "type": "HTML",
+   "path": "Ink.html",
+   "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+  },
+  {
+   "name": "Phone",
+   "type": "HTML",
+   "path": "Phone.html",
+   "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
+  },
+  {
+   "name": "Rewards",
+   "type": "HTML",
+   "path": "Rewards.html",
+   "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+  },
+  {
+   "name": "Student",
+   "type": "HTML",
+   "path": "Student.html",
+   "sha256": "5a10119a50d176573a33cad74d7f290b5da90eb7542ce9b8d78f000f6a7e1c7f"
+  },
+  {
+   "name": "Styles",
+   "type": "HTML",
+   "path": "Styles.html",
+   "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+  },
+  {
+   "name": "Teacher",
+   "type": "HTML",
+   "path": "Teacher.html",
+   "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
+  },
+  {
+   "name": "appsscript",
+   "type": "JSON",
+   "path": "appsscript.json",
+   "sha256": "6b5aa20bc57879c07f931e1cfe964706b4aa9cd53a2efb578c82c71da83fc590"
+  },
+  {
+   "name": "Writing",
+   "type": "HTML",
+   "path": "Writing.html",
+   "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
+  }
+ ],
+ "pages": [
+  {
+   "seq": 52,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "77c44e1ba6ffdc3d3f8726f7225df0251655abd6",
+   "needsServer": 52,
+   "files": [
     {
-      "name": "App",
-      "type": "SERVER_JS",
-      "path": "App.gs",
-      "sha256": "78c3039a319ca4e5e11386c1576ca8b38617974e9efbcbb17b2a0a0339f9fa1c"
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
     },
     {
-      "name": "Code",
-      "type": "SERVER_JS",
-      "path": "Code.gs",
-      "sha256": "4c2a113a30cd9efe7cb682b17b28c5ca2926c210bb4613387935b70d8d4ac4cc"
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
     },
     {
-      "name": "Computing",
-      "type": "HTML",
-      "path": "Computing.html",
-      "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "3f7f18ab71b241bac64f28bb1f66df302b3ea34bf40223229d71ba31dcc0c271"
     },
     {
-      "name": "ComputingCode",
-      "type": "SERVER_JS",
-      "path": "ComputingCode.gs",
-      "sha256": "0cfd817951e211a0012e9d0d0caf079d22ebe5da298f0a4018c2e12047f626ff"
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "9fe0305570a4159d77329904e73555748ea3ec5d4d2bc87447112010a20404af"
     },
     {
-      "name": "Guide",
-      "type": "HTML",
-      "path": "Guide.html",
-      "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
     },
     {
-      "name": "Homework",
-      "type": "HTML",
-      "path": "Homework.html",
-      "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
     },
     {
-      "name": "Hub",
-      "type": "SERVER_JS",
-      "path": "Hub.gs",
-      "sha256": "b851d189db4f5efd16dbe25644275e9c5d3f2ce4e86ab9915c548f456a3a3917"
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
     },
     {
-      "name": "HubTeacher",
-      "type": "HTML",
-      "path": "HubTeacher.html",
-      "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "5a10119a50d176573a33cad74d7f290b5da90eb7542ce9b8d78f000f6a7e1c7f"
     },
     {
-      "name": "Ink",
-      "type": "HTML",
-      "path": "Ink.html",
-      "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
     },
     {
-      "name": "Phone",
-      "type": "HTML",
-      "path": "Phone.html",
-      "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
     },
     {
-      "name": "Rewards",
-      "type": "HTML",
-      "path": "Rewards.html",
-      "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-      "name": "Student",
-      "type": "HTML",
-      "path": "Student.html",
-      "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
-    },
-    {
-      "name": "Styles",
-      "type": "HTML",
-      "path": "Styles.html",
-      "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-      "name": "Teacher",
-      "type": "HTML",
-      "path": "Teacher.html",
-      "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
-    },
-    {
-      "name": "appsscript",
-      "type": "JSON",
-      "path": "appsscript.json",
-      "sha256": "6b5aa20bc57879c07f931e1cfe964706b4aa9cd53a2efb578c82c71da83fc590"
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
     }
-  ],
-  "pages": [
+   ]
+  },
+  {
+   "seq": 51,
+   "build": "2026-11-17-foil-packs",
+   "ref": "d7177d96492cc9549eb1ffd8872b814d4ccbc36e",
+   "needsServer": 50,
+   "files": [
     {
-      "seq": 51,
-      "build": "2026-11-17-foil-packs",
-      "ref": "d7177d96492cc9549eb1ffd8872b814d4ccbc36e",
-      "needsServer": 50,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
-        }
-      ]
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
     },
     {
-      "seq": 50,
-      "build": "2026-11-16-costume-packs",
-      "ref": "6314be422dfd341176d827771b2d396b484576a6",
-      "needsServer": 50,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "939bc5598496d9b84a666ff4bb2fef4b0f2f9e0c8fa1b4a9eaa2ec4fab8ff463"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
-        }
-      ]
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
     },
     {
-      "seq": 49,
-      "build": "2026-11-14-slim-doors",
-      "ref": "976efd2ee93755b3d0987740dfd1cd985fcbf74b",
-      "needsServer": 47,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "d485f2971263865ac376088b42d75105a32c0f09c58f73cee52ae012abbe5668"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ]
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
     },
     {
-      "seq": 48,
-      "build": "2026-11-11-cinema-library",
-      "ref": "f4c64f426b5978d6221b9788b24102aa183f9c07",
-      "needsServer": 47,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "5e6a107caa27cc1304aa718a5ced8317375c4167b3eabba67be31ffbb02ac225"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ]
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
     },
     {
-      "seq": 47,
-      "build": "2026-11-05-ch10-progress",
-      "ref": "7622f01f21ef3633d6372f30ce534221c2c6a632",
-      "needsServer": 47,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "0c8935591afc486f6ff4b5b32abfa9b8efadbde8aef3587caac08e1549506157"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ]
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
     },
     {
-      "seq": 46,
-      "build": "2026-10-31-rename-tabs",
-      "ref": "06ab036e9993369ec76aec0593c3816626e2f43d",
-      "needsServer": 34,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "213f4e83261ad1280649cd903d608617a2331a6e458a6c147fa10cf03acd0a96"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "2b8a976d944264d9b6a418403ba284d8cfc2b53d74fbfd5cb6b67b8b1c639884"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ]
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
     },
     {
-      "seq": 45,
-      "build": "2026-10-31-binder-fullscreen",
-      "ref": "600e50531be71b6862fe5dd3ff5ae0b0e5001925",
-      "needsServer": 34,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "213f4e83261ad1280649cd903d608617a2331a6e458a6c147fa10cf03acd0a96"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "7f644ffccc5a569b6646743669448ce8f672a3324414febe24b025c7dedff76f"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "2b8a976d944264d9b6a418403ba284d8cfc2b53d74fbfd5cb6b67b8b1c639884"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ]
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
     },
     {
-      "seq": 33,
-      "build": "2026-10-27-old-pages-retired",
-      "ref": "f4c64f426b5978d6221b9788b24102aa183f9c07",
-      "needsServer": 33,
-      "files": [
-        {
-          "name": "Computing",
-          "path": "Computing.html",
-          "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-        },
-        {
-          "name": "Guide",
-          "path": "Guide.html",
-          "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-        },
-        {
-          "name": "Homework",
-          "path": "Homework.html",
-          "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-        },
-        {
-          "name": "HubTeacher",
-          "path": "HubTeacher.html",
-          "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
-        },
-        {
-          "name": "Ink",
-          "path": "Ink.html",
-          "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-        },
-        {
-          "name": "Phone",
-          "path": "Phone.html",
-          "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-        },
-        {
-          "name": "Rewards",
-          "path": "Rewards.html",
-          "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-        },
-        {
-          "name": "Student",
-          "path": "Student.html",
-          "sha256": "5e6a107caa27cc1304aa718a5ced8317375c4167b3eabba67be31ffbb02ac225"
-        },
-        {
-          "name": "Styles",
-          "path": "Styles.html",
-          "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-        },
-        {
-          "name": "Teacher",
-          "path": "Teacher.html",
-          "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-        }
-      ],
-      "pinned": true
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
     }
-  ],
-  "server": [
+   ]
+  },
+  {
+   "seq": 50,
+   "build": "2026-11-16-costume-packs",
+   "ref": "6314be422dfd341176d827771b2d396b484576a6",
+   "needsServer": 50,
+   "files": [
     {
-      "seq": 50,
-      "files": [
-        "App.gs",
-        "Hub.gs"
-      ],
-      "notes": [
-        "Release 50 server code: paste App.gs and Hub.gs into Apps Script, then deploy a new version",
-        "It turns on costume packs, spares and the new costumes, and the pages then update themselves to the Carnival within about ten minutes",
-        "Until you paste it, everything works as before on the release 49 pages. The prize tab in your sheet keeps its name, Night market"
-      ]
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
     },
     {
-      "seq": 47,
-      "files": [
-        "App.gs",
-        "ComputingCode.gs"
-      ],
-      "notes": [
-        "Release 47 server code: paste App.gs and ComputingCode.gs into Apps Script, then deploy a new version",
-        "It lets the Chapter 10 interactive textbook save progress to the hub and the Teacher Hub show the book grid. Until you paste it, the Coaches work as before and the textbook keeps its saves in the browser"
-      ]
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
     },
     {
-      "seq": 43,
-      "files": [
-        "App.gs",
-        "Code.gs"
-      ],
-      "notes": [
-        "Release 43 server code: paste App.gs and Code.gs into Apps Script, then deploy a new version",
-        "It turns on Admin: class lists saved to the Students tab, temporary passwords, and the Choose your own password step for students",
-        "Until you paste it, everything else works as before and Admin shows a short card saying it needs this update"
-      ]
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
     },
     {
-      "seq": 35,
-      "files": [
-        "App.gs",
-        "Hub.gs"
-      ],
-      "notes": [
-        "Release 35: the new Teacher Hub pages already work on your current server code, so nothing breaks if you wait",
-        "Paste App.gs and Hub.gs, then deploy a new version, when you have a few minutes. It lets Claude's \"please check\" notes flag the right scripts in Check and return, and makes Release marking on your phone open corrections the same way the Hub does"
-      ]
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
     },
     {
-      "seq": 34,
-      "files": [
-        "App.gs",
-        "Code.gs",
-        "Hub.gs",
-        "ComputingCode.gs"
-      ],
-      "notes": [
-        "Release 34: paste App.gs, Code.gs, Hub.gs and ComputingCode.gs, then deploy a new version. The pages update themselves",
-        "After deploying, the New version switch is on test: your Hub and phone are new, students stay on release 33 until you switch it to on in Settings",
-        "Then, in Settings, One sheet, press Make the one sheet (it asks for your teacher PIN). Switch after one normal school day, at a quiet time"
-      ]
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
     },
     {
-      "seq": 33,
-      "files": [
-        "App.gs",
-        "Code.gs",
-        "Hub.gs",
-        "ComputingCode.gs"
-      ],
-      "notes": [
-        "Students sign in with their name and a password (Science or Computing, chosen on the card). Old 4-number PINs still work once, then the page asks for a proper password",
-        "The Teacher Hub signs in with a username and password. The first time, the Hub asks for your teacher PIN to set them. Change them in the T menu, Username and password",
-        "The portal: a roomier card, a small teacher link, and stars and galaxies bent by the black hole's gravity behind NASA's simulation",
-        "The decks' own sign-in box takes a password",
-        "Includes release 29 (Streak Challenge). Paste: App.gs, Code.gs, Hub.gs and ComputingCode.gs, then deploy a new version. The pages update themselves"
-      ]
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
     },
     {
-      "seq": 29,
-      "files": [
-        "App.gs",
-        "Code.gs"
-      ],
-      "notes": [
-        "Streak Challenge (release 29): on the chapter check slide, the projector runs the check as a class game, one question at a time. Speed gives nothing: a right answer is worth 100, each right answer in a row adds 50 more (up to 300 a question), and a wrong answer ends the streak",
-        "The projector shows how many have answered, then the answer, the class's choices, the top 5 and the longest streaks. Each iPad shows only the student's own result and place",
-        "At the end each score becomes Worksheet Hub points: the full score earns the Chapter check points in Settings (30), a lower score its share, once per lesson. The game counts as the student's chapter check",
-        "The chapter check done alone is scored the same way, so the pass mark is no longer used",
-        "Paste: Code.gs and App.gs. The lesson slides update themselves"
-      ]
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "939bc5598496d9b84a666ff4bb2fef4b0f2f9e0c8fa1b4a9eaa2ec4fab8ff463"
     },
     {
-      "seq": 28,
-      "files": [
-        "App.gs",
-        "ComputingCode.gs"
-      ],
-      "notes": [
-        "Computing: a Computing door on the portal opens the students' Computing page (class tiles, name, PIN keypad), with the Spreadsheet Coaches open to their class and every Excel file they have checked",
-        "Computing students are listed in their own tab, Computing students, in the Teacher Hub sheet, and have their own PINs, apart from Science",
-        "Each file a Coach checks is saved to Drive (Worksheet Hub > Computing > class > sub-chapter > student code), every try kept, named by code, never by name",
-        "The Teacher Hub's new Computing tab: open each Coach to a class, the grid of newest tries with Drive links, Reset PIN, and which Coach files are in Drive",
-        "The Coaches and task files stay private in Drive (Worksheet Hub > Computing > Coaches and task files)",
-        "Paste or install: App.gs (changed) and ComputingCode.gs (new). The pages update themselves"
-      ]
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
     },
     {
-      "seq": 26,
-      "files": [
-        "App.gs",
-        "Code.gs",
-        "Hub.gs"
-      ],
-      "notes": [
-        "Students' names stay in your sheets: students sign in by typing their own name and PIN (no class list is sent to iPads, and the slides keep none)",
-        "Hand-ins are named by class and a student code (S001, S002…) instead of a name, and Claude marking sees only codes",
-        "Worksheets are checked for a Name line: students are told not to write there, and anything written on it is left out of the PDF they hand in; the Hub flags Name lines when you upload, with Cover it for me",
-        "The Rewards leaderboard shows initials; and Setup check has a switch so the Teacher Hub needs your Google account, not only the PIN"
-      ]
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
     }
-  ],
-  "codePage": "https://claude.ai/artifact/3WR4UPce9qCSY5CDXqDEpN",
-  "classicRef": "f4c64f426b5978d6221b9788b24102aa183f9c07"
+   ]
+  },
+  {
+   "seq": 49,
+   "build": "2026-11-14-slim-doors",
+   "ref": "976efd2ee93755b3d0987740dfd1cd985fcbf74b",
+   "needsServer": 47,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "d485f2971263865ac376088b42d75105a32c0f09c58f73cee52ae012abbe5668"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ]
+  },
+  {
+   "seq": 48,
+   "build": "2026-11-11-cinema-library",
+   "ref": "f4c64f426b5978d6221b9788b24102aa183f9c07",
+   "needsServer": 47,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "5e6a107caa27cc1304aa718a5ced8317375c4167b3eabba67be31ffbb02ac225"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ]
+  },
+  {
+   "seq": 47,
+   "build": "2026-11-05-ch10-progress",
+   "ref": "7622f01f21ef3633d6372f30ce534221c2c6a632",
+   "needsServer": 47,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "0c8935591afc486f6ff4b5b32abfa9b8efadbde8aef3587caac08e1549506157"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ]
+  },
+  {
+   "seq": 46,
+   "build": "2026-10-31-rename-tabs",
+   "ref": "06ab036e9993369ec76aec0593c3816626e2f43d",
+   "needsServer": 34,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "213f4e83261ad1280649cd903d608617a2331a6e458a6c147fa10cf03acd0a96"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "2b8a976d944264d9b6a418403ba284d8cfc2b53d74fbfd5cb6b67b8b1c639884"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ]
+  },
+  {
+   "seq": 45,
+   "build": "2026-10-31-binder-fullscreen",
+   "ref": "600e50531be71b6862fe5dd3ff5ae0b0e5001925",
+   "needsServer": 34,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "213f4e83261ad1280649cd903d608617a2331a6e458a6c147fa10cf03acd0a96"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "7f644ffccc5a569b6646743669448ce8f672a3324414febe24b025c7dedff76f"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "2b8a976d944264d9b6a418403ba284d8cfc2b53d74fbfd5cb6b67b8b1c639884"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ]
+  },
+  {
+   "seq": 33,
+   "build": "2026-10-27-old-pages-retired",
+   "ref": "f4c64f426b5978d6221b9788b24102aa183f9c07",
+   "needsServer": 33,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "5e6a107caa27cc1304aa718a5ced8317375c4167b3eabba67be31ffbb02ac225"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
+    }
+   ],
+   "pinned": true
+  }
+ ],
+ "server": [
+  {
+   "seq": 52,
+   "files": [
+    "App.gs",
+    "Hub.gs",
+    "Code.gs",
+    "ComputingCode.gs"
+   ],
+   "notes": [
+    "Release 52 server code: paste App.gs, Hub.gs, Code.gs and ComputingCode.gs into Apps Script, then deploy a new version",
+    "It turns on seating plans, attendance, the toilet list and the weekly backup. New tabs appear in your sheet the first time each is needed: Seating, Attendance, Resources and Resources opened",
+    "Until you paste it, everything works as before"
+   ]
+  },
+  {
+   "seq": 50,
+   "files": [
+    "App.gs",
+    "Hub.gs"
+   ],
+   "notes": [
+    "Release 50 server code: paste App.gs and Hub.gs into Apps Script, then deploy a new version",
+    "It turns on costume packs, spares and the new costumes, and the pages then update themselves to the Carnival within about ten minutes",
+    "Until you paste it, everything works as before on the release 49 pages. The prize tab in your sheet keeps its name, Night market"
+   ]
+  },
+  {
+   "seq": 47,
+   "files": [
+    "App.gs",
+    "ComputingCode.gs"
+   ],
+   "notes": [
+    "Release 47 server code: paste App.gs and ComputingCode.gs into Apps Script, then deploy a new version",
+    "It lets the Chapter 10 interactive textbook save progress to the hub and the Teacher Hub show the book grid. Until you paste it, the Coaches work as before and the textbook keeps its saves in the browser"
+   ]
+  },
+  {
+   "seq": 43,
+   "files": [
+    "App.gs",
+    "Code.gs"
+   ],
+   "notes": [
+    "Release 43 server code: paste App.gs and Code.gs into Apps Script, then deploy a new version",
+    "It turns on Admin: class lists saved to the Students tab, temporary passwords, and the Choose your own password step for students",
+    "Until you paste it, everything else works as before and Admin shows a short card saying it needs this update"
+   ]
+  },
+  {
+   "seq": 35,
+   "files": [
+    "App.gs",
+    "Hub.gs"
+   ],
+   "notes": [
+    "Release 35: the new Teacher Hub pages already work on your current server code, so nothing breaks if you wait",
+    "Paste App.gs and Hub.gs, then deploy a new version, when you have a few minutes. It lets Claude's \"please check\" notes flag the right scripts in Check and return, and makes Release marking on your phone open corrections the same way the Hub does"
+   ]
+  },
+  {
+   "seq": 34,
+   "files": [
+    "App.gs",
+    "Code.gs",
+    "Hub.gs",
+    "ComputingCode.gs"
+   ],
+   "notes": [
+    "Release 34: paste App.gs, Code.gs, Hub.gs and ComputingCode.gs, then deploy a new version. The pages update themselves",
+    "After deploying, the New version switch is on test: your Hub and phone are new, students stay on release 33 until you switch it to on in Settings",
+    "Then, in Settings, One sheet, press Make the one sheet (it asks for your teacher PIN). Switch after one normal school day, at a quiet time"
+   ]
+  },
+  {
+   "seq": 33,
+   "files": [
+    "App.gs",
+    "Code.gs",
+    "Hub.gs",
+    "ComputingCode.gs"
+   ],
+   "notes": [
+    "Students sign in with their name and a password (Science or Computing, chosen on the card). Old 4-number PINs still work once, then the page asks for a proper password",
+    "The Teacher Hub signs in with a username and password. The first time, the Hub asks for your teacher PIN to set them. Change them in the T menu, Username and password",
+    "The portal: a roomier card, a small teacher link, and stars and galaxies bent by the black hole's gravity behind NASA's simulation",
+    "The decks' own sign-in box takes a password",
+    "Includes release 29 (Streak Challenge). Paste: App.gs, Code.gs, Hub.gs and ComputingCode.gs, then deploy a new version. The pages update themselves"
+   ]
+  },
+  {
+   "seq": 29,
+   "files": [
+    "App.gs",
+    "Code.gs"
+   ],
+   "notes": [
+    "Streak Challenge (release 29): on the chapter check slide, the projector runs the check as a class game, one question at a time. Speed gives nothing: a right answer is worth 100, each right answer in a row adds 50 more (up to 300 a question), and a wrong answer ends the streak",
+    "The projector shows how many have answered, then the answer, the class's choices, the top 5 and the longest streaks. Each iPad shows only the student's own result and place",
+    "At the end each score becomes Worksheet Hub points: the full score earns the Chapter check points in Settings (30), a lower score its share, once per lesson. The game counts as the student's chapter check",
+    "The chapter check done alone is scored the same way, so the pass mark is no longer used",
+    "Paste: Code.gs and App.gs. The lesson slides update themselves"
+   ]
+  },
+  {
+   "seq": 28,
+   "files": [
+    "App.gs",
+    "ComputingCode.gs"
+   ],
+   "notes": [
+    "Computing: a Computing door on the portal opens the students' Computing page (class tiles, name, PIN keypad), with the Spreadsheet Coaches open to their class and every Excel file they have checked",
+    "Computing students are listed in their own tab, Computing students, in the Teacher Hub sheet, and have their own PINs, apart from Science",
+    "Each file a Coach checks is saved to Drive (Worksheet Hub > Computing > class > sub-chapter > student code), every try kept, named by code, never by name",
+    "The Teacher Hub's new Computing tab: open each Coach to a class, the grid of newest tries with Drive links, Reset PIN, and which Coach files are in Drive",
+    "The Coaches and task files stay private in Drive (Worksheet Hub > Computing > Coaches and task files)",
+    "Paste or install: App.gs (changed) and ComputingCode.gs (new). The pages update themselves"
+   ]
+  },
+  {
+   "seq": 26,
+   "files": [
+    "App.gs",
+    "Code.gs",
+    "Hub.gs"
+   ],
+   "notes": [
+    "Students' names stay in your sheets: students sign in by typing their own name and PIN (no class list is sent to iPads, and the slides keep none)",
+    "Hand-ins are named by class and a student code (S001, S002…) instead of a name, and Claude marking sees only codes",
+    "Worksheets are checked for a Name line: students are told not to write there, and anything written on it is left out of the PDF they hand in; the Hub flags Name lines when you upload, with Cover it for me",
+    "The Rewards leaderboard shows initials; and Setup check has a switch so the Teacher Hub needs your Google account, not only the PIN"
+   ]
+  }
+ ],
+ "codePage": "https://claude.ai/artifact/DtsywvqNi7834ES2HZbUHs",
+ "classicRef": "f4c64f426b5978d6221b9788b24102aa183f9c07"
 }
