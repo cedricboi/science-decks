@@ -3091,6 +3091,7 @@ function BayUI(host) {
     hwOff();
     var msg = L.kind === 'panel' ? (L.panel === 'newNote' ? { t: 'open', id: '', mode: 'newNote' } : { t: 'panel', which: L.panel }) : { t: 'open', id: L.it.id, mode: L.mode, item: itemFor(L.it) };
     hw.want = { L: L, id: msg.id || '', mode: msg.mode || 'panel' };
+    var wait = hw.want; setTimeout(function () { if (hw.want === wait && !L.ready && !hw.win) slotText('This is taking a long time to open. Check your internet, then try again.', true); }, 45000);
     sizeHw();
     hwEnsure().then(function () { hwSend(msg); }).catch(function (e) { slotText(e.message, true); });
   }

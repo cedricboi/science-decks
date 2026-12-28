@@ -8990,14 +8990,16 @@
   }
   // The student page as Test Student sees it, in a phone-sized window.
   function studentPreview() {
-    busy('Opening the student page...');
+    var tab = null; try { tab = window.open('', '_blank'); if (tab) { tab.document.title = 'Student view'; tab.document.body.innerHTML = '<p style="font:700 28px system-ui;padding:40px;color:#07365F">Opening the Student Hub...</p>'; } } catch (e) { /* the box below */ }
+    if (!tab) busy('Opening the student page...');
     tcall('api_t_previewCode').then(function (p) {
       var url = p.url + (p.url.indexOf('?') >= 0 ? '&' : '?') + (p.bay ? 'next&see=' : 'preview=') + encodeURIComponent(p.code);
+      if (tab && !tab.closed) { tab.location.replace(url); return; }
       modal('<div class="row"><h2 style="margin:0">As a student sees it</h2><span class="spacer"></span><a class="btn quiet small" href="' + esc(url) + '" target="_blank" rel="noopener">Open in a new tab</a></div>' +
         '<p class="muted small">Signed in as Test Student. Anything you do here counts for Test Student only.</p>' +
         '<div class="phone' + (p.bay ? ' pad' : '') + '"><iframe title="The student page" src="' + esc(url) + '"></iframe></div><div class="foot"><button class="btn" id="pv-x">Close</button></div>', 'wide');
       $('pv-x').onclick = closeModal;
-    }).catch(function (e) { if (!/TEACHER_SIGNED_OUT/.test(e.message)) alertBox('Could not open', msg(e)); });
+    }).catch(function (e) { try { if (tab) tab.close(); } catch (x) { /* closed */ } if (!/TEACHER_SIGNED_OUT/.test(e.message)) alertBox('Could not open', msg(e)); });
   }
   /* ---------- helpers students see while they work, and what they tell you ---------- */
   H.extras = {};
