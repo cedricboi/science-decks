@@ -1638,7 +1638,7 @@ function api_t_dashboard(token) {
   return {
     title: APP_TITLE, school: APP_SCHOOL,
     classes: Object.keys(byClass).sort(), looks: (function () { try { return looksAll_(); } catch (e) { return {}; } })(), nice: classNice_(), backup: (function () { try { bkEnsure_(); } catch (e) { /* made next time */ } return bkSay_(); })(),
-    links: { student: (hubUrl_() || '').replace(/\?teacher$/, ''), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: liveBoardUrl_() + '?view=teacher', lessons: lessonSiteUrl_() },
+    links: { student: (hubUrl_() || '').replace(/\?teacher$/, ''), own: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: ownUrl_(liveBoardUrl_() + '?view=teacher'), lessons: lessonSiteUrl_() },
     worksheets: list,
     chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, coach: c.coach, topical: topicalAll_() }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
     attention: attention_(list.filter(function (w) { return !w.practice; }), now, follow.length, red, extraNeeds_(now, live)),
@@ -2757,7 +2757,7 @@ function api_t_previewCode(token) {
   if (!t) throw new Error('Add a student in class TEST (for example Test Student) to the Students tab first.');
   var code = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
   CacheService.getScriptCache().put('pv_' + code, JSON.stringify({ cls: t.cls, name: t.name }), 120);
-  return { code: code, url: (hubUrl_() || '').replace(/\?teacher$/, '') };
+  return { code: code, url: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')) };
 }
 function api_previewLogin(code) {
   var c = CacheService.getScriptCache(), v = c.get('pv_' + String(code || ''));
@@ -6304,4 +6304,15 @@ function api_t_done(token, cls, deckId, on) {
   deckId = clean_(deckId, 120); if (!deckId) throw new Error('Choose a lesson.');
   withLock_(function () { doneSet_(cls, deckId, !!on); }, 10000);
   return { ok: true, done: doneAll_() };
+}
+
+/* The web address in the school's own form (/a/macros/school/s/ID/exec), for the owner's own browser only: with two Google
+   accounts signed in, the plain form shows "Sorry, unable to open the file at present". Anyone else gets the plain one. */
+function ownUrl_(u) {
+  try {
+    if (!u || !isOwner_()) return u;
+    var d = String(Session.getEffectiveUser().getEmail() || '').split('@')[1] || '';
+    if (!d || /^(gmail|googlemail)\.com$/i.test(d)) return u;
+    return String(u).replace(/^https:\/\/script\.google\.com\/macros\/s\//, 'https://script.google.com/a/macros/' + d + '/s/');
+  } catch (e) { return u; }
 }

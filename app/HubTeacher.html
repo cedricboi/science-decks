@@ -12050,7 +12050,7 @@
   function bayDraw() {
     tcall('t_flags').then(function (f) {
       var box = $('st-bay'), v = f && f.BAY; if (!box || !v) return;
-      var o = BAY_OPT.filter(function (x) { return x[0] === v; })[0], l = (H.links || {}).student || '';
+      var o = BAY_OPT.filter(function (x) { return x[0] === v; })[0], l = (H.links || {}).own || (H.links || {}).student || '';
       box.hidden = false;
       box.innerHTML = s43Sec('by', '#5ED39C', 3, S43_IC.sh, 'New Student Hub', 'The seaplane bay: homework, my file, revise, arcade and me.',
         '<div class="nx-seg" role="group" aria-label="Who sees the new Student Hub">' + BAY_OPT.map(function (x) { return '<button type="button" data-bay="' + x[0] + '" aria-pressed="' + (x[0] === v) + '">' + x[1] + '</button>'; }).join('') + '</div><p class="s43-why">' + esc(o[2]) + '</p>' +
@@ -12091,7 +12091,7 @@
         '<div class="nx-acts"><button type="button" class="nx-btn sm ghost" data-st="keys">Keyboard shortcuts</button><button type="button" class="nx-btn sm ghost" data-st="news">What\'s new</button></div></section>' +
       '<section class="s43-card"><h2>Account</h2><p class="nx-muted">Your username, password and teacher PIN are in Admin, with the class lists and student sign-in.</p>' +
         '<div class="nx-acts"><button type="button" class="nx-btn sm" data-st="adm">Open Admin</button><button type="button" class="nx-btn sm ghost" data-st="acct">Username and password</button><button type="button" class="nx-btn sm ghost" data-st="pin">Teacher PIN</button><button type="button" class="nx-btn sm ghost" data-st="out">Sign out</button></div></section>' +
-      '<section class="s43-card"><h2>Links</h2><p class="nx-muted">Each opens in a new tab.</p><div class="nx-acts">' + (l.student ? '<a class="nx-btn sm ghost" href="' + esc(l.student) + '" target="_blank" rel="noopener">Student page</a>' : '') + (l.site ? '<a class="nx-btn sm ghost" href="' + esc(l.site) + '" target="_blank" rel="noopener">Class site</a>' : '') +
+      '<section class="s43-card"><h2>Links</h2><p class="nx-muted">Each opens in a new tab.</p><div class="nx-acts">' + (l.student ? '<a class="nx-btn sm ghost" href="' + esc(l.own || l.student) + '" target="_blank" rel="noopener">Student page</a>' : '') + (l.site ? '<a class="nx-btn sm ghost" href="' + esc(l.site) + '" target="_blank" rel="noopener">Class site</a>' : '') +
         (l.sheet ? '<a class="nx-btn sm ghost" href="' + esc(l.sheet) + '" target="_blank" rel="noopener">Sheet</a>' : '') + (l.folder ? '<a class="nx-btn sm ghost" href="' + esc(l.folder) + '" target="_blank" rel="noopener">Drive folder</a>' : '') +
         (l.lessons ? '<a class="nx-btn sm ghost" href="' + esc(l.lessons) + '" target="_blank" rel="noopener">Lesson site</a>' : '') + (l.liveboard ? '<a class="nx-btn sm ghost" href="' + esc(l.liveboard) + '" target="_blank" rel="noopener">Live Board</a>' : '') + '</div></section></div></div>';
     box.innerHTML = h;
@@ -14247,7 +14247,7 @@ function TBayUI(host) {
      Settings can put the look before release 52 back (lb_tbay = 0 on this device). */
   var TBF = { failed: false, sub: null, lxT: 0, titles: { adm: ['Class list and passwords', 'g_key'], rw: ['Points', 'g_cup'], cmp: ['Coach', 'g_laptop'], tr: ['All marks', 'n_i_sheet'], set: ['Settings', 'g_gear'], pg: ['Answers', 'n_i_slide'], lib: ['Upload', 'a_file'] } };
   function tbOn() { return !TBF.failed && document.documentElement.hasAttribute('data-tb'); }
-  function tbLook(on) { lsSet('lb_tbay', on ? '1' : '0'); var u = H.links && H.links.student; if (u) window.open(u + '?teacher', '_top'); else toast('Reload this page to see it.'); }
+  function tbLook(on) { lsSet('lb_tbay', on ? '1' : '0'); var u = H.links && (H.links.own || H.links.student); if (u) window.open(u + '?teacher', '_top'); else toast('Reload this page to see it.'); }
   function tbUpd() { if (tbOn() && TB.isOn()) TB.update(); }
   function tbBad(e) { if (!/TEACHER_SIGNED_OUT/.test(msg(e))) toast(msg(e)); tbUpd2(); }
   function tbUpd2() { if (tbOn() && TB.isOn()) { TB.hide(); TB.show(); } }   // draws again even when nothing changed (a button that was waiting)
