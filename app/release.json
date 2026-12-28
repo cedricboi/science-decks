@@ -1,7 +1,7 @@
 {
  "build": "2026-12-28-seats-and-attendance",
- "seq": 54,
- "ref": "0c4b33268a3eb6801e6d3f53955377580ddde331",
+ "seq": 55,
+ "ref": "df4e245dcecd772df3f259c32d8e2c94a5b482b6",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
   "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
@@ -56,7 +56,7 @@
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "276d250ae00bd0da965e3e26292986aab2181cd70695fabd96ff196db6da6826"
+   "sha256": "85c001e065971ec8535c4e6657c0af642453cc599c6b043513f4df79a0f848d8"
   },
   {
    "name": "Ink",
@@ -80,7 +80,7 @@
    "name": "Student",
    "type": "HTML",
    "path": "Student.html",
-   "sha256": "9b0316ee3c2f436d5d2fdac7660414eebadd280166cd78fe3240509be7fba3b8"
+   "sha256": "66dd163c36c6c3812cca908d1032ff0996143d98a57340a727c4c2b56d0277da"
   },
   {
    "name": "Styles",
@@ -109,9 +109,9 @@
  ],
  "pages": [
   {
-   "seq": 54,
+   "seq": 55,
    "build": "2026-12-28-seats-and-attendance",
-   "ref": "0c4b33268a3eb6801e6d3f53955377580ddde331",
+   "ref": "df4e245dcecd772df3f259c32d8e2c94a5b482b6",
    "needsServer": 52,
    "files": [
     {
@@ -132,7 +132,7 @@
     {
      "name": "HubTeacher",
      "path": "HubTeacher.html",
-     "sha256": "276d250ae00bd0da965e3e26292986aab2181cd70695fabd96ff196db6da6826"
+     "sha256": "85c001e065971ec8535c4e6657c0af642453cc599c6b043513f4df79a0f848d8"
     },
     {
      "name": "Ink",
@@ -152,7 +152,7 @@
     {
      "name": "Student",
      "path": "Student.html",
-     "sha256": "9b0316ee3c2f436d5d2fdac7660414eebadd280166cd78fe3240509be7fba3b8"
+     "sha256": "66dd163c36c6c3812cca908d1032ff0996143d98a57340a727c4c2b56d0277da"
     },
     {
      "name": "Styles",
