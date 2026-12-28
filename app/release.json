@@ -172,69 +172,6 @@
    ]
   },
   {
-   "seq": 52,
-   "build": "2026-12-28-seats-and-attendance",
-   "ref": "77c44e1ba6ffdc3d3f8726f7225df0251655abd6",
-   "needsServer": 52,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "3f7f18ab71b241bac64f28bb1f66df302b3ea34bf40223229d71ba31dcc0c271"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "9fe0305570a4159d77329904e73555748ea3ec5d4d2bc87447112010a20404af"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "5a10119a50d176573a33cad74d7f290b5da90eb7542ce9b8d78f000f6a7e1c7f"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
-    },
-    {
-     "name": "Writing",
-     "path": "Writing.html",
-     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
-    }
-   ]
-  },
-  {
    "seq": 51,
    "build": "2026-11-17-foil-packs",
    "ref": "d7177d96492cc9549eb1ffd8872b814d4ccbc36e",
@@ -274,64 +211,6 @@
      "name": "Rewards",
      "path": "Rewards.html",
      "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "96ed06c60bbf156794bd6960b69af900bba34df60ba622a4216d72b028147521"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "414fca89377be8f196b039cd5ed363d80c2affb26660febf417df77aaaa912fc"
-    }
-   ]
-  },
-  {
-   "seq": 50,
-   "build": "2026-11-16-costume-packs",
-   "ref": "6314be422dfd341176d827771b2d396b484576a6",
-   "needsServer": 50,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "075babaa86905ebdcc9f11a3c7c67809a302199a69028990d8cacf31e5fd0f59"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "2ded6565b2912e47581c32c70d6c701534e8b125b77825e754fb0ba104eefe77"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "cce996f94a63554ce104849f56ca3b817ba712cf1987989d5054af362b922952"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "4dd012fb7bcbe677e50c26f27fd48573d25212db0a4a7b5e9d4cfb4b6184b40c"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "939bc5598496d9b84a666ff4bb2fef4b0f2f9e0c8fa1b4a9eaa2ec4fab8ff463"
     },
     {
      "name": "Student",
@@ -395,64 +274,6 @@
      "name": "Student",
      "path": "Student.html",
      "sha256": "d485f2971263865ac376088b42d75105a32c0f09c58f73cee52ae012abbe5668"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-    }
-   ]
-  },
-  {
-   "seq": 48,
-   "build": "2026-11-11-cinema-library",
-   "ref": "f4c64f426b5978d6221b9788b24102aa183f9c07",
-   "needsServer": 47,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "e3e256ef53ee2a4a72ce096097f4fafd13a28fc57dbb42084d7d40cba722b449"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "aefb2c8215c0a5370a7f3545e7ffe57066bc57110e2254a8706c380ab29665ad"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "5e6a107caa27cc1304aa718a5ced8317375c4167b3eabba67be31ffbb02ac225"
     },
     {
      "name": "Styles",
@@ -544,64 +365,6 @@
      "name": "Homework",
      "path": "Homework.html",
      "sha256": "6bf9d3dc2557396d88942ba2fa98a7c57785624adc43040fb233936421c89caa"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "2b8a976d944264d9b6a418403ba284d8cfc2b53d74fbfd5cb6b67b8b1c639884"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "0cf8a5a6a7b21d580d18a05954c3f072825df78246838bbceb29f465e02833d9"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "a8fa2216528ea0f440d07f21c7a1ad202c3a90495475abb5ad66115e92b731d4"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "042389a495aeb15ce5aab4de195de3ee81673bdff403b25e40297cba6aae8331"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "e094882873e26324cd58c7698fffb057825e242c347ef9fb36cdc9654fb9be37"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "a411588a5a5cec30f39f29fc8b35ef19817d2566869b4cebca78bec619cb08fa"
-    }
-   ]
-  },
-  {
-   "seq": 45,
-   "build": "2026-10-31-binder-fullscreen",
-   "ref": "600e50531be71b6862fe5dd3ff5ae0b0e5001925",
-   "needsServer": 34,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "213f4e83261ad1280649cd903d608617a2331a6e458a6c147fa10cf03acd0a96"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "a37a272202a789c7532afbd61d48537eddd1fc252ddf051fc39af08c5a1b9100"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "7f644ffccc5a569b6646743669448ce8f672a3324414febe24b025c7dedff76f"
     },
     {
      "name": "HubTeacher",
