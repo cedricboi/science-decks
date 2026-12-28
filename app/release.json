@@ -1,7 +1,7 @@
 {
  "build": "2026-12-28-seats-and-attendance",
- "seq": 52,
- "ref": "77c44e1ba6ffdc3d3f8726f7225df0251655abd6",
+ "seq": 53,
+ "ref": "74c1a9b9767de3efbd145b7a792cf7e30ce4b14c",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
   "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
@@ -50,13 +50,13 @@
    "name": "Hub",
    "type": "SERVER_JS",
    "path": "Hub.gs",
-   "sha256": "0e754f482bf486055dd40fa6c867230cd1ea73a3e6f56e418414c4049f96c220"
+   "sha256": "1506332667d3214aaba887f930ee9e6fd9565e5b767191eda956509e354497c4"
   },
   {
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "9fe0305570a4159d77329904e73555748ea3ec5d4d2bc87447112010a20404af"
+   "sha256": "68055ad46a19b55231577cda6baeec6fab973c0f64dd894d00f155e7df56ec2b"
   },
   {
    "name": "Ink",
@@ -108,6 +108,69 @@
   }
  ],
  "pages": [
+  {
+   "seq": 53,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "74c1a9b9767de3efbd145b7a792cf7e30ce4b14c",
+   "needsServer": 52,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "3f7f18ab71b241bac64f28bb1f66df302b3ea34bf40223229d71ba31dcc0c271"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "68055ad46a19b55231577cda6baeec6fab973c0f64dd894d00f155e7df56ec2b"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "5a10119a50d176573a33cad74d7f290b5da90eb7542ce9b8d78f000f6a7e1c7f"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
+    },
+    {
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
+    }
+   ]
+  },
   {
    "seq": 52,
    "build": "2026-12-28-seats-and-attendance",
