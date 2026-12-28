@@ -3069,6 +3069,7 @@ function BayUI(host) {
   var hw = { frame: null, win: null, origin: '', q: [], want: null, link: '' };
   function okOrigin(o) { return /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(o || ''); }
   function hubLink() {
+    if (me && me.own) return Promise.resolve(me.own);   // Student view in the teacher's own browser
     var l = (D && (D.hub || (D.me && D.me.hub))) || hw.link;
     if (l) return Promise.resolve(l);
     // a server without the hub link in s_home: the release-33 call still has it
@@ -3292,7 +3293,18 @@ function BayUI(host) {
 
   /* ---------- start: paint first from this student's own snapshot, then ask the server ---------- */
   me = loadMe(); if (LAP) { var rem = document.querySelector('.po-remember'); if (rem) rem.innerHTML = 'On a laptop, sign out when you finish.'; }
-  if (me && me.st) openApp(); else startPortal();
+  function begin() { if (me && me.st) openApp(); else startPortal(); }
+  // Student view in the Teacher Hub: ?see=CODE signs in as Test Student, for this page only (nothing is kept).
+  if (window.google && google.script && google.script.url && google.script.url.getLocation) {
+    var begun = false, late = setTimeout(function () { if (!begun) { begun = true; begin(); } }, 2500);
+    google.script.url.getLocation(function (loc) {
+      var code = loc && loc.parameter && loc.parameter.see; clearTimeout(late);
+      if (!code) { if (!begun) { begun = true; begin(); } return; }
+      begun = true; stopPolling();
+      call('apiStSee', code).then(function (r) { me = { cls: r.cls, name: r.name, st: r.st, own: r.own, see: 1 }; LAP = true; D = null; V = ''; local = freshLocal(); openApp(); })
+        .catch(function (e) { me = null; startPortal(); poMsg(e.message); });
+    });
+  } else begin();
 })();
 </script>
 

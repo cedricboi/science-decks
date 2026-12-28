@@ -2756,8 +2756,8 @@ function api_t_previewCode(token) {
   var t = getStudents_().filter(function (x) { return x.cls === 'TEST'; })[0];
   if (!t) throw new Error('Add a student in class TEST (for example Test Student) to the Students tab first.');
   var code = Utilities.getUuid().replace(/-/g, '').slice(0, 16);
-  CacheService.getScriptCache().put('pv_' + code, JSON.stringify({ cls: t.cls, name: t.name }), 120);
-  return { code: code, url: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')) };
+  CacheService.getScriptCache().put('pv_' + code, JSON.stringify({ cls: t.cls, name: t.name, own: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')) }), 120);
+  return { code: code, bay: bayFor_('TEST'), url: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')) };
 }
 function api_previewLogin(code) {
   var c = CacheService.getScriptCache(), v = c.get('pv_' + String(code || ''));
@@ -6315,4 +6315,15 @@ function ownUrl_(u) {
     if (!d || /^(gmail|googlemail)\.com$/i.test(d)) return u;
     return String(u).replace(/^https:\/\/script\.google\.com\/macros\/s\//, 'https://script.google.com/a/macros/' + d + '/s/');
   } catch (e) { return u; }
+}
+
+/* Student view: the short code from the Teacher Hub, swapped once for a Test Student sign-in on the Student Hub. */
+function apiStSee(code) {
+  var c = CacheService.getScriptCache(), k = 'pv_' + String(code || '').slice(0, 40), v = c.get(k);
+  if (!v) throw new Error('This preview has run out. Open it again from the Teacher Hub.');
+  c.remove(k);
+  var p = JSON.parse(v), s = hubFindStudent_(hubNormClass_(p.cls), p.name);
+  if (!s || s.cls !== 'TEST') throw new Error('Test Student is not on the Students tab.');
+  var a = acctGet_(acctId_(s.cls, s.name)), st = stIssue_({ cls: s.cls, name: s.name }, a ? a.v || 0 : '-');
+  return { cls: s.cls, name: s.name, st: st, own: p.own || '' };
 }
