@@ -17,7 +17,7 @@
 //   /exec?phone           the teacher's phone during a lesson (release 34; paired with a code from the Hub)
 //   ?classic              any page as it was in release 33 (the fallback while the new pages settle in)
 
-var APP_BUILD = '2026-11-16-costume-packs';
+var APP_BUILD = '2026-12-28-seats-and-attendance';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -37,7 +37,7 @@ function doGet(e) {
   }
   if (p.view === 'teacher') return lbDoGet_(e);
   if (p.projector !== undefined) return projectorPage_(e);
-  if (p.computing !== undefined) return cmpPage_(e);
+  // ?computing (release 28 to 51) is learnwithmrcedric now: it falls through to the student page.
   if (p.teacher !== undefined) return hubDoGet_(e);
   if (p.embed === 'ms' || p.hw !== undefined || p.preview !== undefined) return hubDoGet_(e);
   return lbDoGet_(e);
@@ -319,6 +319,7 @@ function endOtherClasses_(cls) {
     if (!ctl.lesson) return;
     // How long it ran: to its last slide change (a laptop opened in the next room checks in, but turns no slides).
     try { noteLessonLength_(c, ctl.lesson.at || 0, Math.min(Date.now(), lastTurn_(r.id, c, ctl))); } catch (err) { /* only for the timetable */ }
+    doneCheck_(r.id, c);
     ctl = apiSetControlNoPin_(r.id, c, { follow: false, pause: false, hold: false, to: 0, from: 0 });
     noteLessonEnd_(ctl);
     ctl.lesson = null;
@@ -392,7 +393,14 @@ function devOk_(tk) {
   var cache = CacheService.getScriptCache(), mark = pinMark_(), seen = cache.get('dvk_' + tk);
   if (seen) return seen === mark;
   var hit = devList_().filter(function (d) { return d.tk === tk && d.until > Date.now(); })[0];
-  if (hit && hit.p === mark) { cachePut_('dvk_' + tk, mark, 21600); return true; }
+  if (hit && hit.p === mark) {
+    cachePut_('dvk_' + tk, mark, 21600);
+    // Release 52: a phone in use never runs out. Its year starts again, at most once a month.
+    if (hit.until < Date.now() + (DEVICE_DAYS - 30) * 86400000) {
+      try { withLock_(function () { var L = devList_(); L.forEach(function (d) { if (d.tk === tk) d.until = Date.now() + DEVICE_DAYS * 86400000; }); PropertiesService.getScriptProperties().setProperty('dv_list', JSON.stringify(L)); }, 3000); } catch (err) { /* next time */ }
+    }
+    return true;
+  }
   return false;
 }
 /* Called with the PIN just typed (or a Teacher Hub sign-in): a device key for this phone or laptop. */
@@ -1092,7 +1100,7 @@ function showLinks() {
 // that changed server code, which of Code.gs, Hub.gs, App.gs and appsscript.json changed. Those are the only files
 // ever pasted by hand (Google lets a script change its own code only through a Cloud project). Setup check and the
 // Home card say which files to paste, with the code page's link; nothing else is ever pasted.
-var APP_SEQ = 50;   // the release number of this server code (newer releases have bigger numbers)
+var APP_SEQ = 52;   // the release number of this server code (newer releases have bigger numbers)
 /* The server files changed by releases newer than this one, and what those releases bring. */
 function updServerNeeded_(rel) {
   var files = {}, notes = [], latest = 0;
@@ -1124,7 +1132,7 @@ function api_t_updateUndo(token) { teacher_(token); throw new Error('Updates are
 
 /* ---------- pages that update themselves from the lesson site ---------- */
 //
-// The pages (Teacher, Student, HubTeacher, Homework, Guide, Rewards, Ink, Styles) come from the newest release in the
+// The pages (Teacher, Student, HubTeacher, Homework, Writing, Guide, Rewards, Ink, Styles) come from the newest release in the
 // app folder of the lesson repository whose server code this script already has: release.json lists page sets,
 // newest first, each with the commit holding it, the server release it needs (needsServer) and each file's SHA-256.
 // A page is read at that commit, checked against its SHA-256, and kept in the cache (packed) for six hours, so a
@@ -1133,7 +1141,7 @@ function api_t_updateUndo(token) { teacher_(token); throw new Error('Updates are
 // owner's switch, PAGES_LOCAL) means the copy pasted into this script, which always works.
 var PAGES_REPO = 'cedricboi/science-decks', PAGES_RAW = 'https://raw.githubusercontent.com/';
 var PAGES_REL_SECS = 600, PAGES_KEEP_SECS = 21600, PAGES_CHUNK = 90000;
-var PAGE_NAMES = ['Teacher', 'Student', 'HubTeacher', 'Homework', 'Guide', 'Rewards', 'Ink', 'Styles', 'Computing', 'Phone'];
+var PAGE_NAMES = ['Teacher', 'Student', 'HubTeacher', 'Homework', 'Writing', 'Guide', 'Rewards', 'Ink', 'Styles', 'Computing', 'Phone'];
 /* The teacher's phone (release 34). It comes from the lesson site only: if the site cannot be reached, the release-33
    phone page opens instead. */
 function phonePage_(e) {
@@ -1294,6 +1302,11 @@ function chaptersAll_() {
         name: String(g.name || ''), num: m ? m[1] : '', decks: decks });
     });
   });
+  // Release 52: Computing's chapters stand beside the others, with their Coaches.
+  try {
+    cmpChapters_().forEach(function (c) { var x = out.filter(function (o) { return o.key === c.key; })[0]; if (x) x.coaches = c.coaches; else out.push(c); });
+  } catch (err) { /* the list of Coaches did not load */ }
+  try { ownPlace_(out); } catch (err) { /* the lesson site's chapters only */ }
   CH_MEMO_.all = out;
   return out;
 }
@@ -1308,7 +1321,8 @@ function chapterOfTitle_(title) {
   if (!m) return null;
   // a lesson with that number (3.2, or 3.2a), or a lesson that is the whole chapter (1, for 1.2)
   var num = m[1] + '.' + m[2], hits = chaptersAll_().filter(function (c) {
-    return c.decks.some(function (d) { return d.num === num || d.num === m[1] || (d.num.indexOf(num) === 0 && /^[a-z]$/i.test(d.num.slice(num.length))); });
+    if (c.own && c.num === m[1]) return true;
+    return c.decks.some(function (d) { return d.num === num || d.num === m[1] || (c.num === m[1] && /^L\d+$/.test(d.num)) || (d.num.indexOf(num) === 0 && /^[a-z]$/i.test(d.num.slice(num.length))); });
   });
   return hits.length === 1 ? hits[0] : null;
 }
@@ -1384,7 +1398,7 @@ function api_t_chapters(token) {
       counts[k] = (counts[k] || 0) + 1;
     });
   } catch (err) { counts = {}; }
-  return { chapters: chaptersAll_().map(function (c) { return { key: c.key, subject: c.subject, subjectName: c.subjectName, color: c.color, name: c.name, num: c.num, lessons: c.decks.length, worksheets: counts[c.key] || 0 }; }), given: given };
+  return { chapters: chaptersAll_().map(function (c) { return { key: c.key, subject: c.subject, subjectName: c.subjectName, color: c.color, name: c.name, num: c.num, lessons: c.decks.length, worksheets: counts[c.key] || 0, coaches: c.coaches ? c.coaches.map(function (x) { return { id: x.id, title: x.title, kind: x.kind }; }) : undefined, own: c.own ? 1 : undefined }; }), coach: (function () { try { return cmpDash_(); } catch (e) { return { open: {}, n: {} }; } })(), given: given };
 }
 /* Give a chapter to a class (all its slides open for revision now; its homework comes as each part is taught), or
    take it back (its slides close; homework already set stays). */
@@ -1400,10 +1414,12 @@ function api_t_chapterGive(token, key, cls, on) {
     var keys = Object.keys(g).sort(function (a, b) { return g[a] - g[b]; });
     while (keys.length > CH_MAX_GIVEN) delete g[keys.shift()];
     if (Object.keys(g).length) props.setProperty(k, JSON.stringify(g)); else props.deleteProperty(k);
+    if (ch.coaches) { cmpOpenMany_(cls, ch.coaches.map(function (x) { return x.id; }), !!on); if (on && ch.coaches.length) frontSet_(cls, 'c:' + ch.coaches[0].id); }
     return allocManyRaw_(cls, ch.decks.map(function (d) { return d.id; }), !!on);
   }, 10000);
   try { CacheService.getScriptCache().remove('lb_teachnext'); } catch (err) { /* refreshed in a minute */ }
-  return { ok: true, given: chGivenAll_(), alloc: alloc, lessons: ch.decks.length };
+  try { verBump_('cls_' + c); } catch (err) { /* a minute late */ }
+  return { ok: true, given: chGivenAll_(), alloc: alloc, lessons: ch.decks.length, coach: ch.coaches ? cmpDash_() : undefined };
 }
 /* Set (or clear) a worksheet's chapter by hand. '-' means: not in any chapter. */
 function api_t_setChapter(token, id, key) {
@@ -2144,9 +2160,10 @@ function t_pairJoin(k, device) {
   r.state = 'asked';
   r.device = clean_(device || 'Phone', 40);
   r.code = String(1000 + Math.floor(Math.random() * 9000));
+  r.pic = PAIR_PICS[Math.floor(Math.random() * PAIR_PICS.length)];
   r.w = Utilities.getUuid().replace(/-/g, '');
   pairPut_(k, r, 300);
-  return { ok: true, code: r.code, w: r.w };
+  return { ok: true, code: r.code, pic: r.pic, w: r.w };
 }
 /* The laptop: the teacher types the code shown on the phone. */
 function t_pairConfirm(token, k, code) {
@@ -2213,11 +2230,95 @@ function nextFlag_() {
   }
   return /^(off|test|on)$/.test(v) ? v : 'test';
 }
-function t_flags(token) { teacher_(token); return { NEXT: nextFlag_() }; }
+function t_flags(token) { teacher_(token); return { NEXT: nextFlag_(), BAY: bayFlag_() }; }
+/* Release 52: the seaplane bay, the Student Hub's new home. off, test (the TEST class only) or on (every class). */
+function bayFlag_() {
+  var v = '';
+  try { v = CacheService.getScriptCache().get('flag_bay'); } catch (err) { v = ''; }
+  if (!v) {
+    v = PropertiesService.getScriptProperties().getProperty('BAY') || 'test';
+    try { CacheService.getScriptCache().put('flag_bay', v, 600); } catch (err) { /* fine */ }
+  }
+  return /^(off|test|on)$/.test(v) ? v : 'test';
+}
+function bayFor_(cls) { var v = bayFlag_(); return v === 'on' || (v === 'test' && String(cls).toUpperCase() === 'TEST') || cmpOpenFor_(cls).length > 0; }   // Coaches are in the bay's My file
 function t_flag(token, name, value) {
   teacher_(token);
+  if (name === 'BAY' && /^(off|test|on)$/.test(String(value))) {
+    // Students get the pages the bay lives in only while the New version switch is on, so On turns it on, and the
+    // others put it back to what it was before.
+    var pr = PropertiesService.getScriptProperties(), nx = nextFlag_(), was = pr.getProperty('NEXT_WAS');
+    if (value === 'on' && nx !== 'on') { pr.setProperty('NEXT_WAS', nx); t_flag(token, 'NEXT', 'on'); }
+    if (value !== 'on' && was) { t_flag(token, 'NEXT', was); pr.deleteProperty('NEXT_WAS'); }
+    pr.setProperty('BAY', String(value));
+    CacheService.getScriptCache().put('flag_bay', String(value), 600);
+    return { NEXT: nextFlag_(), BAY: String(value) };
+  }
   if (name !== 'NEXT' || !/^(off|test|on)$/.test(String(value))) throw new Error('Unknown setting.');
   PropertiesService.getScriptProperties().setProperty('NEXT', String(value));
   CacheService.getScriptCache().put('flag_next', String(value), 600);
   return { NEXT: String(value) };
+}
+
+/* ---------- Release 52: chapters the teacher makes in the Library ----------
+   CH_OWN  [{ s: subject id, sn: subject name, n: "10", t: "Heat" }]   a chapter with no slides on the lesson site yet.
+   It has the key that chapter would have there ("science:10"), so once its first slides are up the two are one chapter,
+   with the worksheets and notes already in it. */
+var CH_OWN_MAX = 80;
+function ownChapters_() { var v = parseJson_(PropertiesService.getScriptProperties().getProperty('CH_OWN')); return Array.isArray(v) ? v : []; }
+function ownKey_(x) { return x.s + ':' + String(x.n).toLowerCase(); }
+function ownSave_(L) { var p = PropertiesService.getScriptProperties(); if (L.length) p.setProperty('CH_OWN', JSON.stringify(L)); else p.deleteProperty('CH_OWN'); CH_MEMO_ = {}; }
+/* Puts them in their places among the lesson site's chapters: after the last smaller number of the same subject. */
+function ownPlace_(out) {
+  ownChapters_().forEach(function (x) {
+    var k = ownKey_(x), at = -1, first = -1, like = null;
+    if (out.some(function (c) { return c.key === k; })) return;
+    out.forEach(function (c, i) { if (c.subject !== x.s) return; like = c; if (first < 0) first = i; if (c.num && parseFloat(c.num) <= parseFloat(x.n)) at = i; });
+    out.splice(at >= 0 ? at + 1 : first >= 0 ? first : out.length, 0, { key: k, subject: x.s, subjectName: like ? like.subjectName : x.sn, color: like ? like.color : '', name: 'Chapter ' + x.n + (x.t ? ' — ' + x.t : ''), num: String(x.n), decks: [], own: true });
+  });
+  return out;
+}
+function api_t_chapterAdd(token, sub, subName, num, title) {
+  teacher_(token);
+  CH_MEMO_ = {};
+  var n = String(num || '').trim().toLowerCase(), t = hubClean_(String(title || '')).slice(0, 80), sn = hubClean_(String(subName || '')).slice(0, 60);
+  if (!/^\d{1,2}[a-z]?$/.test(n) || !Number(n.replace(/\D/g, ''))) throw new Error('Type the chapter\'s number, such as 10.');
+  n = n.replace(/^0+/, '');
+  var s = String(sub || '').trim();
+  if (!s) {
+    if (!sn) throw new Error('Type the name of the subject.');
+    var hit = chaptersAll_().filter(function (c) { return String(c.subjectName).toLowerCase() === sn.toLowerCase(); })[0];
+    s = hit ? hit.subject : sn.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'subject';   // the id the lesson upload would give it
+  }
+  var has = chapterByKey_(s + ':' + n);
+  if (!has) withLock_(function () {
+    var L = ownChapters_();
+    if (L.length >= CH_OWN_MAX) throw new Error('That is ' + CH_OWN_MAX + ' chapters without slides. Remove one first.');
+    L.push({ s: s, sn: sn || s, n: n, t: t });
+    ownSave_(L);
+  }, 10000);
+  var r = api_t_chapters(token);
+  r.key = s + ':' + n; r.had = !!has;
+  return r;
+}
+/* A new name for a chapter made here. Its number is its place, so that stays. */
+function api_t_chapterName(token, key, title) {
+  teacher_(token);
+  withLock_(function () {
+    var L = ownChapters_(), x = L.filter(function (o) { return ownKey_(o) === String(key); })[0];
+    if (!x) throw new Error('That chapter has slides, so its name comes from the lesson site.');
+    x.t = hubClean_(String(title || '')).slice(0, 80);
+    ownSave_(L);
+  }, 10000);
+  return api_t_chapters(token);
+}
+/* Take out a chapter made here. Only an empty one goes, so nothing in it can be lost. */
+function api_t_chapterRemove(token, key) {
+  teacher_(token);
+  CH_MEMO_ = {};
+  key = String(key || '');
+  var used = (topicalAll_()[key] || []).length || rsAll_(true).some(function (r) { return r.ch === key; }) || getAssignments_().some(function (a) { return chapterOfWs_(a) === key; });
+  if (used) throw new Error('This chapter still has things in it. Take them out first.');
+  withLock_(function () { ownSave_(ownChapters_().filter(function (o) { return ownKey_(o) !== key; })); }, 10000);
+  return api_t_chapters(token);
 }

@@ -1072,6 +1072,7 @@ function lbDoPost_(e) {
     else if (d && d.api === 'sq') { PIN_INCLASS_ = true; checkPin_(d.pin); out = sqControl_(d); }
     else if (d && d.api === 'sqans') out = sqAnswer_(d);
     else if (d && d.api === 'sqjoin') out = sqJoin_(d);
+    else if (d && d.api === 'xtlb') out = xtBoard_(d);
     else if (d && d.api === 'review') out = review_(d);
     else if (d && d.api === 'results') { PIN_INCLASS_ = true; out = slideResults_(d); }
     else if (d && d.api === 'gatehelp') out = gateHelp_(d);
@@ -1149,7 +1150,7 @@ function receiveDeckBatch_(d) {
   var all = Array.isArray(lb.allQuestions) ? lb.allQuestions : null;
   // Release 34: two different deck files may not share one topic id (their questions and slide numbers would mix).
   if (lb.deckUrl && /^https:\/\//.test(lb.deckUrl)) {
-    var kd = findDeck_(deckId), bare = function (u) { return String(u || '').split('#')[0].split('?')[0].replace(/\.html?$/i, '').replace(/\/+$/, '').toLowerCase(); };
+    var kd = findDeck_(deckId), bare = function (u) { return String(u || '').split('#')[0].split('?')[0].replace(/\.html?$/i, '').replace(/\/index$/i, '').replace(/\/+$/, '').toLowerCase(); };
     if (kd && kd.link && /^https:\/\//.test(kd.link) && bare(kd.link) !== bare(lb.deckUrl) && String(lb.deckUrl).indexOf(lessonSite_()) === 0 && String(kd.link).indexOf(lessonSite_()) === 0) {
       cachePut_('tid_clash', JSON.stringify({ id: deckId, a: bare(kd.link), b: bare(lb.deckUrl), at: Date.now() }), 21600);
       return { ok: false, error: 'Two decks share one topic id.', clash: true, acceptedIds: [] };
@@ -1518,10 +1519,11 @@ function apiPhoneRoomNoPin_(deckId, cls) {
   // (on the slides while you are not presenting). at is the slide they are on.
   roster.forEach(function (s, i) {
     var k = normName_(s.name);
-    if (absent.indexOf(k) >= 0) { out.absent.push(s.name); out.who.push({ n: s.name, s: 'absent' }); return; }
-    out.total++;
     var x = null;
     try { x = got[keys[i]] ? JSON.parse(got[keys[i]]) : null; } catch (err) { x = null; }
+    // Marked absent, but on the slides now: they came late, so they count as here.
+    if (absent.indexOf(k) >= 0 && (!x || now - x.at > 30 * 60000)) { out.absent.push(s.name); out.who.push({ n: s.name, s: 'absent' }); return; }
+    out.total++;
     if (!x || now - x.at > 30 * 60000) { out.notIn.push(s.name); out.who.push({ n: s.name, s: 'out' }); return; }
     var here = Number(x.slide) || 0;
     if (x.away || now - x.at > gone) {
@@ -1959,6 +1961,8 @@ function hubRequest_(d) {
     var known = allDeckParts_();
     out.classes = teachNext_(known);
     out.parts = known;   // every lesson's parts, for the part picker on the Hub's Teach tab
+    out.done = doneAll_();   // lessons finished with each class
+    out.front = frontAll_();   // what is on each class's front page, when the teacher picked it
     out.alloc = allocAll_();   // the lessons open to each class for revision
     out.taught = taughtAll_();   // when each part was taught to each class (release 24)
   }
@@ -2011,6 +2015,7 @@ function lastTaught_(cls) {
 function noteTaught_(deckId, cls, from, to, title) {
   PropertiesService.getScriptProperties().setProperty(lastTaughtKey_(cls),
     JSON.stringify({ deckId: deckId, t: clean_(title, 80), from: from || 0, to: to || 0, n: from || 1, at: Date.now() }));
+  frontForget_(cls);
   try { noteTaughtLog_(deckId, cls, from, to); } catch (err) { /* only for the Hub's chapter pages */ }
 }
 function noteReached_(deckId, cls, n) {
@@ -2053,7 +2058,7 @@ function teachNextRaw_(known) {
     try { rec = deckSlides_(id, 0); } catch (err) { rec = null; }
     return (memo[id] = { lessons: rec && rec.lessons ? rec.lessons : [], slides: rec && rec.dom ? rec.dom.length : 0 });
   };
-  return classes.map(function (cls) {
+  return frontNext_(classes.map(function (cls) {
     var out = { cls: cls, running: null, last: null, next: null };
     var r = run[cls];
     if (r) out.running = { deck: info(r.id), lesson: r.lesson, from: r.from, to: r.to, at: r.at };
@@ -2071,15 +2076,15 @@ function teachNextRaw_(known) {
       out.next = { deck: info(lt.deckId), part: -1, t: 'Carry on from slide ' + Math.max(1, lt.n || 1), from: 0, to: 0, carry: lt.n || 1 };
       return out;
     }
-    var here = -1;
+    var here = -1, fin = doneFor_(cls);   // a lesson already finished with this class is passed over
     order.forEach(function (x, i) { if (x.id === lt.deckId) here = i; });
-    var nx = here >= 0 ? order.slice(here + 1).filter(function (x) { return x.subject === order[here].subject; })[0] : null;
+    var nx = here >= 0 ? order.slice(here + 1).filter(function (x) { return x.subject === order[here].subject && !fin[x.id]; })[0] : null;
     if (nx) {
       var np = parts(nx.id), first = np.lessons[0];
       out.next = { deck: info(nx.id), part: first ? 0 : -1, t: first ? first.t : 'The whole lesson', from: first ? first.from : 0, to: first ? first.to : 0 };
     }
     return out;
-  });
+  }), info, parts);
 }
 
 /* Checks the teacher PIN for changing a locked name on an iPad. After ten wrong
@@ -3203,7 +3208,7 @@ function apiGetControl(pin, deckId, cls, c) {
 function ctlForIpad_(c, leadRaw) {
   var lead = liveLead_(leadRaw);
   return { follow: c.follow, pause: c.pause, msg: c.msg, to: c.to, check: c.check, hold: c.hold, rel: c.rel, relAll: c.relAll,
-    vid: c.vid, hooks: c.hooks, lead: lead ? { id: lead.id, n: lead.n, at: lead.at, fresh: Date.now() - (lead.alive || lead.at) < 45000 } : null };
+    vid: c.vid, hooks: c.hooks, lead: lead ? { id: lead.id, n: lead.n, at: lead.at, step: lead.step || 0, sat: lead.sat || 0, fresh: Date.now() - (lead.alive || lead.at) < 45000 } : null };
 }
 /* The presenter (the deck opened with #present) says which slide it is on. */
 function presenterLead_(d) {
@@ -3218,9 +3223,10 @@ function presenterLead_(d) {
   if (d.kind) lead.kind = clean_(d.kind, 20);
   if (d.total) lead.total = Math.round(Number(d.total) || 0);
   if (d.title) lead.title = clean_(d.title, 80);
+  if (d.cmd) lead.cmd = clean_(d.cmd, 60);
   if (d.steps) lead.steps = Math.max(0, Math.round(Number(d.steps) || 0));
   cachePut_(leadKey_(deckId, cls), JSON.stringify(lead), 21600);
-  if (!old || old.n !== n || (old.step || 0) !== step) bumpLive_(deckId, cls);
+  if (!old || old.n !== n || (old.step || 0) !== step || (old.cmd || '') !== (lead.cmd || '')) bumpLive_(deckId, cls);
   finishEnds_(deckId, cls);
   try { if (n) noteReached_(deckId, cls, n); } catch (err) { /* only for Teach next */ }
   var c = getCtl_(deckId, cls);
@@ -3631,7 +3637,8 @@ function today_() {
   return Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
 }
 function absentKey_(cls) { return 'abs_' + normClass_(cls) + '_' + today_(); }
-function readAbsent_(cls) { return []; }   // students not signed in during the lesson show as Not in
+/* Release 52: students marked absent in today's newest attendance for the class (Hub.gs). */
+function readAbsent_(cls) { return atAbsentNames_(cls).map(normName_); }
 function apiSetAbsent(pin, cls, name, on) {
   checkPin_(pin);
   var list = readAbsent_(cls).filter(function (n) { return n !== normName_(name); });
@@ -3733,6 +3740,51 @@ function slideResults_(d) {
   r.questions.forEach(function (q) { delete q.missing; delete q.byOk; q.wrong = null; (q.choices || []).forEach(function (c) { delete c.names; }); });
   r.ok = true;
   return r;
+}
+
+/* ------------------------------------------------------------------ */
+/* Exit ticket leaderboard (the exit tickets in the 2027 decks)        */
+/* ------------------------------------------------------------------ */
+/* The exit tickets keep score on each iPad, like Kahoot: up to 1000 points for a fast correct answer, plus up to 500
+   for a streak. When a round ends, each iPad sends its running total ({op:'put'}) and gets back its place in the
+   class. The projector asks with the PIN ({op:'get'}) and gets names and points, so the board can show a named
+   leaderboard between rounds and at the end. Only the score is kept, never an answer or a drawing, in the cache for
+   six hours, one entry per student per ticket: xl_<deck>_<ticket>_<account> = { p: points, r: round, at }. */
+var XL_KEEP = 21600, XL_ROUND_MAX = 1500;
+function xlKey_(deckId, tid, aid) { return 'xl_' + String(deckId).slice(0, 80) + '_' + String(tid).slice(0, 40) + '_' + aid; }
+/* Everyone in the class with a score on this ticket, best first. Equal scores share a place. */
+function xlRows_(deckId, tid, cls) {
+  var key = rosterClass_(cls), list = key ? (readRoster_()[key] || []) : [];
+  var keys = list.map(function (s) { return xlKey_(deckId, tid, acctId_(key, s.name)); });
+  var got = keys.length ? CacheService.getScriptCache().getAll(keys) : {}, rows = [];
+  list.forEach(function (s, i) {
+    var raw = got[keys[i]], x = null;
+    if (!raw) return;
+    try { x = JSON.parse(raw); } catch (err) { x = null; }
+    if (x) rows.push({ name: s.name, pts: Number(x.p) || 0, r: Number(x.r) || 0, at: Number(x.at) || 0, aid: keys[i] });
+  });
+  rows.sort(function (a, b) { return b.pts - a.pts || a.at - b.at || String(a.name).localeCompare(String(b.name)); });
+  var place = 0, last = null;
+  rows.forEach(function (x, i) { if (x.pts !== last) { place = i + 1; last = x.pts; } x.place = place; });
+  return rows;
+}
+function xtBoard_(d) {
+  var deckId = clean_(d.topicId, 120), tid = clean_(d.tid, 60);
+  if (!deckId || !/^xt-[A-Za-z0-9-]+$/.test(tid)) return { ok: false, error: 'No exit ticket.' };
+  if (d.op === 'get') {
+    PIN_INCLASS_ = true;
+    checkPin_(d.pin);
+    var rows = xlRows_(deckId, tid, d.cls);
+    return { ok: true, of: rows.length, rows: rows.slice(0, 40).map(function (x) { return { name: x.name, pts: x.pts, place: x.place, r: x.r }; }) };
+  }
+  var who = stCheck_(d.st);
+  if (!who) return { ok: false, signedOut: true };
+  var round = Math.max(0, Math.min(19, Math.round(Number(d.round) || 0)));
+  var pts = Math.max(0, Math.min(XL_ROUND_MAX * (round + 1), Math.round(Number(d.pts) || 0)));
+  cachePut_(xlKey_(deckId, tid, who.id), JSON.stringify({ p: pts, r: round, at: Date.now() }), XL_KEEP);
+  var all = xlRows_(deckId, tid, who.cls), me = null, mine = xlKey_(deckId, tid, who.id);
+  all.forEach(function (x) { if (x.aid === mine) me = x; });
+  return { ok: true, place: me ? me.place : 0, of: all.length, pts: pts };
 }
 
 /* Let in: a student whose register number did not match asks the teacher's phone, instead of the teacher typing
@@ -4082,8 +4134,9 @@ function apiStartLesson(pin, deckId, cls, from, to, title) {
   try { seatProgress_(deckId, cls); } catch (err) { /* rows are made as answers come */ }
   var c = apiSetControlNoPin_(deckId, cls, { from: from, to: to, follow: true, hold: true, hooks: true, vid: true, pause: false, fun: false, keep: false });
   c.lesson = { t: clean_(title, 80), at: Date.now(), end: lessonEndFor_(cls, Date.now()) };
-  c.leadAt = Date.now();
+  c.leadAt = Date.now(); c.modeStay = ''; c.modeTap = '';
   saveCtlRaw_(deckId, cls, c);
+  try { sgSet_(cls, 'eyes', null); } catch (err) { /* it runs out by itself */ }
   try { autoAlloc_(deckId, cls); } catch (err) { /* opened for revision next time */ }
   try { noteTaught_(deckId, cls, Math.round(Number(from) || 0), Math.round(Number(to) || 0), title); } catch (err) { /* only for Teach next */ }
   cachePut_('run_v', String(Date.now()), 21600);
@@ -4894,6 +4947,7 @@ function lastAlive_(deckId, cls, c, leadRaw) {
   return alive;
 }
 function endIdle_(deckId, cls, c, alive) {
+  doneCheck_(deckId, cls);
   try { noteLessonLength_(cls, c.lesson.at || 0, alive); } catch (err) { /* only for the timetable */ }
   c.last = { at: c.lesson.at || 0, end: alive, idle: true, t: c.lesson.t, from: c.from || 0, to: c.to || 0, follow: !!c.follow, keep: !!c.keep, xend: c.lesson.end || 0 };
   c.lesson = null; c.follow = false; c.pause = false; c.hold = false; c.to = 0; c.from = 0;
@@ -5163,6 +5217,8 @@ function applyMode_(deckId, cls, v, leadN) {
 function modeForSlide_(deckId, cls, c, slideId, kind, n) {
   if (!kind || !c.lesson || c.pause) return c;
   if (c.modeTap && c.modeTap === slideId) return c;
+  // Release 52: Follow me or Own pace picked on the phone stays for the whole lesson. Own pace still lets them one slide ahead.
+  if (c.modeStay && String(kind) !== 'assessment') return c.modeStay === 'own' && (c.to || 0) !== n + 1 || c.hold ? apiSetControlNoPin_(deckId, cls, c.modeStay === 'own' ? { follow: false, to: n + 1, hold: false } : { follow: true, to: 0, hold: false }) : c;
   var want = MODE_BY_KIND[String(kind)] || 'own';
   var hold = String(kind) === 'assessment';
   var cur = modeOf_(c);
@@ -5216,10 +5272,11 @@ function endLessonNow_(deckId, cls) {
   var deb = null;
   try { deb = buildDebrief_(deckId, cls); } catch (err) { deb = null; }
   var c = apiSetControlNoPin_(deckId, cls, { follow: false, pause: false, hold: false, to: 0, from: 0 });
+  if (c.lesson) doneCheck_(deckId, cls);
   try { if (c.lesson) noteLessonLength_(cls, c.lesson.at || 0, Date.now()); } catch (err) { /* only for the timetable */ }
   noteLessonEnd_(c);
   c.lesson = null;
-  c.modeTap = '';
+  c.modeTap = ''; c.modeStay = '';
   saveCtlRaw_(deckId, cls, c);
   try { projectorEnded_(deckId, String(cls || '').toUpperCase()); } catch (err) { /* the projector stays on the slides */ }
   if (deb) { try { saveDebrief_(deb); } catch (err) { /* kept in the cache only */ } }
@@ -5299,13 +5356,14 @@ function tDo_(cls, deckId, op, args, cmdId) {
   var out = {};
   if (op === 'go') {
     if (!deckId) throw new Error('No lesson.');
-    var g = { seq: Date.now() + '.' + Math.floor(Math.random() * 1e6), slide: Math.max(1, Math.round(Number(args.slide) || 1)), step: Math.max(0, Math.round(Number(args.step) || 0)), cmd: cmdId || '' };
+    var g = { seq: Date.now() + '.' + Math.floor(Math.random() * 1e6), slide: Math.max(1, Math.round(Number(args.slide) || 1)), step: Math.max(0, Math.round(Number(args.step) || 0)), cmd: cmdId || '', k: Math.round(Number(args.k) || 0), kid: clean_(args.kid, 20) };
     cachePut_(goKey_(deckId, cls), JSON.stringify(g), 3600);
     bumpLive_(deckId, cls);
   } else if (op === 'mode') {
     var v = String(args.v || '');
     c = applyMode_(deckId, cls, v, lead ? lead.n : 0);
-    if (v !== 'eyes' && v !== 'release' && lead) { c.modeTap = lead.id; saveCtlRaw_(deckId, cls, c); }
+    if (v !== 'eyes' && v !== 'release' && (lead || args.stay)) { if (lead) c.modeTap = lead.id; if (args.stay) c.modeStay = v; saveCtlRaw_(deckId, cls, c); }
+    try { if ((v === 'eyes') !== !!sgGet_(cls).eyes) sgSet_(cls, 'eyes', v === 'eyes' ? { id: Date.now().toString(36), end: Date.now() + 900000 } : null); } catch (err) { /* the slides are paused all the same */ }
     cachePut_('tcmd_' + normClass_(cls), String(Date.now()), 60);
     bumpLive_(deckId, cls);
   } else if (op === 'quick') {
@@ -5373,10 +5431,10 @@ function tState_(cls, deckId, repeat) {
       keys.forEach(function (k) { var x = null; try { x = got[k] ? JSON.parse(got[k]) : null; } catch (err) { x = null; } if (x && now - x.at < 30000) inCount++; });
     } catch (err) { inCount = 0; }
     lesson = { cls: cls, deckId: deckId, title: deck ? deck.title : deckId, at: c.lesson.at || 0, mode: modeOf_(c),
-      slide: lead ? { n: lead.n, id: lead.id, total: lead.total || 0, step: lead.step || 0, steps: lead.steps || 0, kind: lead.kind || '', title: lead.title || '' } : null,
+      slide: lead ? { n: lead.n, id: lead.id, total: lead.total || 0, step: lead.step || 0, steps: lead.steps || 0, kind: lead.kind || '', title: lead.title || '', cmd: lead.cmd || '' } : null,
       inCount: inCount, of: roster.length, endAt: Number(cache.get(endKey_(deckId, cls)) || 0) || 0 };
   }
-  return { ok: true, repeat: !!repeat, lesson: lesson, ctl: c ? { follow: !!c.follow, pause: !!c.pause, hold: !!c.hold, to: c.to || 0, fun: !!c.fun } : null, quick: qcForPhone_(qcGet_(cls)) };
+  return { ok: true, repeat: !!repeat, lesson: lesson, ctl: c ? { follow: !!c.follow, pause: !!c.pause, hold: !!c.hold, to: c.to || 0, fun: !!c.fun } : null, quick: qcForPhone_(qcGet_(cls)), board: !!(cls && cache.get('sgb_' + normClass_(cls))) };
 }
 
 /* The phone's one call: it waits up to maxMs (20 s at most) for any change, then answers with everything it draws.
@@ -5451,12 +5509,13 @@ function presenterGo_(d) {
     var got = cache.getAll(keys), g = null, q = qcGet_(cls, got[keys[1]] || null);
     try { g = got[keys[0]] ? JSON.parse(got[keys[0]]) : null; } catch (err) { g = null; }
     var show = qcForProjector_(q);
-    return { g: g, show: show, sig: (g ? g.seq : 0) + '|' + hash_(JSON.stringify(show || null)) };
+    return { g: g, show: show, sig: (g ? g.seq : 0) + '|' + hash_(JSON.stringify(show || null)) + (d.sg ? '|' + sgSig_(cls) : '') };
   };
   var s = snap();
-  if (!phone) return { ok: true, phone: false, sig: s.sig, go: s.g, show: s.show };
+  if (d.sg) cachePut_('sgb_' + normClass_(cls), '1', 60);
+  if (!phone) return { ok: true, phone: false, sig: s.sig, go: s.g, show: s.show, sgn: sgBoard_(cls) };
   var me = Utilities.getUuid().slice(0, 8), wait = Math.max(0, Math.min(Number(d.maxMs) || 0, 20000));
-  if (wait && !lpTake_('d', cls, me, wait)) return { ok: true, phone: true, poll: 3000, sig: s.sig, go: s.g, show: s.show };
+  if (wait && !lpTake_('d', cls, me, wait)) return { ok: true, phone: true, poll: 3000, sig: s.sig, go: s.g, show: s.show, sgn: sgBoard_(cls) };
   var end = Date.now() + wait;
   try {
     while (s.sig === String(d.sig || '') && Date.now() < end) {
@@ -5465,7 +5524,7 @@ function presenterGo_(d) {
       s = snap();
     }
   } finally { if (wait) lpDrop_('d', cls, me); }
-  return { ok: true, phone: true, sig: s.sig, go: s.g, show: s.show };
+  return { ok: true, phone: true, sig: s.sig, go: s.g, show: s.show, sgn: sgBoard_(cls) };
 }
 /* The running lessons for the phone, without the PIN check (the caller checked). */
 function apiRunningLessonsNoPin_() {
@@ -5863,7 +5922,22 @@ function admCarry_(oldCls, oldName, newCls, newName) {
       }
     }
   } catch (err) { warn.push('Their notes and folders could not be moved.'); }
-  warn.push('Answers they gave in earlier lessons stay under the old ' + (nc !== oc ? 'class' : 'name') + '.');
+  try { wasAdd_(newCls, newName, oldCls, oldName); } catch (err) { /* only older files are harder to find */ }
+  // answers in earlier lessons
+  try {
+    lbSs_().getSheets().forEach(function (sh) {
+      if (sh.getLastRow() < 2) return;
+      var vals = sh.getDataRange().getValues(), head = vals[0].map(function (h) { return String(h).trim().toLowerCase(); }), ci = head.indexOf('class'), ni = head.indexOf('name') < 0 ? head.indexOf('student') : head.indexOf('name');
+      if (ci < 0 || ni < 0) return;
+      var cc = [], nn = [], hit = false;
+      for (var r = 1; r < vals.length; r++) {
+        var me = hubNormClass_(vals[r][ci]) === oc && hubNormName_(vals[r][ni]) === on; if (me) hit = true;
+        cc.push([me && nc !== oc ? String(newCls).toUpperCase() : vals[r][ci]]); nn.push([me ? newName : vals[r][ni]]);
+      }
+      if (hit && nc !== oc) sh.getRange(2, ci + 1, cc.length, 1).setNumberFormat('@').setValues(cc);
+      if (hit) sh.getRange(2, ni + 1, nn.length, 1).setValues(nn);
+    });
+  } catch (err) { warn.push('Answers they gave in earlier lessons stay under the old ' + (nc !== oc ? 'class' : 'name') + '.'); }
   admForget_();
   return warn;
 }

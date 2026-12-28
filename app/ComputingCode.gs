@@ -2,12 +2,7 @@
 /* Computing: the Spreadsheet Coaches, students' files and their PINs   */
 /* ================================================================== */
 //
-// Release 28. Kept apart from Science on purpose:
-//   - Computing students are listed in their own tab of the Teacher Hub sheet, "Computing students"
-//     (Class, Reg No, Name, Code). Science classes, homework, the tracker and points never see them.
-//   - Each computing student has their own PIN and security question (the same rules as learnwithmrcedric), kept as
-//     salted hashes in this script's properties under a namespace of their own, so a student who is in a science class
-//     and a computing class has two separate sign-ins.
+// Release 28, and from release 52 an ordinary class (the end of this file):
 //   - Every file a Coach checks is saved in Drive: Worksheet Hub > Computing > class > sub-chapter > student code, and
 //     named with the code, never the name. Every try is kept. The "Computing files" tab of the Hub sheet lists them.
 //   - The Coaches (one HTML file per sub-chapter) and their Excel task files stay private: they sit in the teacher's
@@ -50,38 +45,6 @@ function cmpTab_(name, headers) {
 function cmpRosterSheet_() { return cmpTab_(CMP_ROSTER_TAB, ['Class', 'Reg No', 'Name', 'Code']); }
 function cmpNormClass_(c) { return String(c || '').trim().toUpperCase().replace(/\s+/g, ''); }
 
-/* { CLASS: [{ name, reg, code }] }, cached two minutes. Codes (C001, C002 ...) are filled in by themselves and never
-   given twice. */
-function cmpRoster_() {
-  var cache = CacheService.getScriptCache(), hit = cache.get('cmp_roster');
-  if (hit) { try { return JSON.parse(hit); } catch (err) { /* read again */ } }
-  var sh = cmpRosterSheet_(), last = sh.getLastRow(), out = {};
-  if (last >= 2) {
-    var rows = sh.getRange(2, 1, last - 1, 4).getValues(), wrote = false, props = PropertiesService.getScriptProperties();
-    var top = Number(props.getProperty('CMP_CODE_N') || 0), used = {};
-    rows.forEach(function (r) { var c = String(r[3] || '').trim().toUpperCase(); if (/^C\d+$/.test(c)) { used[c] = (used[c] || 0) + 1; top = Math.max(top, Number(c.slice(1))); } });
-    rows.forEach(function (r) {
-      var cls = cmpNormClass_(r[0]), name = String(r[2] || '').replace(/\s+/g, ' ').trim();
-      if (!cls || !name) return;
-      var code = String(r[3] || '').trim().toUpperCase();
-      if (!/^C\d+$/.test(code) || used[code] > 1) {
-        if (used[code] > 1) used[code]--;
-        top++; code = 'C' + (top < 1000 ? ('00' + top).slice(-3) : String(top));
-        r[3] = code; used[code] = 1; wrote = true;
-      }
-      (out[cls] = out[cls] || []).push({ name: name, reg: String(r[1] == null ? '' : r[1]).trim(), code: code });
-    });
-    if (wrote) {
-      withLock_(function () { sh.getRange(2, 4, rows.length, 1).setValues(rows.map(function (r) { return [r[3]]; })); props.setProperty('CMP_CODE_N', String(top)); }, 10000);
-    }
-    Object.keys(out).forEach(function (c) {
-      out[c].sort(function (a, b) { var x = Number(a.reg), y = Number(b.reg); return (a.reg && b.reg && !isNaN(x) && !isNaN(y) && x !== y) ? x - y : a.name.localeCompare(b.name); });
-    });
-  }
-  cachePut_('cmp_roster', JSON.stringify(out), 120);
-  return out;
-}
-function cmpClasses_() { return Object.keys(cmpRoster_()).sort(); }
 function cmpFind_(cls, name) {
   var list = cmpRoster_()[cmpNormClass_(cls)] || [];
   for (var i = 0; i < list.length; i++) if (list[i].name === name) return list[i];
@@ -99,8 +62,8 @@ function cmpTyped_(cls, typed) {
     else if (tw.length >= 2 && tw.every(function (x) { return w.indexOf(x) >= 0; })) part.push(s);
   });
   var hit = exact.length === 1 ? exact[0] : !exact.length && part.length === 1 ? part[0] : null;
-  // cls carries the CMP: namespace, so the account and the tries never meet a science sign-in.
-  return hit ? { cls: 'CMP:' + key, plain: key, name: hit.name, reg: hit.reg, code: hit.code } : null;
+  // the same account as learnwithmrcedric's (release 52)
+  return hit ? { cls: key, plain: key, name: hit.name, reg: hit.reg, code: hit.code } : null;
 }
 
 /* ---------- PINs and tickets ---------- */
@@ -116,7 +79,7 @@ function cmpCheck_(ct) {
   var x = null;
   try { x = JSON.parse(unb64u_(m[1])); } catch (err) { return null; }
   if (!x || x.k !== 'cmp' || !x.c || !x.n || !(Date.now() - x.t < ST_DAYS * 86400000)) return null;
-  var id = acctId_('CMP:' + x.c, x.n), cache = CacheService.getScriptCache(), ver = cache.get('sv_' + id);
+  var id = acctId_(x.c, x.n), cache = CacheService.getScriptCache(), ver = cache.get('sv_' + id);
   if (ver === null || ver === undefined) { var a = acctGet_(id); ver = a ? String(a.v || 0) : '-'; cachePut_('sv_' + id, ver, 21600); }
   if (String(ver) !== String(x.v || 0)) return null;
   var s = cmpFind_(x.c, x.n);
@@ -133,7 +96,7 @@ var CMP_NOMATCH_PIN = 'That name and PIN do not match. Type your name as it is o
 
 function apiCmpInfo() { return { classes: cmpClasses_(), questions: ST_QUESTIONS }; }
 function apiCmpSignIn(cls, typed, pin) {
-  var who = cmpTyped_(cls, typed), ncls = 'CMP:' + cmpNormClass_(cls);
+  var who = cmpTyped_(cls, typed), ncls = cmpNormClass_(cls);
   var left = stTryAny_('stf_', who, ncls, typed);
   var id = who ? acctId_(who.cls, who.name) : '', a = who ? acctGet_(id) : null;
   if (!who || !a || !a.ph || stHash_(a.s, String(pin == null ? '' : pin).trim()) !== a.ph) throw new Error(stNoMatch_('stf_', left, CMP_NOMATCH_PIN));
@@ -141,12 +104,12 @@ function apiCmpSignIn(cls, typed, pin) {
   return cmpOut_(who, a.v);
 }
 /* Release 33: the name and a password, without the class, as for Science (see apiStSignIn2). */
-var CMP_NOMATCH_PASS = 'That name and computing password do not match. Type your full name as it is on the class list. First time here? Choose First time or forgot password.';
+var CMP_NOMATCH_PASS = 'That name and password do not match. Type your full name as it is on the class list. It is the same password as learnwithmrcedric.';
 function apiCmpSignIn2(typed, pass, cls) {
   if (!nameWords_(typed).length) throw new Error('Type your name.');
   if (!String(pass == null ? '' : pass).trim()) throw new Error('Type your password.');
   var all = cls ? [cmpTyped_(cls, typed)].filter(Boolean) : cmpClasses_().map(function (c) { return cmpTyped_(c, typed); }).filter(Boolean);
-  var m = stMatchPass_(all, typed, pass, CMP_NOMATCH_PASS, 'CMP:*');
+  var m = stMatchPass_(all, typed, pass, CMP_NOMATCH_PASS, '*');
   if (m.needClass) return { needClass: m.needClass };
   var out = cmpOut_(m.hit, acctGet_(acctId_(m.hit.cls, m.hit.name)).v);
   out.weak = m.weak;
@@ -163,7 +126,7 @@ function apiCmpChangePass(ct, oldPass, newPass) {
     acctPut_(id, b);
     stClear_('stf_', id);
     cachePut_('sv_' + id, String(b.v), 21600);
-    return cmpOut_({ cls: 'CMP:' + w.cls, plain: w.cls, name: w.name }, b.v);
+    return cmpOut_({ cls: w.cls, plain: w.cls, name: w.name }, b.v);
   }, 10000);
 }
 /* The first time: the name and the register number, then a password and a security question. */
@@ -177,14 +140,14 @@ function apiCmpSetup(cls, typed, reg, pin, q, answer) {
   if (!cmpRoster_()[cmpNormClass_(cls)]) throw new Error('Choose your class.');
   var who = cmpTyped_(cls, typed), regTyped = String(reg == null ? '' : reg).trim().replace(/^0+(?=\d)/, '');
   if (!regTyped) throw new Error('Type your register number. No register number? Ask your teacher.');
-  var left = stTryAny_('srf_', who, 'CMP:' + cmpNormClass_(cls), typed);
+  var left = stTryAny_('srf_', who, cmpNormClass_(cls), typed);
   if (!who || !who.reg || regTyped !== String(who.reg).trim().replace(/^0+(?=\d)/, '')) {
     throw new Error(left > 0 ? 'That name and register number do not match the class list. ' + left + (left === 1 ? ' try' : ' tries') + ' left.' : 'That name and register number do not match. Ask your teacher to reset your password.');
   }
   var id = acctId_(who.cls, who.name);
   return withLock_(function () {
     var a = acctGet_(id);
-    if (a && a.ph) throw new Error('You already have a computing password. Go back and sign in, or use Forgot password.');
+    if (a && a.ph) throw new Error('You already have a password. Go back and sign in, or use Forgot password.');
     var s = Utilities.getUuid().replace(/-/g, ''), v = (a ? Number(a.v) || 0 : 0) + 1;
     acctPut_(id, { c: who.cls, n: who.name, s: s, ph: stHash_(s, pin), q: q, ah: stHash_(s, 'a|' + ans), v: v, at: Date.now() });
     stClear_('srf_', id); stClear_('stf_', id); stClear_('saf_', id);
@@ -194,7 +157,7 @@ function apiCmpSetup(cls, typed, reg, pin, q, answer) {
 function apiCmpForgot(cls, typed, q, answer, pin) {
   pin = stPassOk_(pin, typed);
   var who = cmpTyped_(cls, typed);
-  var left = stTryAny_('saf_', who, 'CMP:' + cmpNormClass_(cls), typed);
+  var left = stTryAny_('saf_', who, cmpNormClass_(cls), typed);
   var id = who ? acctId_(who.cls, who.name) : '', a = who ? acctGet_(id) : null;
   if (!who || !a || !a.ph || Number(q) !== Number(a.q) || stHash_(a.s, 'a|' + stAnswer_(answer)) !== a.ah) throw new Error(stNoMatch_('saf_', left, 'That name, question and answer do not match.'));
   return withLock_(function () {
@@ -263,12 +226,7 @@ function cmpAssets_(fresh) {
 function apiCmpAsset(ct, coachId, name) {
   var who = cmpWho_(ct), c = cmpCoach_(String(coachId || ''));
   if (!c || cmpOpenFor_(who.cls).indexOf(c.id) < 0) throw new Error('This Coach is not open to your class.');
-  name = String(name || '');
-  if (name !== c.file && c.files.indexOf(name) < 0) throw new Error('That file is not part of this Coach.');
-  var id = cmpAssets_()[name] || cmpAssets_(true)[name];
-  if (!id) throw new Error(name + ' is not in Mr Cedric\'s folder yet. Tell your teacher.');
-  var b = DriveApp.getFileById(id).getBlob();
-  return { ok: true, name: name, type: /\.html?$/i.test(name) ? 'text/html' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', data: Utilities.base64Encode(b.getBytes()) };
+  return cmpGetAsset_(c, name);
 }
 
 /* ---------- saving a checked file ---------- */
@@ -313,6 +271,7 @@ function cmpSave_(d) {
     var name = who.code + ' ' + coach + ' ' + partName + ' ' + stem + ' try ' + n + (score !== '' && of !== '' ? ' (' + score + ' of ' + of + ')' : '') + ' ' + cmpStamp_(now) + '.xlsx';
     var blob = Utilities.newBlob(bytes, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', name);
     var file = cmpFolderFor_(who, coach).createFile(blob);
+    CacheService.getScriptCache().remove('cmp_best_' + who.cls);
     cmpLogSheet_().appendRow([new Date(now), who.cls, who.code, coach, part, partName, n, score, of, name, file.getId(), uid]);
     return { ok: true, n: n, t: now };
   }, 20000);
@@ -397,6 +356,7 @@ function cmpProgress_(d) {
       }
       saved++;
     });
+    CacheService.getScriptCache().remove('cmp_best_' + who.cls);
     if (fresh.length) sh.getRange(sh.getLastRow() + 1, 1, fresh.length, W).setValues(fresh.map(cmpProgRow_));
     return { ok: true, saved: saved, skipped: skipped };
   }, 20000);
@@ -450,23 +410,23 @@ function cmpPost_(d) {
 
 function api_t_cmp(token) {
   teacher_(token);
-  CacheService.getScriptCache().remove('cmp_roster');   // the teacher may have just pasted a class list
   var roster = cmpRoster_(), opened = {};
   Object.keys(roster).forEach(function (c) { opened[c] = cmpOpenFor_(c); });
   var url = '';
-  try { url = cmpSs_().getUrl() + '#gid=' + cmpRosterSheet_().getSheetId(); } catch (err) { url = ''; }
+  try { url = cmpSs_().getUrl() + '#gid=' + hubSheet_(TABS.students.name).getSheetId(); } catch (err) { url = ''; }
   return { classes: Object.keys(roster).sort().map(function (c) { return { cls: c, n: roster[c].length }; }), open: opened,
-    coaches: cmpCatalog_().coaches, rosterUrl: url, studentUrl: selfUrl_() ? selfUrl_() + '?computing' : '', assets: cmpAssetState_() };
+    coaches: cmpCatalog_().coaches, rosterUrl: url, studentUrl: selfUrl_() || '', assets: cmpAssetState_() };
 }
 function api_t_cmpOpen(token, cls, coachId, on) {
   teacher_(token);
   cls = cmpNormClass_(cls); coachId = String(coachId || '');
-  if (!cmpRoster_()[cls]) throw new Error('That class is not in the Computing students tab.');
+  if (!cmpRoster_()[cls]) throw new Error('That class is not on the class list.');
   if (!/^[\w.-]{1,12}$/.test(coachId)) throw new Error('Choose a Coach.');
   return withLock_(function () {
     var list = cmpOpenFor_(cls).filter(function (x) { return x !== coachId; });
     if (on) list.push(coachId);
     PropertiesService.getScriptProperties().setProperty('cmp_open_' + cls, JSON.stringify(list.slice(-80)));
+    verBump_('cls_' + hubNormClass_(cls));
     return list;
   }, 10000);
 }
@@ -488,7 +448,7 @@ function api_t_cmpClass(token, cls) {
   return {
     cls: cls, folder: folder, open: cmpOpenFor_(cls),
     students: list.map(function (s) {
-      var a = null; try { a = JSON.parse(props.getProperty('acct_' + acctId_('CMP:' + cls, s.name)) || 'null'); } catch (err) { a = null; }
+      var a = null; try { a = JSON.parse(props.getProperty('acct_' + acctId_(cls, s.name)) || 'null'); } catch (err) { a = null; }
       return { name: s.name, reg: s.reg, code: s.code, pin: !!(a && a.ph) };
     }),
     cells: by
@@ -530,7 +490,7 @@ function api_t_cmpBook(token, cls, bookId) {
   return {
     cls: cls, book: bookId, open: cmpOpenFor_(cls).indexOf(bookId) >= 0, sections: secs,
     students: list.map(function (s) {
-      var a = null; try { a = JSON.parse(props.getProperty('acct_' + acctId_('CMP:' + cls, s.name)) || 'null'); } catch (err) { a = null; }
+      var a = null; try { a = JSON.parse(props.getProperty('acct_' + acctId_(cls, s.name)) || 'null'); } catch (err) { a = null; }
       var mine = cells[s.code] || {}, by = {};
       secs.forEach(function (sec) { by[sec.name] = { md: 0, qr: 0, game: null }; });
       Object.keys(mine).forEach(function (id) {
@@ -547,10 +507,10 @@ function api_t_cmpBook(token, cls, bookId) {
 function api_t_cmpReset(token, cls, name, kind) {
   teacher_(token);
   var s = cmpFind_(cls, name);
-  if (!s) throw new Error('That student is not in the Computing students tab.');
-  var id = acctId_('CMP:' + cmpNormClass_(cls), s.name);
+  if (!s) throw new Error('That student is not on the class list.');
+  var id = acctId_(cmpNormClass_(cls), s.name);
   return withLock_(function () {
-    var a = acctGet_(id) || { c: 'CMP:' + cmpNormClass_(cls), n: s.name, v: 0 };
+    var a = acctGet_(id) || { c: cmpNormClass_(cls), n: s.name, v: 0 };
     a.v = (Number(a.v) || 0) + 1;
     if (kind === 'pin') { delete a.ph; delete a.ah; delete a.q; delete a.s; delete a.at; }
     acctPut_(id, a);
@@ -569,7 +529,147 @@ function cmpAssetState_() {
 /* Makes the three tabs (if they are not there yet) and gives each student a code. */
 function api_t_cmpSetup(token) {
   teacher_(token);
-  cmpRosterSheet_(); cmpLogSheet_(); cmpProgSheet_();
-  CacheService.getScriptCache().remove('cmp_roster');
+  cmpLogSheet_(); cmpProgSheet_();
   return api_t_cmp(token);
+}
+
+/* ================================================================== */
+/* Release 52: a computing class is an ordinary class                  */
+/* ================================================================== */
+//
+// Its students are in the Students tab with everyone else, sign in to learnwithmrcedric with the same name and password
+// they type inside a Coach, and find their Coaches in My file. The teacher gives Coaches from the Library. The old tab
+// "Computing students" is left as it is: anyone in it who is not in the Students tab yet is copied over once, with the
+// same code and the same password, so nothing saved before is lost.
+
+function cmpJoin_() {
+  var cache = CacheService.getScriptCache();
+  if (cache.get('cmp_join')) return;
+  var ss = cmpSs_(), old = ss.getSheetByName(CMP_ROSTER_TAB), last = old ? old.getLastRow() : 0, props = PropertiesService.getScriptProperties();
+  if (last <= Math.max(1, Number(props.getProperty('cmp_joined') || 1))) { cachePut_('cmp_join', '1', 600); return; }
+  withLock_(function () {
+    var from = Math.max(1, Number(props.getProperty('cmp_joined') || 1)) + 1; last = old.getLastRow();
+    if (last < from) return;
+    var have = {}, codes = {}, sh = hubSheet_(TABS.students.name), cc = stuCodeCol_(sh), add = [], seen = {};
+    forgetStudents_();
+    var is = {}, clash = {}, rows = old.getRange(from, 1, last - from + 1, 4).getValues();
+    getStudents_().forEach(function (s) { have[studentKey_(s)] = 1; is[s.cls] = 1; if (s.code) codes[s.code] = 1; });
+    // a computing class named like another class, with other students in it, keeps apart: 2A becomes 2ACOMP
+    if (from === 2) rows.forEach(function (r) { var c = hubNormClass_(r[0]), n = String(r[2] || '').trim(); if (c && n && is[c] && !have[studentKey_({ cls: c, name: n })]) clash[c] = 1; });
+    Object.keys(clash).forEach(function (c) { var o = cmpOpenFor_(c); if (o.length) cmpOpenMany_(c + 'COMP', o, true); });
+    rows.forEach(function (r) {
+      var was = hubNormClass_(r[0]), cls = was && (clash[was] || is[was + 'COMP']) ? was + 'COMP' : was, name = String(r[2] || '').replace(/\s+/g, ' ').trim();
+      if (!cls || !name) return;
+      var s = { cls: cls, name: name }, k = studentKey_(s), code = String(r[3] || '').trim().toUpperCase();
+      if (have[k] || seen[k]) return;
+      seen[k] = 1;
+      if (!/^C\d+$/.test(code) || codes[code]) code = ''; else codes[code] = 1;
+      add.push([cls, String(r[1] == null ? '' : r[1]).trim(), name, code]);
+      // the password they already have
+      var a = acctGet_(acctId_('CMP:' + was, name)), id = acctId_(cls, name);
+      if (a && a.ph && !acctGet_(id)) { a.c = cls; acctPut_(id, a); }
+    });
+    if (add.length) {
+      var at = sh.getLastRow() + 1;
+      if (sh.getMaxRows && sh.insertRowsAfter && at + add.length - 1 > sh.getMaxRows()) sh.insertRowsAfter(sh.getMaxRows(), at + add.length - 1 - sh.getMaxRows());
+      sh.getRange(at, 1, add.length, 3).setNumberFormat('@').setValues(add.map(function (r) { return r.slice(0, 3); }));
+      sh.getRange(at, cc, add.length, 1).setNumberFormat('@').setValues(add.map(function (r) { return [r[3]]; }));
+      SpreadsheetApp.flush();
+      forgetStudents_(); try { cache.remove('roster'); } catch (err) { /* two minutes late */ }
+    }
+    props.setProperty('cmp_joined', String(last));
+  }, 20000);
+  cachePut_('cmp_join', '1', 600);
+}
+/* { CLASS: [{ name, reg, code }] }: every class, from the Students tab. */
+function cmpRoster_() {
+  try { cmpJoin_(); } catch (err) { /* tried again in a while */ }
+  var out = {};
+  getStudents_().forEach(function (s) { var c = cmpNormClass_(s.cls); (out[c] = out[c] || []).push({ name: s.name, reg: s.reg, code: studentCode_(s) }); });
+  return out;
+}
+/* The classes that have a Coach, or every class while none has. */
+function cmpClasses_() {
+  var all = Object.keys(cmpRoster_()).sort(), got = all.filter(function (c) { return cmpOpenFor_(c).length > 0; });
+  return got.length ? got : all.filter(function (c) { return c !== 'TEST'; });
+}
+/* The Coaches as chapters, in the Library's own shape: { key, name, num, coaches: [...] }. */
+var CMP_SUBJECT = 'g1computing';
+function cmpChapters_() {
+  var out = [], by = {};
+  cmpCatalog_().coaches.forEach(function (c) {
+    var name = String(c.chapter || 'Coaches').replace(/^(chapter\s+\d+[a-z]?)\s+(?=[A-Za-z])/i, '$1 \u2014 '), k = chapterKey_(CMP_SUBJECT, name);
+    if (!by[k]) { var m = /\bchapter\s+(\d+[a-z]?)\b/i.exec(name); out.push(by[k] = { key: k, subject: CMP_SUBJECT, subjectName: 'Computing', color: '#5EE0A0', name: name, num: m ? m[1] : '', decks: [], coaches: [] }); }
+    by[k].coaches.push(c);
+  });
+  return out;
+}
+/* What a class has done, kept two minutes: { code: { coach: { n: activities or parts tried, p: { part: [best, of, file id] } } } }. */
+function cmpBest_(cls) {
+  cls = cmpNormClass_(cls);
+  var hit = getBig_('cmp_best_' + cls), out = {}, at = function (code, c) { var s = out[code] = out[code] || {}; return s[c] = s[c] || { n: 0, p: {} }; };
+  if (hit) { try { return JSON.parse(hit); } catch (err) { /* worked out again */ } }
+  cmpLog_().forEach(function (x) {
+    if (x.cls !== cls) return;
+    var o = at(x.code, x.coach), p = o.p[x.part];
+    if (!p) { p = o.p[x.part] = [null, null, '', 0]; o.n++; }
+    if (x.score != null && x.of != null && (p[0] == null || x.score / Math.max(1, x.of) >= p[0] / Math.max(1, p[1]))) { p[0] = x.score; p[1] = x.of; }
+    if (x.t >= p[3]) { p[2] = x.id; p[3] = x.t; }
+  });
+  cmpProg_().forEach(function (x) { if (x.cls === cls && x.kind !== 'section') at(x.code, x.book).n++; });
+  putBig_('cmp_best_' + cls, JSON.stringify(out), 120);
+  return out;
+}
+/* For the Teacher Hub's first load: { open: { class: [ids] }, n: { class: { id: students who have started } }, of: { class: students } }. */
+function cmpDash_() {
+  var out = { open: {}, n: {}, of: {} };
+  var R = cmpRoster_();
+  Object.keys(R).forEach(function (c) {
+    var open = cmpOpenFor_(c); if (!open.length) return;
+    out.open[c] = open; out.of[c] = R[c].length; var n = out.n[c] = {}, B = cmpBest_(c);
+    R[c].forEach(function (s) { var b = B[s.code] || {}; open.forEach(function (id) { if (b[id]) n[id] = (n[id] || 0) + 1; }); });
+  });
+  return out;
+}
+/* Give a class several Coaches in one go, or take them back. */
+function cmpOpenMany_(cls, ids, on) {
+  cls = cmpNormClass_(cls);
+  var list = cmpOpenFor_(cls).filter(function (x) { return ids.indexOf(x) < 0; });
+  if (on) list = list.concat(ids);
+  PropertiesService.getScriptProperties().setProperty('cmp_open_' + cls, JSON.stringify(list.slice(-80)));
+}
+/* A Coach or one of its task files, as the browser saves it. */
+function cmpGetAsset_(c, name) {
+  name = String(name || (c && c.file) || '');
+  if (!c || (name !== c.file && c.files.indexOf(name) < 0)) throw new Error('That file is not part of this Coach.');
+  var id = cmpAssets_()[name] || cmpAssets_(true)[name];
+  if (!id) throw new Error('This one is not in the Coaches folder yet: ' + name);
+  var b = DriveApp.getFileById(id).getBlob();
+  return { ok: true, name: name, type: /\.html?$/i.test(name) ? 'text/html' : 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', data: Utilities.base64Encode(b.getBytes()) };
+}
+/* The teacher opens a Coach on the laptop, whether or not a class has it. */
+function api_t_cmpAsset(token, coachId, name) { teacher_(token); return cmpGetAsset_(cmpCoach_(String(coachId || '')), name); }
+/* learnwithmrcedric: the Coaches a class has, in My file: { chapter key: [{ id, kind, title, file, files, parts: [[id, name, best, of, file id]], n, of }] }. */
+function cmpFor_(cls, code) {
+  var open = cmpOpenFor_(cls), out = {};
+  if (!open.length) return out;
+  var mine = cmpBest_(cls)[code] || {};
+  cmpChapters_().forEach(function (ch) {
+    ch.coaches.forEach(function (c) {
+      if (open.indexOf(c.id) < 0) return;
+      var b = mine[c.id] || { n: 0, p: {} };
+      (out[ch.key] = out[ch.key] || []).push({ id: c.id, kind: c.kind, title: c.title, file: c.file, files: c.files, n: b.n, at: open.indexOf(c.id), of: c.kind === 'book' ? c.activities.length : c.parts.length,
+        parts: c.parts.map(function (p) { var x = b.p[p[0]] || []; return [p[0], p[1], x[0] == null ? null : x[0], x[1] == null ? null : x[1], x[2] || '']; }) });
+    });
+  });
+  return out;
+}
+/* A student saves a Coach, one of its files, or their own last try. */
+function s_coach(st, coachId, name, tryId) {
+  var who = stWho_(st), cls = cmpNormClass_(who.cls), c = cmpCoach_(String(coachId || ''));
+  if (!c || cmpOpenFor_(cls).indexOf(c.id) < 0) throw new Error('Mr Cedric has taken this one back.');
+  if (!tryId) { try { return cmpGetAsset_(c, name); } catch (e) { throw new Error(/Coaches folder/.test(e.message) ? 'This file is not here yet. Tell Mr Cedric.' : e.message); } }
+  var s = hubFindStudent_(hubNormClass_(who.cls), who.name), f = cmpFileOf_({ cls: cls, code: s ? studentCode_(s) : '' }, tryId);
+  f.type = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  return f;
 }

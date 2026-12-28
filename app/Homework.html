@@ -62,7 +62,7 @@
   :root[data-skin="sunset"] { --sky-1: #FF9E72; --sky-2: #FFCBAB; --sky-3: #FFF0E6; --night-1: #2A0F2E; --night-2: #4A1B45; --night-3: #6B2A55; --shop-blue: #C4491F; --shop-blue-d: #933413; --accent-soft: #FFEBE0; }
   :root[data-skin="candy"]  { --sky-1: #F5A3D0; --sky-2: #FAD1E7; --sky-3: #FFF0F7; --night-1: #2A0E2A; --night-2: #46174A; --night-3: #5E2263; --shop-blue: #B8337E; --shop-blue-d: #87225C; --accent-soft: #FCE6F2; }
   :root[data-skin="lava"]   { --sky-1: #FF7A5C; --sky-2: #FFB6A0; --sky-3: #FFEEE8; --night-1: #240808; --night-2: #461010; --night-3: #5E1A12; --shop-blue: #BD2F1A; --shop-blue-d: #8A1E0E; --accent-soft: #FFE6DF; }
-  :root[data-skin="galaxy"] { --sky-1: #9A86F2; --sky-2: #C9BDF8; --sky-3: #EFEBFF; --night-1: #0C0626; --night-2: #1D1150; --night-3: #2C1C6E; --shop-blue: #6338D1; --shop-blue-d: #45239A; --accent-soft: #EEE8FF; }
+  :root[data-skin="galaxy"] { --sky-1: #4CC9C0; --sky-2: #A9ECE2; --sky-3: #F0FFFB; --night-1: #05323D; --night-2: #0A4A57; --night-3: #116473; --shop-blue: #0F7E8E; --shop-blue-d: #0A5C68; --accent-soft: #DFF6F2; }
   :root[data-skin="aurora"] { --sky-1: #40D5AE; --sky-2: #A4E9DA; --sky-3: #E6FBF5; --night-1: #041A20; --night-2: #0B3440; --night-3: #0E4D52; --shop-blue: #0E7B62; --shop-blue-d: #085A47; --accent-soft: #DFF6F0; }
   :root[data-skin="gold"]   { --sky-1: #F3C55A; --sky-2: #F8DF9E; --sky-3: #FFF8E6; --night-1: #1E1606; --night-2: #3A2B0C; --night-3: #52400F; --shop-blue: #8F6500; --shop-blue-d: #684900; --accent-soft: #FBF1D6; }
   /* The night look: the page goes dark, the worksheet itself stays white paper. */
@@ -205,7 +205,7 @@
   .sky-art .star.tw { animation: twinkle 3.2s ease-in-out infinite; }
   .sky-art .cloud { position: absolute; opacity: .9; }
   .sky-art .cloud.drift { animation: drift 60s linear infinite alternate; }
-  .sky-art .planet { position: absolute; }
+  .sky-art .splane { position: absolute; left: min(66%, calc(100% - 240px)); top: 12px; width: 118px; height: auto; animation: splane 6s ease-in-out infinite; } @keyframes splane { 50% { transform: translateY(5px) rotate(-1.5deg); } } @media (prefers-reduced-motion: reduce) { .sky-art .splane { animation: none; } }
   .sky-art .ribbon { position: absolute; left: -10%; width: 120%; height: 60%; top: 0; filter: blur(14px); opacity: .55; animation: sway 12s ease-in-out infinite alternate; }
   @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
   @keyframes drift { from { transform: translateX(0); } to { transform: translateX(40px); } }
@@ -2370,7 +2370,7 @@
   var SKINS = {
     sky: ['Sky', '#7FB2FF', '#E9F2FF', '#2F6FE4'], ocean: ['Ocean', '#3FC7D9', '#E3FAFC', '#0B7383'], forest: ['Rainforest', '#74CF92', '#EBF8EE', '#1B7A43'],
     sunset: ['Sunset', '#FF9E72', '#FFF0E6', '#C4491F'], candy: ['Candy floss', '#F5A3D0', '#FFF0F7', '#B8337E'], lava: ['Lava', '#FF7A5C', '#FFEEE8', '#BD2F1A'],
-    galaxy: ['Galaxy', '#1D1150', '#9A86F2', '#6338D1'], aurora: ['Aurora', '#0B3440', '#40D5AE', '#0E7B62'], gold: ['Gold', '#F3C55A', '#FFF8E6', '#8F6500']
+    galaxy: ['Lagoon', '#35BFB4', '#FF8A73', '#0F7E8E'], aurora: ['Aurora', '#0B3440', '#40D5AE', '#0E7B62'], gold: ['Gold', '#F3C55A', '#FFF8E6', '#8F6500']
   };
   function meKey(k) { return 'wsh_' + k + '_' + S.me.cls + '_' + String(S.me.name).toLowerCase(); }
   function reducedMotion() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
@@ -2398,16 +2398,13 @@
     var hero = $('hero'); if (!hero) return;
     var t = skyTime(), skin = document.documentElement.getAttribute('data-skin'), h = '', r = seeded(11), i;
     hero.setAttribute('data-sky', t);
-    if (t === 'night' || skin === 'galaxy') {
-      for (i = 0; i < 38; i++) h += '<span class="star' + (i % 7 === 0 ? ' big' : '') + (i % 3 === 0 ? ' tw' : '') + '" style="left:' + (r() * 100).toFixed(1) + '%;top:' + (r() * 86).toFixed(1) + '%;animation-delay:' + (r() * 3).toFixed(2) + 's' + (t === 'night' ? '' : ';opacity:.8') + '"></span>';
-    }
     if (skin === 'aurora' && t === 'night') h += '<span class="ribbon" style="background:linear-gradient(100deg, transparent 10%, rgba(64,213,174,.7) 30%, rgba(120,90,220,.5) 55%, transparent 80%)"></span>';
-    if (skin === 'galaxy') h += '<svg class="planet" viewBox="0 0 80 50" style="left:50%;top:12px;width:70px"><ellipse cx="40" cy="26" rx="36" ry="9" fill="none" stroke="#FFD27A" stroke-width="3" opacity=".8"/><circle cx="40" cy="25" r="15" fill="#FF9E72"/><path d="M26 22a15 15 0 0128 0" fill="#FFC29E"/><path d="M4 26a36 9 0 0072 0" fill="none" stroke="#FFD27A" stroke-width="3"/></svg>';
     var at = 'left:min(58%, calc(100% - 280px));';
-    if (t === 'night') h += '<span class="moon" style="' + at + 'top:18px;width:34px;height:34px"></span>';
+    if (t === 'night') h += cloud(6, 64, 96, 'rgba(255,255,255,.16)', true) + cloud(72, 20, 78, 'rgba(255,255,255,.12)', true);
     else if (t === 'morning') h += '<span class="sun low" style="left:46%;top:64px;width:46px;height:46px"></span>' + cloud(6, 70, 90, '#FFFFFF', true) + cloud(70, 24, 70, '#FFF3E6', true);
     else if (t === 'day') h += '<span class="sun" style="' + at + 'top:16px;width:44px;height:44px"></span>' + cloud(4, 58, 96, '#FFFFFF', true) + cloud(36, 16, 64, '#FFFFFF', true) + cloud(78, 86, 80, '#FFFFFF', true);
     else h += '<span class="sun low" style="left:54%;bottom:-40px;width:96px;height:96px"></span>' + cloud(8, 40, 100, '#FFD9D0', true) + cloud(72, 18, 74, '#FFC9B8', true);
+    h += '<img class="splane" alt="" src="https://cedricboi.github.io/science-decks/media/bay/a_plane.webp">';
     $('sky-art').innerHTML = h;
   }
 
@@ -2708,7 +2705,7 @@
 
   var QI = { onTime: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>',
     quiz: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17h6M10 20.5h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/></svg>' };
-  var ROCKET = '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 5 10 13 9 23l-5 6h-8l-5-6c-1-10 2-18 9-23z" fill="#E9EEF5" stroke="#2A3F7E" stroke-width="2"/><circle cx="24" cy="19" r="4.5" fill="#7FB2FF" stroke="#2A3F7E" stroke-width="2"/><path d="M15 27l-5 7 7-1M33 27l5 7-7-1" fill="#E5484D" stroke="#2A3F7E" stroke-width="2" stroke-linejoin="round"/><path d="M20 35c0 4 4 9 4 9s4-5 4-9z" fill="#FFB21A"/></svg>';
+  var ROCKET = '<img alt="" src="https://cedricboi.github.io/science-decks/media/bay/a_plane.webp" style="width:62px;height:auto;flex:none">';
   function weekHtml() {
     var sum = S.sum || {}, h = '';
     (sum.quests || []).forEach(function (q) {

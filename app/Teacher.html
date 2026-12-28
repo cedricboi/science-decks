@@ -1179,7 +1179,7 @@
             </div>
           </div>
           <div class="lrlist" id="lv-list"></div>
-          <div class="lrfoot muted">Changed this lesson's questions? <label class="link">Upload the file again<input type="file" id="in-deck3" accept=".html,.htm,text/html" class="hidden"></label></div>
+          <div class="lrfoot muted">Changed this lesson's questions? <label class="link">Upload the file again<input type="file" id="in-deck3" accept=".html,.htm,.zip,text/html,application/zip" class="hidden"></label></div>
         </section>
         <section class="ldetail">
           <div class="lvcard" id="lv-q"></div>
@@ -1221,7 +1221,7 @@
     <div id="pane-lessons" class="hidden">
       <div class="lshead">
         <div><h2>Lessons</h2><p class="muted">Every lesson on your lesson site. Students see the same list in learnwithmrcedric.</p></div>
-        <label class="btn primary big" id="ls-add"><svg class="i"><use href="#i-plus"/></svg> Add or update a lesson<input type="file" id="in-up" accept=".html,.htm,text/html" class="hidden"></label>
+        <label class="btn primary big" id="ls-add"><svg class="i"><use href="#i-plus"/></svg> Add or update a lesson<input type="file" id="in-up" accept=".html,.htm,.zip,text/html,application/zip" class="hidden"></label>
       </div>
       <div id="gh-card" class="ghcard hidden"></div>
       <div class="lssubs" id="ls-subs"></div>
@@ -1285,7 +1285,7 @@
     </div>
     <div id="dk-reteach" class="rcard hidden"></div>
     <div id="dk-list"></div>
-    <p class="dkfoot muted">Changed the questions in this lesson's HTML file? <label class="link">Upload the file again<input type="file" id="in-deck2" accept=".html,.htm,text/html" class="hidden"></label></p>
+    <p class="dkfoot muted">Changed the questions in this lesson's HTML file? <label class="link">Upload the file again<input type="file" id="in-deck2" accept=".html,.htm,.zip,text/html,application/zip" class="hidden"></label></p>
     <div id="dk-msg" class="msg err hidden"></div>
   </div>
 </section>
@@ -1297,7 +1297,7 @@
     <p class="muted" style="margin-top:-6px">Choose the lesson to teach. Decks built with deckforge appear here by themselves the first time a student answers. For any other deck, press Connect a deck.</p>
     <div id="deck-tiles" class="tiles" style="margin-top:14px"></div>
     <div class="foot" style="margin-top:18px; justify-content:space-between">
-      <label class="btn" id="btn-connect"><svg class="i"><use href="#i-plus"/></svg> Connect a deck<input type="file" id="in-deck" accept=".html,.htm,text/html" class="hidden"></label>
+      <label class="btn" id="btn-connect"><svg class="i"><use href="#i-plus"/></svg> Connect a deck<input type="file" id="in-deck" accept=".html,.htm,.zip,text/html,application/zip" class="hidden"></label>
       <button class="btn" id="ls-close">Close</button>
     </div>
   </div>
@@ -1789,8 +1789,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Add or update a lesson from the Hub: the Hub reads the file the teacher picked and hands it over here. */
   window.addEventListener('message', function (e) {
     var m = e.data;
-    if (embedMode !== 'lessons' || !m || m.to !== 'liveboard' || m.type !== 'upload' || typeof m.text !== 'string' || !m.text) return;
+    if (embedMode !== 'lessons' || !m || m.to !== 'liveboard' || m.type !== 'upload' || !((typeof m.text === 'string' && m.text) || (Array.isArray(m.files) && m.files.length))) return;
     if (!/^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(e.origin || '')) return;
+    var chOk = function (x) { return x && typeof x.sub === 'string' && typeof x.name === 'string' ? { sub: x.sub, subName: String(x.subName || x.sub), name: x.name } : null; };
+    upFrom = { ch: chOk(m.ch), own: (Array.isArray(m.own) ? m.own : []).map(chOk).filter(Boolean) };
+    if (Array.isArray(m.files)) { startUpload(m.files.filter(function (x) { return x && x.file && typeof x.path === 'string'; })); return; }
     var f;
     try { f = new File([m.text], String(m.name || 'lesson.html').slice(0, 120), { type: 'text/html' }); }
     catch (er) { f = new Blob([m.text], { type: 'text/html' }); f.name = String(m.name || 'lesson.html').slice(0, 120); }
@@ -2568,6 +2571,77 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $('in-up').addEventListener('change', function () { startUpload(this.files[0]); this.value = ''; });
 
   var up = { text: '', name: '', info: null, item: null, busy: false };
+  /* ---------- Release 52: a finished lesson with everything it needs ----------
+     A 2027 lesson is a folder: index.html, xt/ (its exit ticket) and sometimes sims/ (its labs). It can be picked as the
+     folder, as a zip of it, or as one .html file when it needs nothing else. Everything the lesson uses goes up with it,
+     into a folder of its own on the lesson site, so its own links keep working. The Studio copy stays out. */
+  var PK_MAX = 95;   // MB: GitHub takes no file over 100 MB
+  function pkUnzip(blob) {
+    return blob.arrayBuffer().then(function (buf) {
+      var d = new DataView(buf), u = new Uint8Array(buf), e = buf.byteLength - 22, out = [];
+      while (e >= 0 && d.getUint32(e, true) !== 0x06054b50) e--;
+      if (e < 0) throw new Error('That zip could not be opened. Zip the lesson folder again.');
+      var n = d.getUint16(e + 10, true), at = d.getUint32(e + 16, true), td = new TextDecoder();
+      if (n === 0xffff || at === 0xffffffff) throw new Error('That zip is too big to open here. Choose the folder instead.');
+      for (var i = 0; i < n; i++) {
+        if (d.getUint32(at, true) !== 0x02014b50) throw new Error('That zip could not be opened. Zip the lesson folder again.');
+        var how = d.getUint16(at + 10, true), size = d.getUint32(at + 20, true), nl = d.getUint16(at + 28, true), lo = d.getUint32(at + 42, true);
+        var name = td.decode(u.subarray(at + 46, at + 46 + nl)).replace(/\\/g, '/');
+        at += 46 + nl + d.getUint16(at + 30, true) + d.getUint16(at + 32, true);
+        if (/\/$/.test(name)) continue;
+        var from = lo + 30 + d.getUint16(lo + 26, true) + d.getUint16(lo + 28, true);
+        out.push({ path: name, how: how, raw: u.subarray(from, from + size) });
+      }
+      return Promise.all(out.map(function (x) {
+        if (x.how === 0) return { path: x.path, file: new Blob([x.raw]) };
+        if (x.how !== 8 || typeof DecompressionStream === 'undefined') throw new Error('This browser cannot open that zip. Choose the folder instead.');
+        return new Response(new Blob([x.raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).blob().then(function (b) { return { path: x.path, file: b }; });
+      }));
+    });
+  }
+  function pkText(blob) { return blob.text ? blob.text() : new Promise(function (ok, no) { var r = new FileReader(); r.onload = function () { ok(String(r.result || '')); }; r.onerror = function () { no(new Error('The file could not be read.')); }; r.readAsText(blob); }); }
+  /* What a page loads by a path of its own: scripts, styles, pictures and frames. */
+  function pkRefs(html) {
+    var out = {}, re = /<(?:script|img|iframe|source|video|audio|link)\b[^>]*?\s(?:src|href)="([^"]+)"/g, m;
+    while ((m = re.exec(html))) { var r = m[1].replace(/[?#].*$/, ''); if (r && !/^(?:[a-z][a-z0-9+.-]*:|\/\/|\/|#)|[$'+{}<>\\]|&/i.test(r) && /\.[a-z0-9]{2,5}$/i.test(r)) out[r.replace(/^\.\//, '')] = 1; }
+    return Object.keys(out);
+  }
+  /* list: [{ path, file }] as picked. Gives { name, text, extras: [{ path, file }] }. */
+  function packLesson(list) {
+    list = list.filter(function (x) { return !/(^|\/)(?:\.|__MACOSX\/|Thumbs\.db$)/.test(x.path); });
+    if (list.length === 1 && /\.zip$/i.test(list[0].path)) {
+      var zip = list[0].path;
+      return pkUnzip(list[0].file).then(function (l) { return packLesson(l.concat([])).then(function (p) { if (/^index\.html?$/i.test(p.name)) p.name = zip.replace(/^.*\//, '').replace(/\.zip$/i, '.html'); return p; }); });
+    }
+    var pages = list.filter(function (x) { return /\.html?$/i.test(x.path) && !/(^|\/)[^\/]*studio[^\/]*$/i.test(x.path); });
+    if (!pages.length) return Promise.reject(new Error(list.length ? 'There is no lesson page (index.html) in there.' : 'Nothing was picked.'));
+    var deep = function (p) { return p.split('/').length; }, top = Math.min.apply(null, pages.map(function (x) { return deep(x.path); }));
+    var first = pages.filter(function (x) { return deep(x.path) === top; }), idx = first.filter(function (x) { return /(^|\/)index\.html?$/i.test(x.path); });
+    if (idx.length === 1) first = idx;
+    if (first.length > 1) return Promise.reject(new Error('There is more than one lesson in there. Choose one lesson at a time.'));
+    var main = first[0], root = main.path.replace(/[^\/]*$/, ''), folder = root.replace(/\/$/, '').split('/').pop();
+    return pkText(main.file).then(function (text) {
+      var refs = pkRefs(text), have = {}, dirs = {}, extras = [];
+      list.forEach(function (x) { if (x !== main && x.path.indexOf(root) === 0) have[x.path.slice(root.length)] = x.file; });
+      Object.keys(have).forEach(function (p) { var top = p.split('/')[0]; if (p.indexOf('/') > 0 && !(top in dirs)) dirs[top] = new RegExp('["\'(/]?' + top.replace(/[^\w-]/g, '\\$&') + '/').test(text); });
+      Object.keys(have).forEach(function (p) { if (p.indexOf('/') > 0 ? dirs[p.split('/')[0]] : refs.indexOf(p) >= 0) extras.push({ path: p, file: have[p] }); });
+      var miss = refs.filter(function (r) { return !have[r]; });
+      var sims = /["'(]sims\/[\w-]+/.test(text) && !Object.keys(have).some(function (p) { return p.indexOf('sims/') === 0; });
+      if (sims && !miss.some(function (r) { return r.indexOf('sims/') === 0; })) miss.push('sims/');
+      if (miss.length) throw new Error('This lesson needs ' + (miss.length === 1 ? 'one more thing' : miss.length + ' more files') + ' that ' + (miss.length === 1 ? 'is' : 'are') + ' not in there: ' + miss.slice(0, 4).join(', ') + '. ' + (list.length === 1 ? 'Choose the lesson\'s whole folder or its zip, not only the page.' : 'Add ' + (miss.length === 1 ? 'it' : 'them') + ' to the folder and choose it again.'));
+      var mb = extras.reduce(function (a, x) { return Math.max(a, x.file.size); }, text.length) / 1048576;
+      if (mb > PK_MAX) throw new Error('One of its files is ' + Math.round(mb) + ' MB, which is too big for the lesson site.');
+      var name = main.path.replace(/^.*\//, '');
+      if (/^index\.html?$/i.test(name) && folder) name = folder + '.html';
+      return { name: name, text: text, extras: extras };
+    });
+  }
+  /* Where a lesson goes: a page by itself (Ch9.1.html), or a folder of its own when it brings files (Ch9-L1/index.html). */
+  function placeOf(name) {
+    var was = up.at ? up.at.it.file : '', base = cleanFile(String(name || '').replace(/\/index\.html$/i, '.html'));
+    var dir = (up.extras && up.extras.length) || (/\/index\.html$/i.test(was) && was.replace(/\/index\.html$/i, '').toLowerCase() === base.replace(/\.html$/i, '').toLowerCase());
+    return (up.lab ? 'labs/' : '') + (dir ? base.replace(/\.html$/i, '') + '/index.html' : base);
+  }
   function upStep(text, state) { var li = el('li', state || '', text); $('up-steps').appendChild(li); return li; }
   function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'subject'; }
   function cleanFile(n) {
@@ -2578,6 +2652,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function guessFromDeck(info, fname) {
     var t = String((info && info.title) || '').replace(/\s+/g, ' ').trim();
     var ch = '', num = '', title = t;
+    // A 2027 lesson: "Chapter 1 · Energy · Lesson 2 · Which way does thermal energy go?", or "Chapter 9 · Lesson 1 · Forces".
+    var L = t.split(/\s*·\s*/), li = -1; L.forEach(function (x, i) { if (li < 0 && /^lesson\s+\d+$/i.test(x)) li = i; });
+    if (li > 0 && /^chapter\s+\d+/i.test(L[0])) {
+      var rest = L.slice(li + 1).join(' · '), nm = li > 1 ? L.slice(1, li).join(' · ') : rest;
+      return { ch: L[0].replace(/^chapter/i, 'Chapter') + (nm ? ' — ' + nm : ''), num: 'L' + L[li].replace(/\D+/g, ''), title: li > 1 && rest ? rest : L[li].charAt(0).toUpperCase() + L[li].slice(1) };
+    }
     var m = t.match(/^(chapter\s+\d+[a-z]?(?:\.\d+[a-z]?)?)\s*[·:\-–—|]\s*(.+)$/i);
     if (m) { ch = m[1].replace(/^chapter/i, 'Chapter') + ' — ' + m[2]; title = m[2]; }
     var f = String(fname || '').match(/(\d+(?:\.\d+)?[a-z]?)\.html?$/i);
@@ -2585,25 +2665,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     num = f ? f[1] : c ? c[1] : '';
     return { ch: ch, num: num, title: title };
   }
+  /* The subject and chapter a new lesson most likely belongs to: its ID says the subject, and a chapter already there
+     with the same number is used as it is written. */
+  function guessPlace(cat, info, g) {
+    var id = String((info && info.id) || '').toLowerCase(), want = /^g1s|^k123/.test(id) ? ['g1science', 'G1 Science'] : /^lss/.test(id) ? ['science'] : /^k326|^g3p|^ch\d+-.*6091/.test(id) ? ['g3physics'] : /^k223|^g2p/.test(id) ? ['physics'] : [];
+    var s = cat.subjects.filter(function (x) { return x.id === want[0] || (want[1] && x.name.toLowerCase() === want[1].toLowerCase()); })[0] || null;
+    var n = (g.ch.match(/chapter\s+(\d+[a-z]?)/i) || [])[1], gr = s && n ? (s.groups || []).filter(function (x) { return new RegExp('chapter\\s+' + n + '\\b', 'i').test(x.name); })[0] : null;
+    return { sub: s ? s.id : want[1] ? '_new' : '', name: s ? '' : want[1] || '', ch: gr ? gr.name : g.ch };
+  }
   function startUpload(file, item) {
     if (!file) return;
-    up = { text: '', name: file.name, info: null, item: item || null, busy: false, done: false };
+    var picked = Array.isArray(file) ? file : [{ path: file.name, file: file }], many = picked.length > 1 ? String(picked[0].path).split('/')[0] : picked[0] && picked[0].path;
+    if (!picked.length) return;
+    up = { text: '', name: many, info: null, item: item || null, busy: false, done: false, extras: [], lab: false };
     $('up-steps').innerHTML = ''; msg('up-msg', ''); $('up-done').classList.add('hidden'); $('up-form').classList.add('hidden'); $('up-gh').classList.add('hidden');
     $('up-go').classList.add('hidden'); $('up-close').textContent = 'Cancel';
     $('up-h').textContent = item ? 'Update ' + item.title : 'Add or update a lesson';
     $('up').classList.remove('hidden');
-    var s1 = upStep('Reading ' + file.name);
+    var s1 = upStep('Reading ' + many);
     var ready = LS.cat ? Promise.resolve() : call('apiCatalog', pin).then(function (r) { LS.cat = r.catalog; LS.site = r.site; LS.github = r.github; });
-    var reader = new FileReader();
-    reader.onerror = function () { s1.className = 'bad'; msg('up-msg', 'The file could not be read.'); };
-    reader.onload = function () {
-      up.text = String(reader.result || '');
+    packLesson(picked).then(function (pk) {
+      up.text = pk.text; up.name = pk.name; up.extras = pk.extras;
       try { up.info = parseDeck(up.text); } catch (e) { up.info = null; }
       if (!/<html[\s>]/i.test(up.text.slice(0, 5000)) && !/<!doctype html/i.test(up.text.slice(0, 500))) { s1.className = 'bad'; msg('up-msg', 'This is not a web page (.html) file.'); return; }
       s1.className = 'done';
-      s1.textContent = !up.info ? 'Read "' + file.name + '" (a page without online saving, such as a study tool)'
+      s1.textContent = !up.info ? 'Read "' + pk.name + '" (a page without questions, such as a lab)'
         : up.info.simple ? 'Read "' + up.info.title + '" (an older deck)'
-        : 'Read "' + up.info.title + '" with ' + up.info.tasks.length + ' questions' + (up.info.lessons && up.info.lessons.length ? ' in ' + up.info.lessons.length + ' modules' : '');
+        : 'Read "' + up.info.title + '" with ' + up.info.tasks.length + ' questions' + (up.info.lessons && up.info.lessons.length ? ' in ' + (up.info.lessons.length === 1 ? '1 part' : up.info.lessons.length + ' modules') : '');
+      if (up.extras.length) { var xt = up.extras.some(function (x) { return /^xt\//.test(x.path); }), sm = up.extras.some(function (x) { return /^sims\//.test(x.path); });
+        upStep('With ' + (xt && sm ? 'its exit ticket and its labs' : xt ? 'its exit ticket' : sm ? 'its labs' : 'the files it needs') + ' (' + up.extras.length + (up.extras.length === 1 ? ' file' : ' files') + ')', 'done'); }
       ready.then(function () {
         if (!(LS.github && LS.github.connected)) {
           upStep('Connect your lesson site first (once). Then press Put it online.', 'bad');
@@ -2611,31 +2701,47 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         }
         showUpForm();
       }).catch(function (e) { msg('up-msg', e.message); });
-    };
-    reader.readAsText(file);
+    }).catch(function (e) { s1.className = 'bad'; msg('up-msg', e.message || 'The file could not be read.'); });
   }
   /* Fill the form: from the lesson it replaces when there is one, otherwise from the deck itself. */
+  /* The chapter Upload was pressed in, and the chapters made in the Library that have no slides yet. */
+  var upFrom = { ch: null, own: [] };
+  function upNum(n) { var m = /\bchapter\s+(\d+[a-z]?)\b/i.exec(String(n || '')); return m ? m[1].toLowerCase() : ''; }
   function showUpForm() {
-    var cat = LS.cat || { subjects: [] }, info = up.info, name = cleanFile(up.name);
+    var cat = LS.cat || { subjects: [] }, info = up.info, name = cleanFile(/^index\.html?$/i.test(up.name) && info && info.id ? info.id : up.name);
     var match = up.item ? null : catItems(cat).filter(function (x) {
-      return x.it.file.toLowerCase() === name.toLowerCase() || (info && info.id && x.it.topicId === info.id);
+      return x.it.file.replace(/\/index\.html$/i, '.html').toLowerCase() === name.toLowerCase() || (info && info.id && x.it.topicId === info.id);
     })[0];
     var at = null;
     if (up.item) at = catItems(cat).filter(function (x) { return x.it === up.item || x.it.file === up.item.file; })[0];
     else if (match) at = match;
-    var g = guessFromDeck(info, name);
+    up.lab = !info && !at && embedMode === 'lessons';   // a page without questions, from the Teacher Hub: a lab for the Library
+    var g = guessFromDeck(info, name), gp = guessPlace(cat, info, g);
+    if (up.lab) { var lt = up.text.match(/<title>([\s\S]*?)<\/title>/i); g = { ch: '', num: '', title: lt ? lt[1].replace(/\s+/g, ' ').trim() : '' }; gp = { sub: '', name: '', ch: '' }; }
+    var pressed = upFrom.ch, says = '';
+    if (!at && !up.lab) {
+      var n = upNum(gp.ch), mine = upFrom.own.filter(function (x) { return n && upNum(x.name) === n && (!gp.sub || x.sub === gp.sub); })[0];
+      if (pressed && (!n || n === upNum(pressed.name)) && (!gp.sub || gp.sub === '_new' || gp.sub === pressed.sub)) gp = { sub: pressed.sub, name: '', ch: pressed.name };
+      else if (mine && !(gp.sub && cat.subjects.some(function (s) { return s.id === mine.sub && (s.groups || []).some(function (x) { return upNum(x.name) === n; }); }))) { gp = { sub: mine.sub, name: '', ch: mine.name }; }
+      if (pressed && n && upNum(gp.ch) !== upNum(pressed.name)) says = ' These slides say Chapter ' + n + ', so they go there. Change it below if that is wrong.';
+    } else if (up.lab && pressed) gp = { sub: pressed.sub, name: '', ch: pressed.name };
+    // a subject made in the Library that is not on the lesson site yet
+    var newSub = gp.sub && gp.sub !== '_new' && !cat.subjects.some(function (s) { return s.id === gp.sub; }) ? (upFrom.own.concat(pressed ? [pressed] : [])).filter(function (x) { return x.sub === gp.sub; })[0] : null;
+    if (newSub) gp = { sub: '_new', name: newSub.subName, ch: gp.ch };
+    ['up-num', 'up-file'].forEach(function (x) { $(x).closest('.field').classList.toggle('hidden', up.lab); });
     var sel = $('up-sub'); sel.innerHTML = '';
     cat.subjects.forEach(function (s) { sel.appendChild(new Option(s.name, s.id)); });
-    sel.appendChild(new Option('New subject…', '_new'));
-    sel.value = at ? at.s.id : (cat.subjects.some(function (s) { return s.id === LS.sub; }) ? LS.sub : (cat.subjects[0] ? cat.subjects[0].id : '_new'));
+    if (!up.lab) sel.appendChild(new Option('New subject…', '_new'));
+    sel.value = at ? at.s.id : gp.sub ? gp.sub : (cat.subjects.some(function (s) { return s.id === LS.sub; }) ? LS.sub : (cat.subjects[0] ? cat.subjects[0].id : '_new'));
     $('up-newsub').classList.toggle('hidden', sel.value !== '_new');
+    if (gp.name && !at) $('up-newsub').value = gp.name;
     fillChapters();
-    $('up-ch').value = at ? at.g.name : g.ch;
+    $('up-ch').value = at ? at.g.name : gp.ch;
     $('up-num').value = at ? at.it.num : g.num;
     $('up-t').value = at ? at.it.title : g.title;
     $('up-file').value = at ? at.it.file : name;
     up.at = at;
-    $('up-replace').textContent = at ? 'This replaces ' + at.it.file + ', already online in ' + at.s.name + '. Students keep the same link.' : 'This adds a new lesson.';
+    $('up-replace').textContent = at ? 'This replaces ' + at.it.title + ', already online in ' + at.s.name + '.' + (placeOf(at.it.file) === at.it.file ? ' Students keep the same link.' : '') : up.lab ? 'This page has no questions of its own, so it goes in the Library as a lab. Choose its chapter.' : 'This adds a new lesson.' + says;
     fileNote();
     $('up-form').classList.remove('hidden');
     $('up-go').classList.remove('hidden'); $('up-go').disabled = false; $('up-go').textContent = 'Put it online';
@@ -2644,9 +2750,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var cat = LS.cat || { subjects: [] }, s = cat.subjects.filter(function (x) { return x.id === $('up-sub').value; })[0];
     var dl = $('up-chs'); dl.innerHTML = '';
     ((s && s.groups) || []).forEach(function (g) { dl.appendChild(new Option(g.name, g.name)); });
+    if (s) upFrom.own.forEach(function (x) { if (x.sub === s.id && !(s.groups || []).some(function (g) { return upNum(g.name) === upNum(x.name); })) dl.appendChild(new Option(x.name, x.name)); });
   }
   function fileNote() {
-    var f = cleanFile($('up-file').value), other = catItems(LS.cat).filter(function (x) { return x.it.file.toLowerCase() === f.toLowerCase(); })[0];
+    var f = placeOf($('up-file').value), other = catItems(LS.cat).filter(function (x) { return x.it.file.toLowerCase() === f.toLowerCase(); })[0];
     var same = other && up.at && other.it.file === up.at.it.file;
     $('up-fnote').textContent = 'Its link will be ' + (LS.site || '') + f + (other && !same ? '. Careful: this replaces "' + other.it.title + '", which already uses that name.' : '.');
   }
@@ -2657,8 +2764,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (up.done) { $('up').classList.add('hidden'); return; }
     if (up.busy) return;
     if (!(LS.github && LS.github.connected)) { msg('up-msg', 'Save your GitHub key above first.'); return; }
-    var form = { sub: $('up-sub').value, newsub: $('up-newsub').value.trim(), ch: $('up-ch').value.trim(), num: $('up-num').value.trim(), title: $('up-t').value.trim(), file: cleanFile($('up-file').value) };
+    var form = { sub: $('up-sub').value, newsub: $('up-newsub').value.trim(), ch: $('up-ch').value.trim(), num: $('up-num').value.trim(), title: $('up-t').value.trim(), file: placeOf($('up-file').value) };
     if (form.sub === '_new' && !form.newsub) { msg('up-msg', 'Type the name of the new subject.'); return; }
+    if (up.lab && !catItems(LS.cat).some(function (x) { return x.s.id === form.sub && x.g.name === form.ch && x.it.topicId; }) && !upFrom.own.some(function (x) { return x.sub === form.sub && x.name === form.ch; })) { msg('up-msg', 'Choose a chapter from the list. Make it in the Library first.'); return; }
     if (!form.ch) { msg('up-msg', 'Type the chapter, for example Chapter 2 — Kinematics.'); return; }
     if (!form.title) { msg('up-msg', 'Type the title students see.'); return; }
     if (/^(index|lessons)\.html$/i.test(form.file)) { msg('up-msg', 'Choose another file name.'); return; }
@@ -2678,12 +2786,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       s2.className = 'done';
       if (info && !info.simple) s2.textContent = 'Connected to Live Board (' + info.tasks.length + ' questions' + (info.lessons && info.lessons.length ? ', ' + info.lessons.length + ' modules' : '') + ')';
       else s2.textContent = info ? 'An older deck: it keeps sending answers to the older sheet' : 'A page without online saving';
-      var s3 = upStep('Putting it on GitHub (' + Math.max(1, Math.round(out.length / 1048576)) + ' MB)');
+      var s3 = upStep('Putting it on GitHub (' + Math.max(1, Math.round(up.extras.reduce(function (a, x) { return a + x.file.size; }, out.length) / 1048576)) + ' MB)');
       var item = { file: form.file, num: form.num, title: form.title, kind: info ? 'deck' : 'tool' };
       if (info && info.id) { item.topicId = info.id; item.live = !info.simple; }
       if (up.at && up.at.it.note) item.note = up.at.it.note;
-      var edit = function (cat) { return placeLesson(cat, form, item, up.at ? up.at.it.file : '', endpoint); };
-      return ghCommit([{ path: form.file, text: out }], edit, (up.at ? 'Update ' : 'Add ') + form.file + ' (' + form.title + ') from Live Board').then(function (cat) {
+      var files = [{ path: form.file, text: out }].concat(up.extras.map(function (x) { return { path: form.file.replace(/[^\/]*$/, '') + x.path, text: x.file }; }));
+      var edit = up.lab ? function (cat) { return cat; } : function (cat) { return placeLesson(cat, form, item, up.at ? up.at.it.file : '', endpoint); };
+      return ghCommit(files, edit, (up.at ? 'Update ' : 'Add ') + form.file + ' (' + form.title + ') from Live Board').then(function (cat) {
         s3.className = 'done'; s3.textContent = 'On GitHub, with the list of lessons updated';
         LS.cat = cat; LS.cat.site = LS.site;
         return call('apiCatalogSet', pin, cat).catch(function () { /* the list catches up within 5 minutes */ });
@@ -2694,10 +2803,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var d = $('up-done'); d.innerHTML = '';
       d.appendChild(el('p', '', 'Online in about a minute at:'));
       var a = el('a', 'link', link); a.href = link; a.target = '_blank'; a.rel = 'noopener'; d.appendChild(a);
-      d.appendChild(el('p', 'muted', 'It is on the lesson site, in learnwithmrcedric' + (info && !info.simple ? ' and in Teach on the Teacher Hub' : '') + '. If an old version still shows, wait a minute and reload.'));
-      if (info && !info.simple) d.appendChild(el('p', 'muted', 'It is on the Teacher Hub\'s Teach tab now, ready to teach.'));
+      d.appendChild(el('p', 'muted', up.lab ? 'It is in the Library now. Give it to a class from there.' : 'It is on the lesson site, in learnwithmrcedric' + (info && !info.simple ? ' and in Teach on the Teacher Hub' : '') + '. If an old version still shows, wait a minute and reload.'));
+      if (info && !info.simple) d.appendChild(el('p', 'muted', 'It is in the Library now. Give it to a class, or press Teach when you are ready.'));
       d.classList.remove('hidden');
-      tellHub('lessons', { id: info && info.id ? info.id : '', file: form.file });
+      if (up.lab) { var m = /\bchapter\s+(\d+[a-z]?)\b/i.exec(form.ch); tellHub('lab', { url: link, title: form.title, ch: form.sub + ':' + (m ? m[1].toLowerCase() : form.ch.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40)) }); }
+      else tellHub('lessons', { id: info && info.id ? info.id : '', file: form.file });
       refreshHome(); if (!$('pane-lessons').classList.contains('hidden')) drawLessonsTab();
     }).catch(function (e) {
       up.busy = false; $('up-close').disabled = false; $('up-go').disabled = false; $('up-go').textContent = 'Try again';
@@ -2733,13 +2843,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       g = { name: form.ch, items: [] };
       var tools = -1;
       s.groups.forEach(function (x, i) { if (/study tools/i.test(x.name)) tools = i; });
-      if (tools >= 0) s.groups.splice(tools, 0, g); else s.groups.push(g);
+      // in its place by number, before the next chapter
+      var gn = parseFloat(upNum(form.ch)), later = -1;
+      if (gn) s.groups.forEach(function (x, i) { if (later < 0 && parseFloat(upNum(x.name)) > gn) later = i; });
+      if (later >= 0) s.groups.splice(later, 0, g); else if (tools >= 0) s.groups.splice(tools, 0, g); else s.groups.push(g);
     }
     if (keepNote && !item.note) item.note = keepNote;
     if (keepAt && keepAt.s === s.id && keepAt.g === g.name) g.items.splice(Math.min(keepAt.i, g.items.length), 0, item);
     else {
       g.items.push(item);
-      if (g.items.every(function (x) { return x.kind !== 'tool' && /^\d/.test(String(x.num)); })) {
+      if (g.items.every(function (x) { return x.kind !== 'tool' && /^L?\d/.test(String(x.num)); })) {
         g.items.sort(function (a, b) { return String(a.num).localeCompare(String(b.num), undefined, { numeric: true }); });
       }
     }

@@ -289,8 +289,14 @@ function hubDoGet_(e) {
       .addMetaTag('viewport', 'width=device-width, initial-scale=1')
       .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
   }
-  pagesLoad_(['Homework', 'Styles', 'Ink']);
-  return HtmlService.createHtmlOutput(pageAssembled_('Homework'))
+  // Release 52: the seashore writing page goes with the new Student Hub (off, test or every class). Its file is on the
+  // lesson site only: if it cannot be had, the homework page as it was opens instead.
+  var hw = 'Homework', bay = PAGE_MEMO_.classic ? 'off' : bayFlag_();
+  if (bay === 'on' || (bay === 'test' && e && e.parameter && e.parameter.kit === '1')) {
+    try { pagesLoad_(['Writing', 'Styles', 'Ink']); hw = 'Writing'; } catch (err) { hw = 'Homework'; }
+  }
+  if (hw === 'Homework') pagesLoad_(['Homework', 'Styles', 'Ink']);
+  return HtmlService.createHtmlOutput(pageAssembled_(hw))
     .setTitle('Worksheets')
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no')
     .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
@@ -843,7 +849,8 @@ function findMarkedFile_(a, s) {
   var files = {};
   var all = folder.getFiles();
   while (all.hasNext()) { var g = all.next(); if (!g.isTrashed()) files[g.getName()] = g; }
-  return matchByPrefix_(files, a, s);
+  var code = '_' + studentCode_(s) + '_' + a.id + '.pdf', kept = Object.keys(files).filter(function (n) { return n.slice(-code.length) === code; })[0];
+  return matchByPrefix_(files, a, s) || (kept ? files[kept] : null);      // marked while the class had another name
 }
 
 function matchByPrefix_(files, a, s) {
@@ -859,9 +866,7 @@ function matchByPrefix_(files, a, s) {
 function draftName_(a, s, kind) { return hubClean_(a.id + '_' + s.cls + '_' + hubNormName_(s.name) + (kind === 'corr' ? '_corrections' : '')) + '.json'; }
 
 function findDraft_(a, s, kind) {
-  var it = folder_('DRAFTS').getFilesByName(draftName_(a, s, kind));
-  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return f; }
-  return null;
+  return draftFile_(draftName_(a, s, kind));
 }
 
 function saveDraft_(a, s, json, kind) {
@@ -1609,6 +1614,7 @@ function attention_(list, now, followCount, redCount, extra) {
 function api_t_dashboard(token) {
   teacher_(token);
   CH_MEMO_ = {};
+  try { cmpJoin_(); } catch (e) { /* tried again in a while */ }
   // Anything due to happen at a due time that has passed is done now, in case the timer has not run yet.
   try { if (Object.keys(wsAuto_()).length) hubTickDue_(); } catch (e) { /* the timer will try again */ }
   // Let in requests and the homework set by itself come from Live Board (one request, kept 20 seconds).
@@ -1631,10 +1637,10 @@ function api_t_dashboard(token) {
   var ss = hubSheet_(TABS.students.name).getParent();
   return {
     title: APP_TITLE, school: APP_SCHOOL,
-    classes: Object.keys(byClass).sort(),
+    classes: Object.keys(byClass).sort(), looks: (function () { try { return looksAll_(); } catch (e) { return {}; } })(), nice: classNice_(), backup: (function () { try { bkEnsure_(); } catch (e) { /* made next time */ } return bkSay_(); })(),
     links: { student: (hubUrl_() || '').replace(/\?teacher$/, ''), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: liveBoardUrl_() + '?view=teacher', lessons: lessonSiteUrl_() },
     worksheets: list,
-    chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, topical: topicalAll_() }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
+    chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, coach: c.coach, topical: topicalAll_() }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
     attention: attention_(list.filter(function (w) { return !w.practice; }), now, follow.length, red, extraNeeds_(now, live)),
     claude: { connected: !!(PropertiesService.getScriptProperties().getProperty('CLAUDE_FIRE_URL') && PropertiesService.getScriptProperties().getProperty('CLAUDE_FIRE_TOKEN')) },
     updated: Utilities.formatDate(now, TZ, 'h:mm a')
@@ -1667,7 +1673,7 @@ function api_t_teachnext(token, fresh) {
   }
   var r = lbAsk_('teachnext');
   var out = { token: r.token, until: r.until, build: r.build || '', site: r.site || lessonSiteUrl_(), lb: liveBoardUrl_(),
-    classes: r.classes || [], parts: r.parts || {}, alloc: r.alloc || {}, taught: r.taught || {}, at: Date.now() };
+    classes: r.classes || [], parts: r.parts || {}, alloc: r.alloc || {}, front: r.front || {}, done: r.done || {}, taught: r.taught || {}, at: Date.now() };
   try { cache.put('lb_teachnext', JSON.stringify(out), 45); } catch (e) { /* too big to keep: ask each time */ }
   return out;
 }
@@ -1676,7 +1682,7 @@ function api_t_teachnext(token, fresh) {
 function api_t_alloc(token, cls, deckId, on) {
   teacher_(token);
   var r = lbAsk_('alloc', { cls: String(cls || ''), deckId: String(deckId || ''), on: !!on });
-  CacheService.getScriptCache().remove('lb_teachnext');
+  if (!on && frontFor_(cls) === 'd:' + deckId) frontSet_(cls, ''); else frontForget_(cls);
   return r.alloc || {};
 }
 
@@ -3124,8 +3130,12 @@ function reviewName_(a, s) { return hubClean_('review_' + a.id + '_' + s.cls + '
 function layoutName_(a) { return hubClean_('layout_' + a.id) + '.json'; }
 
 function draftFile_(name) {
-  var it = folder_('DRAFTS').getFilesByName(name);
-  while (it.hasNext()) { var f = it.next(); if (!f.isTrashed()) return f; }
+  var it = folder_('DRAFTS').getFilesByName(name), f, was, i;
+  while (it.hasNext()) { f = it.next(); if (!f.isTrashed()) return f; }
+  for (i = 0, was = wasNames_(name); i < was.length; i++) {
+    it = folder_('DRAFTS').getFilesByName(was[i]);
+    while (it.hasNext()) { f = it.next(); if (!f.isTrashed()) { f.setName(name); return f; } }
+  }
   return null;
 }
 
@@ -3226,7 +3236,7 @@ var RW_RULES = { onTime: 10, late: 10, top: 30, mid: 20, low: 10, blank: 20, top
 var RW_SPEND = { Shop: 1, Tokens: 1, Market: 1, Sticker: 1, Theme: 1, Hint: 1, Pack: 1, Sell: 1 };
 // Colour themes for the homework page: [id, name, price in points]. Sky is free.
 var RW_THEMES = [['sky', 'Sky', 0], ['ocean', 'Ocean', 60], ['forest', 'Rainforest', 80], ['sunset', 'Sunset', 80], ['candy', 'Candy floss', 100],
-  ['lava', 'Lava', 120], ['galaxy', 'Galaxy', 150], ['aurora', 'Aurora', 200], ['gold', 'Gold', 300]];
+  ['lava', 'Lava', 120], ['galaxy', 'Lagoon', 150], ['aurora', 'Aurora', 200], ['gold', 'Gold', 300]];
 
 // The costumes: [id, name, what it is, rarity, old price]. Free things everyone has. The rest come from packs (see
 // "costume packs" below), so the old price is only kept to tell the free things (0) from the others.
@@ -5256,7 +5266,7 @@ function s_home(st, have) {
   try { quick = run ? qcForStudent_(qcGet_(cls), cls, name) : null; } catch (e) { quick = null; }
   var before = null, nextAt = 0;
   try { nextAt = nextSlotStart_(cls, now) || 0; } catch (e) { nextAt = 0; }
-  if (!run && nextAt && nextAt - now < 15 * 60000 && nextAt > now) before = { at: nextAt, title: 'Science' };
+  if (!run && nextAt && nextAt - now < 15 * 60000 && nextAt > now) before = { at: nextAt, title: 'Class' };
   var s = hubFindStudent_(cls, name) || { cls: cls, name: name, reg: '', code: '' };
   var openNew = cm.work.filter(function (w) { return w.open && !w.practice && !(me && me.subs[w.id]); }).map(function (w) { return w.id; });
   var started = {};
@@ -5267,20 +5277,29 @@ function s_home(st, have) {
   // The binder: the chapters given to the class, or with open lessons or sheets, in the lesson site's order.
   var open = {}, given = {}, site = '';
   try { allocFor_(cls).forEach(function (id) { open[id] = 1; }); } catch (e) { open = {}; }
+  var front = frontFor_(cls);
   try { given = chGiven_(cls); } catch (e) { given = {}; }
   try { site = lessonSite_(); } catch (e) { site = ''; }
-  var fix = {};
-  try { readProgress_(cls).forEach(function (r) { if (normName_(r[2]) === normName_(name)) fix[r[0]] = r[8] || 0; }); } catch (e) { fix = {}; }
+  var fix = {}, miss = {}, fin = doneFor_(cls);
+  try { readProgress_(cls).forEach(function (r) { if (normName_(r[2]) === normName_(name)) { fix[r[0]] = r[8] || 0; if (!(Number(r[3]) > 0)) miss[r[0]] = 1; } }); } catch (e) { fix = {}; }
   var want = {}, byCh = {};
   Object.keys(given).forEach(function (k) { want[k] = 1; });
+  var resBy = {};
+  try { resBy = rsFor_(cls); } catch (e) { resBy = {}; }
+  Object.keys(resBy).forEach(function (k) { want[k] = 1; });
+  var coBy = {};
+  try { coBy = cmpFor_(cls, studentCode_(s)); } catch (e) { coBy = {}; }
+  Object.keys(coBy).forEach(function (k) { want[k] = 1; });
   items.forEach(function (it) { if (it.chapter) { want[it.chapter] = 1; (byCh[it.chapter] = byCh[it.chapter] || []).push(it); } });
   var chapters = [];
   try {
     chaptersAll_().forEach(function (c) {
-      var lessons = c.decks.map(function (d) { return { id: d.id, num: d.num || '', title: d.title, url: d.file ? site + d.file : '', open: !!open[d.id] || !!(run && run.id === d.id), fix: fix[d.id] || 0 }; });
+      var lessons = c.decks.map(function (d) { return { id: d.id, num: d.num || '', title: d.title, url: d.file ? site + d.file : '', open: !!open[d.id] || !!(run && run.id === d.id), fix: fix[d.id] || 0, miss: miss[d.id] ? 1 : 0, done: fin[d.id] ? 1 : 0 }; });
       if (!want[c.key] && !lessons.some(function (l) { return l.open; })) return;
+      if (c.own && !byCh[c.key] && !resBy[c.key]) return;   // nothing in it yet
+      if (c.coaches && !lessons.some(function (l) { return l.open; }) && !coBy[c.key] && !byCh[c.key] && !resBy[c.key]) return;
       var sheets = (byCh[c.key] || []).slice().sort(function (x, y) { return (x.practice ? 1 : 0) - (y.practice ? 1 : 0); });
-      chapters.push({ key: c.key, name: chapterShort_(c), subject: c.subjectName || '', color: c.color || '', lessons: lessons.filter(function (l) { return l.open; }), sheets: sheets });
+      chapters.push({ key: c.key, name: chapterShort_(c), subject: c.subjectName || '', color: c.color || '', lessons: lessons.filter(function (l) { return l.open; }), sheets: sheets, res: resBy[c.key] || [], coaches: coBy[c.key] || [] });
     });
   } catch (e) { chapters = []; }
   var placed = {};
@@ -5293,9 +5312,9 @@ function s_home(st, have) {
   try { hubUrl = getSetting_('Worksheet Hub link') || selfUrl_(); } catch (e) { hubUrl = ''; }
   var out = { ok: true, hub: hubUrl, me: { cls: who.cls, name: name, first: String(name).split(' ')[0] },
     now: { lesson: run ? { deckId: run.id, title: run.title, url: run.url, at: run.at } : null, ask: run ? ask : null, quick: quick, before: before },
-    wallet: me ? { points: me.points, tokens: me.tokens } : { points: 0, tokens: 0 }, fun: fun,
-    binder: { chapters: chapters, loose: loose }, back: back, puzzle: null, remind: [] };
-  out.poll = run ? 5000 : (before ? 10000 : 60000);
+    eyes: !!sgGet_(cls).eyes, wallet: me ? { points: me.points, tokens: me.tokens } : { points: 0, tokens: 0 }, fun: fun,
+    binder: { chapters: chapters, loose: loose }, back: back, puzzle: null, remind: [], bay: bayFor_(who.cls), look: lookFor_(cls), taught: taughtLast_(cls), front: front, helper: atHelpHome_(who) };
+  out.poll = run || out.eyes ? 5000 : (before || CacheService.getScriptCache().get('rmh_' + normClass_(cls)) ? 10000 : 60000);
   var v = hash_(JSON.stringify(out));
   if (have && have.v === v) return { ok: true, v: v, same: true, poll: out.poll };
   out.v = v;
@@ -5330,4 +5349,959 @@ function s_signout(st) {
     acctPut_(who.id, a);
   }, 10000);
   return { ok: true, signedOut: true };
+}
+
+/* ---------- Release 52: seating plans and attendance ----------
+   Two tabs in the Hub's sheet, made the first time they are needed. "Seating" holds one row a class: 48 seats, 4 columns
+   of 6 pairs of tables, from the front row, left to right as the teacher faces the class. "Attendance 2027" (one tab a
+   year) holds one row a lesson: who was in the class that day, who was absent and who was late. Both hold student codes
+   only, never a name and never a reason. The Hub turns codes back into names from the class list.
+   "Marked by" is empty when the teacher took it. It holds the code of the student helper who took it, with a * after it
+   once the teacher has checked or changed it, and from then on the helper cannot change that lesson.
+   Computing classes are ordinary classes, kept by their name like the others. */
+var AT_SEATS = 48, AT_SEAT_TAB = 'Seating', AT_LOG_TAB = 'Attendance ';
+var AT_SEAT_COLS = ['Class', 'Seats (codes, front row first)', 'Changed'];
+var AT_LOG_COLS = ['When', 'Class', 'Lesson', 'In the class', 'Absent', 'Late', 'Changed', 'ID', 'Removed', 'Marked by'];
+var AT_KEEP = 300;       // seconds a reading of the two tabs is kept; every save clears it
+var AT_OFF = null;       // this run's reading of both tabs
+
+function atYear_(t) { return Utilities.formatDate(new Date(t || Date.now()), TZ, 'yyyy'); }
+function atTab_(name, cols, make) {
+  hubSheet_(TABS.students.name);
+  var sh = HUB_SS_.getSheetByName(name);
+  if (sh || !make) return sh;
+  sh = HUB_SS_.insertSheet(name);
+  sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#e8eef7');
+  // Plain text, so a class such as 3E1 or a lesson such as 9.1 is never turned into a number or a date.
+  if (cols === AT_LOG_COLS) { sh.getRange('B:F').setNumberFormat('@'); sh.getRange('H:J').setNumberFormat('@'); sh.getRange('A:A').setNumberFormat('d mmm yyyy h:mm am/pm'); }
+  else sh.getRange('A:B').setNumberFormat('@');
+  sh.setFrozenRows(1);
+  return sh;
+}
+/* The class as it is kept: 2A. (CMP:4E was a computing class while those were kept apart.) */
+function atKey_(cls) {
+  var c = String(cls || '').trim();
+  return hubNormClass_(c.replace(/^CMP:/i, ''));
+}
+/* Every class with its students: { key: [{ code, name, reg }] }. */
+function atRosters_() {
+  var out = {};
+  getStudents_().forEach(function (s) { (out[s.cls] = out[s.cls] || []).push({ code: studentCode_(s), name: s.name, reg: s.reg }); });
+  return out;
+}
+function atCodes_(v) { return String(v == null ? '' : v).split(/[\s,]+/).filter(function (c) { return /^[A-Z0-9-]{2,12}$/.test(c); }); }
+function atMs_(v) { var t = v instanceof Date ? v.getTime() : Date.parse(String(v)); return isNaN(t) ? 0 : t; }
+/* Both tabs as they are now: { seats: { class: [48] }, log: [{ id, c, t, les, in, a, l }] }, this year's lessons, oldest first. */
+function atRead_() {
+  if (AT_OFF) return AT_OFF;
+  var y = atYear_(), hit = null;
+  try { hit = parseJson_(getBig_('at_' + y)); } catch (e) { hit = null; }
+  if (hit && hit.seats && hit.log) return (AT_OFF = hit);
+  var out = { seats: {}, log: [] }, st = atTab_(AT_SEAT_TAB, AT_SEAT_COLS, false), lg = atTab_(AT_LOG_TAB + y, AT_LOG_COLS, false);
+  if (st && st.getLastRow() > 1) st.getRange(2, 1, st.getLastRow() - 1, 2).getValues().forEach(function (r) { var s = parseJson_(r[1]); if (r[0] && Array.isArray(s)) out.seats[atKey_(r[0])] = s; });
+  if (lg && lg.getLastRow() > 1) lg.getRange(2, 1, lg.getLastRow() - 1, AT_LOG_COLS.length).getValues().forEach(function (r) {
+    var t = atMs_(r[0]);
+    if (!t || !r[1] || !r[7] || String(r[8] || '').trim()) return;
+    out.log.push({ id: String(r[7]), c: atKey_(r[1]), t: t, les: String(r[2] || ''), in: atCodes_(r[3]).join(' '), a: atCodes_(r[4]).join(' '), l: atCodes_(r[5]).join(' '), by: String(r[9] || '') });
+  });
+  out.log.sort(function (a, b) { return a.t - b.t; });
+  try { putBig_('at_' + y, JSON.stringify(out), AT_KEEP); } catch (e) { /* read again next time */ }
+  return (AT_OFF = out);
+}
+function atForget_(key) {
+  AT_OFF = null;
+  try { CacheService.getScriptCache().removeAll(['at_' + atYear_(), 'at_abs_' + key]); } catch (e) { /* it runs out by itself */ }
+}
+function atLock_(fn) {
+  needUnfrozen_();
+  var lock = hubLock_();
+  lock.waitLock(20000);
+  try { return fn(); } finally { lock.releaseLock(); }
+}
+/* Everything the pages need, in one answer. Names go only to the signed-in teacher's page. */
+function atAll_() {
+  var R = atRosters_(), D = atRead_(), known = {}, gone = {}, N = rmRead_();
+  Object.keys(R).forEach(function (k) { R[k].forEach(function (s) { known[s.code] = s.name; }); });
+  var classes = Object.keys(R).filter(function (k) { return k !== 'TEST'; }).sort(function (a, b) { return a < b ? -1 : 1; });
+  if (R.TEST) classes.push('TEST');
+  return {
+    v: 1, now: Date.now(), year: atYear_(),
+    classes: classes.map(function (k) {
+      var here = {}, log = D.log.filter(function (r) { return r.c === k; });
+      R[k].forEach(function (s) { here[s.code] = 1; });
+      log.forEach(function (r) { r.in.split(' ').forEach(function (c) { if (c && !here[c] && known[c]) gone[c] = known[c]; }); });
+      return { cls: k, students: R[k], seats: D.seats[k] || null, log: log.map(function (r) { return { id: r.id, t: r.t, les: r.les, in: r.in, a: r.a, l: r.l, by: r.by || '' }; }), helper: atHelper_(k), can: atHelpCan_(k),
+        notes: N.filter(function (n) { return n.c === k; }).map(function (n) { return { id: n.id, k: n.k, w: n.w, t: n.t, b: n.b, by: n.by }; }) };
+    }),
+    // students who moved to another class: their names, for the lessons they were in here
+    moved: Object.keys(gone).map(function (c) { return { code: c, name: gone[c], cls: '' }; })
+  };
+}
+function atSaveSeats_(cls, seats) {
+  var key = atKey_(cls), R = atRosters_()[key];
+  if (!R) throw new Error('That class is not on the class list.');
+  if (!Array.isArray(seats) || seats.length !== AT_SEATS) throw new Error('A plan has ' + AT_SEATS + ' seats.');
+  var ok = {}, used = {};
+  R.forEach(function (s) { ok[s.code] = 1; });
+  var clean = seats.map(function (c) { c = String(c == null ? '' : c); if (c === 'x') return 'x'; if (!ok[c] || used[c]) return ''; used[c] = 1; return c; });
+  atLock_(function () {
+    var sh = atTab_(AT_SEAT_TAB, AT_SEAT_COLS, true), last = sh.getLastRow(), row = 0;
+    if (last > 1) sh.getRange(2, 1, last - 1, 1).getValues().forEach(function (r, i) { if (!row && atKey_(r[0]) === key) row = i + 2; });
+    var v = [key, JSON.stringify(clean), new Date()];
+    if (row) sh.getRange(row, 1, 1, v.length).setValues([v]); else writeBelow_(sh, [v], v.length);
+    atForget_(key);
+  });
+  return { ok: true, seats: clean };
+}
+/* The row of one lesson's attendance, or 0. */
+function atRow_(sh, id) {
+  var last = sh.getLastRow(), row = 0;
+  if (last > 1) sh.getRange(2, 8, last - 1, 1).getValues().forEach(function (r, i) { if (String(r[0]) === id) row = i + 2; });
+  return row;
+}
+function atId_(id) { id = String(id || ''); if (!/^r[a-z0-9]{6,24}$/.test(id)) throw new Error('That lesson is not known.'); return id; }
+/* Saves one lesson. The same id saved again changes that lesson, so a save sent twice never makes two. */
+function atSave_(cls, rec) {
+  rec = rec || {};
+  var key = atKey_(cls), id = atId_(rec.id), t = Number(rec.t), R = atRosters_()[key];
+  if (!R) throw new Error('That class is not on the class list.');
+  if (!(t > Date.now() - 370 * 86400000 && t < Date.now() + 600000)) throw new Error('That lesson has no date.');
+  atLock_(function () {
+    var sh = atTab_(AT_LOG_TAB + atYear_(t), AT_LOG_COLS, true), row = atRow_(sh, id), ok = {}, now = null;
+    R.forEach(function (s) { ok[s.code] = 1; });
+    if (row) {
+      now = sh.getRange(row, 1, 1, AT_LOG_COLS.length).getValues()[0];
+      if (atKey_(now[1]) !== key) throw new Error('That lesson belongs to another class.');
+      atCodes_(now[3]).forEach(function (c) { ok[c] = 1; });      // someone who has left since stays in the lessons they were in
+    }
+    var seen = {}, ids = atCodes_(rec.in).filter(function (c) { if (!ok[c] || seen[c]) return false; seen[c] = 1; return true; });
+    if (!ids.length) throw new Error('There is nobody in that lesson.');
+    if (!row) {
+      // The helper saved this same lesson a moment ago: the teacher's marks go over it, so one lesson never counts twice.
+      var twin = atTwin_(sh, key, t);
+      if (twin) { row = twin; now = sh.getRange(row, 1, 1, AT_LOG_COLS.length).getValues()[0]; id = String(now[7]); }
+    }
+    var a = atCodes_(rec.a).filter(function (c) { return ids.indexOf(c) >= 0; }), l = atCodes_(rec.l).filter(function (c) { return ids.indexOf(c) >= 0 && a.indexOf(c) < 0; });
+    var v = [now ? now[0] : new Date(t), key, admCell_(rec.les, 80), ids.join(' '), a.join(' '), l.join(' '), new Date(), id, '', now && now[9] ? String(now[9]).replace(/\*$/, '') + '*' : ''];
+    if (row) sh.getRange(row, 1, 1, v.length).setValues([v]); else writeBelow_(sh, [v], v.length);
+    atForget_(key);
+  });
+  try { verBump_('today'); } catch (e) { /* only a stamp */ }
+  return { ok: true, id: id };
+}
+/* One student on one day: a (absent), l (late) or nothing (here). */
+function atMark_(cls, id, t, code, m) {
+  var key = atKey_(cls);
+  id = atId_(id); code = stuCodeNorm_(code);
+  atLock_(function () {
+    var sh = atTab_(AT_LOG_TAB + atYear_(Number(t)), AT_LOG_COLS, false), row = sh ? atRow_(sh, id) : 0;
+    if (!row) throw new Error('That lesson is not known.');
+    var v = sh.getRange(row, 1, 1, AT_LOG_COLS.length).getValues()[0];
+    if (atKey_(v[1]) !== key || atCodes_(v[3]).indexOf(code) < 0) throw new Error('That student was not in the class that day.');
+    var not = function (c) { return c !== code; }, a = atCodes_(v[4]).filter(not), l = atCodes_(v[5]).filter(not);
+    if (m === 'a') a.push(code); else if (m === 'l') l.push(code);
+    sh.getRange(row, 5, 1, 3).setValues([[a.join(' '), l.join(' '), new Date()]]);
+    if (v[9]) sh.getRange(row, 10).setValue(String(v[9]).replace(/\*$/, '') + '*');
+    atForget_(key);
+  });
+  return { ok: true };
+}
+/* Takes a lesson off the record (taken by mistake), or puts it back. Its row stays in the sheet. */
+function atDrop_(cls, id, t, back) {
+  var key = atKey_(cls);
+  id = atId_(id);
+  atLock_(function () {
+    var sh = atTab_(AT_LOG_TAB + atYear_(Number(t)), AT_LOG_COLS, false), row = sh ? atRow_(sh, id) : 0;
+    if (!row || atKey_(sh.getRange(row, 2).getValue()) !== key) throw new Error('That lesson is not known.');
+    sh.getRange(row, 7, 1, 3).setValues([[new Date(), id, back ? '' : 'yes']]);
+    atForget_(key);
+  });
+  return { ok: true };
+}
+function atDo_(op, a) {
+  a = a || {};
+  if (op === 'all') return atAll_();
+  if (op === 'seats') return atSaveSeats_(a.cls, a.seats);
+  if (op === 'save') return atSave_(a.cls, a.rec);
+  if (op === 'mark') return atMark_(a.cls, a.id, a.t, a.code, a.m);
+  if (op === 'helper') return atSetHelper_(a.cls, a.code, a.span);
+  if (op === 'drop') return atDrop_(a.cls, a.id, a.t, !!a.back);
+  if (op === 'note') return rmAdd_(a.cls, a.list, a.w, a.t, a.les);
+  if (op === 'back') return rmBack_(a.cls, a.ids, a.t, !!a.all, !!a.undo);
+  if (op === 'unnote') return rmOff_(a.cls, a.ids);
+  throw new Error('Unknown request.');
+}
+function api_t_att(token, op, a) { teacher_(token); return atDo_(op, a); }     // the Teacher Hub
+function apiPhoneAtt(pin, op, a) { checkPin_(pin); return atDo_(op, a); }      // the paired phone
+/* Names marked absent in a science class's newest attendance today, for the slides and the phone (never an error). */
+function atAbsentNames_(cls) {
+  try {
+    var key = hubNormClass_(cls), cache = CacheService.getScriptCache(), hit = cache.get('at_abs_' + key), day = function (t) { return Utilities.formatDate(new Date(t), TZ, 'yyyy-MM-dd'); };
+    if (hit) { var h = parseJson_(hit); if (h && h.d === day(Date.now())) return h.n; }
+    var rec = atRead_().log.filter(function (r) { return r.c === key && day(r.t) === day(Date.now()); }).pop(), names = [];
+    if (rec && rec.a) { var off = rec.a.split(' '); names = (atRosters_()[key] || []).filter(function (s) { return off.indexOf(s.code) >= 0; }).map(function (s) { return s.name; }); }
+    cachePut_('at_abs_' + key, JSON.stringify({ d: day(Date.now()), n: names }), AT_KEEP);
+    return names;
+  } catch (e) { return []; }
+}
+
+/* ---------- one student who may take attendance ----------
+   The teacher picks one student in a science class, for today, for this week, or until the teacher stops it. It is kept
+   as a script property (class: the student's code and when it ends). On their own Student Hub that student gets the
+   names in their class and the marks for the lesson now, and nothing else: no other day, no other class, no codes.
+   Every call checks the ticket, the class and the end time again here, whatever the page shows. */
+var AT_LESSON = 3 * 3600000;       // attendance taken less than this long ago is this lesson's
+function atHelpCan_(key) { try { return !!bayFor_(key); } catch (e) { return false; } }
+function atHelpKey_(key) { return 'AT_HELP_' + key; }
+function atHelper_(key) {
+  var h = parseJson_(PropertiesService.getScriptProperties().getProperty(atHelpKey_(key)));
+  return h && h.code && (!h.until || h.until > Date.now()) ? { code: h.code, until: h.until || 0, span: h.span || '' } : null;
+}
+/* The end of today, or of this week's Sunday, in Singapore. */
+function atSpanEnd_(span) {
+  if (span === 'stop') return 0;
+  var end = new Date(Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') + 'T23:59:59+08:00').getTime();
+  if (span === 'week') end += (6 - ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].indexOf(Utilities.formatDate(new Date(), TZ, 'EEE'))) * 86400000;
+  return end;
+}
+function atSetHelper_(cls, code, span) {
+  var key = atKey_(cls), p = PropertiesService.getScriptProperties(), R = atRosters_()[key];
+  if (!R) throw new Error('That class is not on the class list.');
+  if (!code) { p.deleteProperty(atHelpKey_(key)); return { ok: true, helper: null }; }
+  code = stuCodeNorm_(code);
+  if (!R.some(function (s) { return s.code === code; })) throw new Error('That student is not on the class list.');
+  span = /^(day|week|stop)$/.test(String(span)) ? String(span) : 'day';
+  p.setProperty(atHelpKey_(key), JSON.stringify({ code: code, span: span, until: atSpanEnd_(span), at: Date.now() }));
+  return { ok: true, helper: atHelper_(key) };
+}
+/* The student behind a ticket, only while they are the helper of their own class. */
+function atHelperOf_(who) {
+  var key = hubNormClass_(who.cls), h = atHelper_(key);
+  if (!h) return null;
+  var me = (atRosters_()[key] || []).filter(function (s) { return s.code === h.code; })[0];
+  return me && hubNormName_(me.name) === hubNormName_(who.name) ? { key: key, code: h.code, until: h.until } : null;
+}
+function atNow_(key) { return atRead_().log.filter(function (r) { return r.c === key && Date.now() - r.t < AT_LESSON; }).pop() || null; }
+/* For the Student Hub's home: null for everyone but the helper (never an error). */
+function atHelpHome_(who) {
+  try { var h = atHelperOf_(who); return h ? { until: h.until, done: !!atNow_(h.key) } : null; } catch (e) { return null; }
+}
+function atTwin_(sh, key, t) {
+  var last = sh.getLastRow(), row = 0;
+  if (last > 1) sh.getRange(2, 1, last - 1, AT_LOG_COLS.length).getValues().forEach(function (r, i) { if (atKey_(r[1]) === key && r[9] && !String(r[8] || '').trim() && Math.abs(atMs_(r[0]) - t) < 90 * 60000) row = i + 2; });
+  return row;
+}
+/* A stand-in for a student's code that means nothing outside this class and this day. */
+function atMask_(key, code) { return stSign_('att|' + key + '|' + Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd') + '|' + code).slice(0, 12); }
+function s_att(st, op, a) {
+  var who = stWho_(st), h = atHelperOf_(who);
+  if (!h) throw new Error('Mr Cedric has not asked you to take attendance now.');
+  a = a || {};
+  var R = atRosters_()[h.key], now = atNow_(h.key), mine = !now || now.by === h.code, back = {};
+  R.forEach(function (s) { back[atMask_(h.key, s.code)] = s.code; });
+  if (op === 'save') {
+    if (!mine) throw new Error('Mr Cedric has already taken attendance for this lesson.');
+    var list = function (v) { return (Array.isArray(v) ? v : []).slice(0, 80).map(function (k) { return back[String(k)]; }).filter(Boolean); };
+    var off = list(a.a), late = list(a.l).filter(function (c) { return off.indexOf(c) < 0; });
+    atLock_(function () {
+      AT_OFF = null;
+      try { CacheService.getScriptCache().remove('at_' + atYear_()); } catch (e) { /* read again anyway */ }
+      now = atNow_(h.key);
+      if (now && now.by !== h.code) throw new Error('Mr Cedric has already taken attendance for this lesson.');
+      var sh = atTab_(AT_LOG_TAB + atYear_(), AT_LOG_COLS, true), row = now ? atRow_(sh, now.id) : 0, run = null, t = now ? now.t : Date.now();
+      try { run = runningLessonFor_(h.key); } catch (e) { run = null; }
+      var v = [new Date(t), h.key, now ? now.les : admCell_((run && run.title) || '', 80), R.map(function (s) { return s.code; }).join(' '), off.join(' '), late.join(' '), new Date(), now ? now.id : 'r' + Date.now().toString(36) + hash_(h.code + Date.now()).replace(/[^a-z0-9]/gi, '').toLowerCase().slice(0, 5), '', h.code];
+      if (row) sh.getRange(row, 1, 1, v.length).setValues([v]); else writeBelow_(sh, [v], v.length);
+      atForget_(h.key);
+    });
+    try { verBump_('today'); } catch (e) { /* only a stamp */ }
+    return { ok: true, here: R.length - off.length, of: R.length };
+  }
+  var seats = (atRead_().seats[h.key] || []).map(function (c) { return c && c !== 'x' && R.some(function (s) { return s.code === c; }) ? atMask_(h.key, c) : ''; });
+  var marks = function (v) { return mine && now ? atCodes_(v).filter(function (c) { return R.some(function (s) { return s.code === c; }); }).map(function (c) { return atMask_(h.key, c); }) : []; };
+  return { ok: true, cls: h.key, until: h.until, taken: !mine, saved: !!(now && mine), students: R.map(function (s) { return { k: atMask_(h.key, s.code), n: s.name }; }), seats: seats, a: marks(now && now.a), l: marks(now && now.l) };
+}
+
+/* Release 52: the last slides this class was taught, so its students see those first. */
+function taughtLast_(cls) { try { var t = lastTaught_(cls); return (t && t.deckId) || ''; } catch (e) { return ''; } }
+
+/* ---------- Release 52: the Library's notes, labs and links, and how far each class is ----------
+   The Library holds a chapter's slides (the lesson site), its worksheets (the worksheet library) and its resources.
+   A resource is a file kept in the Hub's own Drive folder, or a link (a lab, a video). Tab "Resources": one row each,
+   with the classes it is given to. Tab "Resources opened": one row for each student who opened one, student codes only.
+   A file is never shared by link: a student's page asks for it here, and gets it only when their class was given it. */
+var RS_TAB = 'Resources', RS_COLS = ['ID', 'Chapter', 'Title', 'Kind', 'Link', 'File ID', 'File name', 'Added', 'Given to', 'Removed'];
+var RS_LOG = 'Resources opened', RS_LOG_COLS = ['Resource', 'Class', 'Student code', 'First opened', 'Last opened', 'Times'];
+var RS_MAX_MB = 20;
+function rsTab_(name, cols, make) {
+  hubSheet_(TABS.students.name);
+  var sh = HUB_SS_.getSheetByName(name);
+  if (sh || !make) return sh;
+  sh = HUB_SS_.insertSheet(name);
+  sh.getRange(1, 1, 1, cols.length).setValues([cols]).setFontWeight('bold').setBackground('#e8eef7');
+  if (cols === RS_COLS) { sh.getRange('A:G').setNumberFormat('@'); sh.getRange('I:J').setNumberFormat('@'); } else sh.getRange('A:C').setNumberFormat('@');
+  sh.setFrozenRows(1);
+  return sh;
+}
+/* Every resource not removed: [{ id, ch, title, kind, url, file, fname, given: [classes], row }]. */
+function rsAll_(fresh) {
+  if (!fresh) { try { var hit = parseJson_(getBig_('rs_all')); if (hit) return hit; } catch (e) { /* read below */ } }
+  var sh = rsTab_(RS_TAB, RS_COLS, false), out = [];
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, RS_COLS.length).getValues().forEach(function (r, i) {
+    if (!r[0] || String(r[9] || '').trim()) return;
+    out.push({ id: String(r[0]), ch: String(r[1]), title: String(r[2]), kind: String(r[3]), url: String(r[4] || ''), file: String(r[5] || ''), fname: String(r[6] || ''),
+      given: String(r[8] || '').split(',').map(function (c) { return hubNormClass_(c); }).filter(String), row: i + 2 });
+  });
+  try { putBig_('rs_all', JSON.stringify(out), 600); } catch (e) { /* read again next time */ }
+  return out;
+}
+function rsForget_() { try { CacheService.getScriptCache().removeAll(['rs_all', 'rs_open']); } catch (e) { /* runs out by itself */ } }
+/* Who opened what: { resource: { CLASS: { code: times } } }. */
+function rsOpened_() {
+  var hit = null;
+  try { hit = parseJson_(getBig_('rs_open')); } catch (e) { hit = null; }
+  if (hit) return hit;
+  var sh = rsTab_(RS_LOG, RS_LOG_COLS, false), out = {};
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, RS_LOG_COLS.length).getValues().forEach(function (r) {
+    if (!r[0]) return;
+    var a = out[r[0]] = out[r[0]] || {}, b = a[hubNormClass_(r[1])] = a[hubNormClass_(r[1])] || {};
+    b[String(r[2])] = Number(r[5]) || 1;
+  });
+  try { putBig_('rs_open', JSON.stringify(out), 60); } catch (e) { /* read again next time */ }
+  return out;
+}
+function rsPublic_(x) { return { id: x.id, ch: x.ch, title: x.title, kind: x.kind, url: x.url, fname: x.fname, given: x.given }; }
+/* The Library page: every resource, and for each lesson and resource how many of each class have opened it.
+   decks: { deck: { CLASS: [opened, of, part of the slides seen on average by those who opened it, 0 to 100] } } */
+function api_t_libTrack(token) {
+  teacher_(token);
+  var R = readRoster_(), decks = {}, res = {}, open = rsOpened_(), list = rsAll_();
+  var classes = Object.keys(R), byCls = {};
+  getStudents_().forEach(function (s) { (byCls[s.cls] = byCls[s.cls] || {})[studentCode_(s)] = 1; });
+  classes.forEach(function (c) {
+    var on = {}, of = R[c].length, k = hubNormClass_(c);
+    R[c].forEach(function (s) { on[normName_(s.name)] = 1; });
+    readProgress_(c).forEach(function (r) {
+      if (!on[normName_(r[2])] || !(r[3] > 0 || r[5] > 0)) return;
+      var a = decks[r[0]] = decks[r[0]] || {}, x = a[k] = a[k] || [0, of, 0];
+      x[0]++; x[2] += r[4] ? Math.min(1, r[3] / r[4]) : 0;
+    });
+  });
+  Object.keys(decks).forEach(function (d) { Object.keys(decks[d]).forEach(function (c) { var x = decks[d][c]; x[2] = Math.round(x[2] / x[0] * 100); }); });
+  list.forEach(function (x) {
+    res[x.id] = {};
+    x.given.forEach(function (c) { var here = byCls[c] || {}, o = (open[x.id] || {})[c] || {}; res[x.id][c] = [Object.keys(o).filter(function (k) { return here[k]; }).length, Object.keys(here).length]; });
+  });
+  return { list: list.map(function (x) { var y = rsPublic_(x); if (x.file) y.view = 'https://drive.google.com/file/d/' + x.file + '/view'; return y; }), res: res, decks: decks };
+}
+function rsUrl_(u) {
+  u = String(u || '').trim();
+  if (u && !/^https?:\/\//i.test(u)) u = 'https://' + u;
+  if (!/^https:\/\/[^\s"'<>\\]+\.[^\s"'<>\\]+$/i.test(u) || u.length > 900) throw new Error('That link does not look right. It starts with https://.');
+  return u;
+}
+/* Add one: d = { ch, title, kind: 'notes' | 'lab' | 'file' | 'link', url } with a link, or a file { name, type, b64 }. */
+function api_t_resAdd(token, d, file) {
+  teacher_(token);
+  d = d || {};
+  CH_MEMO_ = {};
+  if (!chapterByKey_(String(d.ch || ''))) throw new Error('Choose a chapter.');
+  var title = String(d.title || (file && file.name) || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  if (!title) throw new Error('Give it a name.');
+  var kind = ['notes', 'lab', 'file', 'link'].indexOf(d.kind) >= 0 ? d.kind : 'file', url = '', id = '', fname = '';
+  if (file && file.b64) {
+    if (file.b64.length > RS_MAX_MB * 1048576 * 1.37) throw new Error('That file is over ' + RS_MAX_MB + ' MB. Make it smaller, or add it as a link.');
+    fname = hubClean_(file.name || title).slice(0, 100);
+    var f = childFolder_(folder_('ROOT'), 'Resources').createFile(Utilities.newBlob(Utilities.base64Decode(file.b64), String(file.type || 'application/octet-stream').slice(0, 100), fname));
+    id = f.getId();
+  } else url = rsUrl_(d.url);
+  return atLock_(function () {
+    var sh = rsTab_(RS_TAB, RS_COLS, true), rid = 'R' + Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    sh.appendRow([rid, String(d.ch), title, kind, url, id, fname, new Date(), '', '']);
+    SpreadsheetApp.flush(); rsForget_();
+    return { ok: true, item: rsPublic_(rsAll_(true).filter(function (x) { return x.id === rid; })[0]) };
+  });
+}
+/* Give one to a class, or take it back. */
+function api_t_resGive(token, id, cls, on) {
+  teacher_(token);
+  var c = hubNormClass_(cls);
+  if (!Object.keys(readRoster_()).some(function (r) { return hubNormClass_(r) === c; })) throw new Error('Choose a class.');
+  return atLock_(function () {
+    var x = rsAll_(true).filter(function (r) { return r.id === String(id); })[0];
+    if (!x) throw new Error('That one is not in the Library any more.');
+    var g = x.given.filter(function (k) { return k !== c; });
+    if (on) g.push(c);
+    rsTab_(RS_TAB, RS_COLS, true).getRange(x.row, 9).setValue(g.join(', '));
+    SpreadsheetApp.flush(); rsForget_(); verBump_('cls_' + c);
+    return { ok: true, given: g };
+  });
+}
+/* Take one out of the Library. The file stays in the Resources folder in Drive. */
+function api_t_resRemove(token, id) {
+  teacher_(token);
+  return atLock_(function () {
+    var x = rsAll_(true).filter(function (r) { return r.id === String(id); })[0];
+    if (x) { rsTab_(RS_TAB, RS_COLS, true).getRange(x.row, 10).setValue('removed ' + Utilities.formatDate(new Date(), TZ, 'd MMM yyyy')); SpreadsheetApp.flush(); rsForget_(); x.given.forEach(function (c) { verBump_('cls_' + c); }); }
+    return { ok: true };
+  });
+}
+/* Who in a class has opened a resource or a lesson, and who has not. */
+function api_t_libWho(token, what, id, cls) {
+  teacher_(token);
+  var c = hubNormClass_(cls), yes = [], no = [];
+  if (what === 'deck') {
+    var got = {};
+    readProgress_(c).forEach(function (r) { if (r[0] === String(id) && (r[3] > 0 || r[5] > 0)) got[normName_(r[2])] = r[4] ? Math.round(Math.min(1, r[3] / r[4]) * 100) + '%' : ''; });
+    getStudents_().forEach(function (s) { if (s.cls !== c) return; var k = normName_(s.name); if (k in got) yes.push([s.name, got[k]]); else no.push(s.name); });
+  } else {
+    var o = (rsOpened_()[String(id)] || {})[c] || {};
+    getStudents_().forEach(function (s) { if (s.cls !== c) return; var n = o[studentCode_(s)]; if (n) yes.push([s.name, n > 1 ? n + ' times' : '']); else no.push(s.name); });
+  }
+  return { yes: yes, no: no };
+}
+/* The Student Hub: the resources given to a class, by chapter: { chapter: [{ id, title, kind, url }] }. */
+function rsFor_(cls) {
+  var c = hubNormClass_(cls), out = {};
+  rsAll_().forEach(function (x) { if (x.given.indexOf(c) >= 0) (out[x.ch] = out[x.ch] || []).push({ id: x.id, title: x.title, kind: x.kind, url: x.url }); });
+  return out;
+}
+/* A student opens one: it is counted, and a file is handed over. */
+function s_res(st, id) {
+  var who = stWho_(st), c = hubNormClass_(who.cls), x = rsAll_().filter(function (r) { return r.id === String(id); })[0];
+  if (!x || x.given.indexOf(c) < 0) throw new Error('Your teacher has taken this one back.');
+  var out = { ok: true, title: x.title, url: x.url }, f = null;
+  if (x.file) {
+    f = driveFile_(x.file);
+    if (!f) throw new Error('This file cannot be opened. Tell your teacher.');
+    var b = f.getBlob();
+    out.name = x.fname || x.title; out.type = b.getContentType(); out.b64 = Utilities.base64Encode(b.getBytes());
+  }
+  try {
+    var s = hubFindStudent_(c, who.name), code = s ? studentCode_(s) : '';
+    if (code) rsCount_(x.id, c, code);
+  } catch (e) { /* opening it matters more than counting it */ }
+  return out;
+}
+function rsCount_(id, c, code) {
+  var cache = CacheService.getScriptCache(), k = 'rsc_' + hash_(id + '|' + c + '|' + code);
+  if (cache.get(k)) return;                     // the same student again within 10 minutes counts once
+  var lock = hubLock_();
+  lock.waitLock(15000);
+  try {
+    var sh = rsTab_(RS_LOG, RS_LOG_COLS, true), n = sh.getLastRow() - 1, at = -1, now = new Date();
+    var rows = n > 0 ? sh.getRange(2, 1, n, 6).getValues() : [];
+    rows.forEach(function (r, i) { if (at < 0 && String(r[0]) === id && hubNormClass_(r[1]) === c && String(r[2]) === code) at = i; });
+    if (at < 0) sh.appendRow([id, c, code, now, now, 1]);
+    else sh.getRange(at + 2, 5, 1, 2).setValues([[now, (Number(rows[at][5]) || 1) + 1]]);
+    cachePut_(k, '1', 600);
+    try { cache.remove('rs_open'); } catch (e) { /* a minute late */ }
+  } finally { lock.releaseLock(); }
+}
+
+/* ================================================================== */
+/* Release 52: the phone in class                                      */
+/* ================================================================== */
+// Paired with one scan and one press. The phone's web address then carries its own key, so it opens signed in from the
+// Home Screen, with no password and nothing to type. Settings, My phone (or a new PIN) ends the key at once.
+var PAIR_PICS = ['plane', 'cup', 'bell', 'key', 'boat', 'star'];
+/* The laptop asks whether a phone has scanned the code, and which picture that phone shows. */
+function t_pairSee(token, k) {
+  teacher_(token);
+  var r = pairRec_(k);
+  return r ? { state: r.state, device: r.device || '', pic: r.pic || '' } : { state: 'gone' };
+}
+/* The teacher presses Yes (their phone shows the same picture) or No. */
+function t_pairYes(token, k, yes) {
+  teacher_(token);
+  var r = pairRec_(k);
+  if (!r || r.state !== 'asked') return { ok: false, why: 'This code has run out. Make a new one.' };
+  if (!yes) { CacheService.getScriptCache().remove('pr_' + String(k).replace(/[^a-f0-9]/g, '').slice(0, 24)); return { ok: true, no: true }; }
+  r.state = 'ok';
+  pairPut_(k, r, 300);
+  return { ok: true, device: r.device };
+}
+/* Points for one student or many, in one go. id: the same press sent twice counts once. */
+function apiPhonePoints(pin, cls, codes, points, id) {
+  checkPin_(pin);
+  needUnfrozen_();
+  var p = Math.round(Number(points) || 0), c = hubNormClass_(cls), want = {}, cache = CacheService.getScriptCache();
+  if (!p || Math.abs(p) > 100) throw new Error('Choose how many points.');
+  (Array.isArray(codes) ? codes : []).slice(0, 60).forEach(function (x) { want[String(x)] = 1; });
+  id = String(id || '').replace(/[^\w-]/g, '').slice(0, 40);
+  var who = getStudents_().filter(function (s) { return s.cls === c && want[studentCode_(s)]; });
+  if (!who.length) throw new Error('Choose who gets them.');
+  return atLock_(function () {
+    if (id && cache.get('php_' + id)) return { ok: true, n: who.length, points: p, again: true };
+    rwTeacher_(who, p, p > 0 ? 'Good work in class' : 'Taken away by your teacher');
+    if (id) cachePut_('php_' + id, '1', 600);
+    return { ok: true, n: who.length, points: p };
+  });
+}
+
+/* ================================================================== */
+/* Release 52: the class in the room (from the teacher's phone)        */
+/* ================================================================== */
+/* One tab a year, "Class notes 2027": toilet trips, good work and reminders. It holds codes and a few set words, never a
+   name and never typed text. A trip has the time out and the time back. "Back by" is "all" when All back was pressed,
+   because those students may have come back earlier. */
+var RM_TAB = 'Class notes ', RM_COLS = ['When', 'Class', 'Student', 'What', 'Back', 'Back by', 'Lesson', 'ID', 'Removed'];
+var RM_WHAT = { toilet: 'Toilet', help: 'Good: helping', focus: 'Good: focused', answer: 'Good: good answer', effort: 'Good: effort', talk: 'Reminder: talking', task: 'Reminder: off task', ipad: 'Reminder: iPad', see: 'Reminder: see me after' };
+var RM_GOOD = { help: 1, focus: 1, answer: 1, effort: 1 };
+function rmTab_(t, make) {
+  hubSheet_(TABS.students.name);
+  var name = RM_TAB + atYear_(t), sh = HUB_SS_.getSheetByName(name);
+  if (sh || !make) return sh;
+  sh = HUB_SS_.insertSheet(name);
+  sh.getRange(1, 1, 1, RM_COLS.length).setValues([RM_COLS]).setFontWeight('bold').setBackground('#e8eef7');
+  sh.getRange('B:D').setNumberFormat('@'); sh.getRange('F:I').setNumberFormat('@');
+  sh.getRange('A:A').setNumberFormat('d mmm yyyy h:mm am/pm'); sh.getRange('E:E').setNumberFormat('d mmm yyyy h:mm am/pm');
+  sh.setFrozenRows(1);
+  return sh;
+}
+/* This year's notes, oldest first: { id, c, k (code), w, t, b (back, 0 while out), by }. */
+function rmRead_() {
+  var y = atYear_(), key = 'rm_' + y, hit = null, word = {};
+  try { hit = parseJson_(getBig_(key)); } catch (e) { hit = null; }
+  if (hit && Array.isArray(hit.L)) return hit.L;
+  Object.keys(RM_WHAT).forEach(function (w) { word[RM_WHAT[w]] = w; });
+  var L = [], sh = rmTab_(Date.now(), false);
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, RM_COLS.length).getValues().forEach(function (r) {
+    var t = atMs_(r[0]), w = word[String(r[3])];
+    if (t && w && r[7] && !String(r[8] || '').trim()) L.push({ id: String(r[7]), c: atKey_(r[1]), k: stuCodeNorm_(r[2]), w: w, t: t, b: r[4] ? atMs_(r[4]) : 0, by: String(r[5] || '') });
+  });
+  L.sort(function (a, b) { return a.t - b.t; });
+  try { putBig_(key, JSON.stringify({ L: L }), AT_KEEP); } catch (e) { /* read again next time */ }
+  return L;
+}
+function rmForget_() { try { CacheService.getScriptCache().remove('rm_' + atYear_()); } catch (e) { /* it runs out by itself */ } }
+function rmId_(id) { id = String(id || ''); if (!/^n[a-z0-9]{6,24}$/.test(id)) throw new Error('That note is not known.'); return id; }
+function rmRows_(sh) { return sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, RM_COLS.length).getValues() : []; }
+function rmTime_(t, from) { t = Number(t) || 0; return t > from && t < Date.now() + 120000 ? t : Date.now(); }
+/* Points from the teacher, one row a student (the caller holds the lock). */
+function rwTeacher_(who, p, text) {
+  var sh = rwSheet_('log'), now = new Date();
+  var rows = who.map(function (s) { return [now, s.cls, s.reg, s.name, 'Teacher', '', p, 0, '', '', text]; });
+  writeBelow_(sh, rows, rows[0].length);
+  SpreadsheetApp.flush();
+  try { CacheService.getScriptCache().remove('hub_' + normClass_(who[0].cls)); verBump_('cls_' + who[0].cls); } catch (e) { /* only a stamp */ }
+}
+/* A note on one or more students, [{ id, code }]. The same id sent twice is kept once. Good work also gives 1 point. */
+function rmAdd_(cls, list, w, t, les) {
+  var key = atKey_(cls), S = getStudents_().filter(function (s) { return s.cls === key; }), by = {};
+  if (!S.length) throw new Error('That class is not on the class list.');
+  if (!RM_WHAT[w]) throw new Error('That note is not known.');
+  S.forEach(function (s) { by[studentCode_(s)] = s; });
+  list = (Array.isArray(list) ? list : []).slice(0, 60).map(function (x) { return { id: rmId_(x && x.id), k: stuCodeNorm_(x && x.code) }; }).filter(function (x) { return by[x.k]; });
+  if (!list.length) throw new Error('That student is not on the class list.');
+  t = rmTime_(t, Date.now() - 86400000);
+  return atLock_(function () {
+    var sh = rmTab_(t, true), have = {}, out = {};
+    rmRows_(sh).forEach(function (r) { have[String(r[7])] = 1; if (w === 'toilet' && r[3] === RM_WHAT.toilet && !r[4] && !String(r[8] || '').trim() && atMs_(r[0]) > Date.now() - 4 * 3600000) out[stuCodeNorm_(r[2])] = 1; });
+    list = list.filter(function (x) { return !have[x.id] && !out[x.k]; });
+    if (!list.length) return { ok: true, again: true };
+    writeBelow_(sh, list.map(function (x) { return [new Date(t), key, x.k, RM_WHAT[w], '', '', admCell_(les, 80), x.id, '']; }), RM_COLS.length);
+    if (RM_GOOD[w]) rwTeacher_(list.map(function (x) { return by[x.k]; }), 1, 'Good work in class');
+    rmForget_();
+    return { ok: true };
+  });
+}
+/* Back in class. all: All back was pressed. undo: out again, from the same time as before. */
+function rmBack_(cls, ids, t, all, undo) {
+  var key = atKey_(cls), want = {};
+  (Array.isArray(ids) ? ids : []).slice(0, 60).forEach(function (id) { want[rmId_(id)] = 1; });
+  return atLock_(function () {
+    var sh = rmTab_(Date.now(), false), n = 0;
+    rmRows_(sh).forEach(function (r, i) {
+      if (!want[String(r[7])] || atKey_(r[1]) !== key || r[3] !== RM_WHAT.toilet || (!undo && r[4])) return;
+      sh.getRange(i + 2, 5, 1, 2).setValues([undo ? ['', ''] : [new Date(rmTime_(t, atMs_(r[0]))), all ? 'all' : '']]); n++;
+    });
+    rmForget_();
+    return { ok: true, n: n };
+  });
+}
+/* Takes notes off (a slip). Their rows stay in the sheet. The point given with good work is taken back too. */
+function rmOff_(cls, ids) {
+  var key = atKey_(cls), want = {}, S = {};
+  (Array.isArray(ids) ? ids : []).slice(0, 60).forEach(function (id) { want[rmId_(id)] = 1; });
+  getStudents_().forEach(function (s) { if (s.cls === key) S[studentCode_(s)] = s; });
+  return atLock_(function () {
+    var sh = rmTab_(Date.now(), false), back = [];
+    rmRows_(sh).forEach(function (r, i) {
+      if (!want[String(r[7])] || atKey_(r[1]) !== key || String(r[8] || '').trim()) return;
+      sh.getRange(i + 2, 9).setValue('yes');
+      if (/^Good/.test(String(r[3])) && S[stuCodeNorm_(r[2])]) back.push(S[stuCodeNorm_(r[2])]);
+    });
+    if (back.length) rwTeacher_(back, -1, 'Taken back by your teacher');
+    rmForget_();
+    return { ok: true };
+  });
+}
+
+/* ---------- signals: Eyes on me, Quiet and the timer, for the board and the Student Hub ----------
+   Kept in the cache only, by class. The slides' own iPads are paused by the lesson's control, as before. This adds the
+   big words on the board (bridge v15.1 says it can draw them) and a pause for students who are in the Student Hub. */
+function sgKey_(cls) { return 'sg_' + normClass_(cls); }
+function sgGet_(cls) {
+  var s = parseJson_(CacheService.getScriptCache().get(sgKey_(cls))) || {}, now = Date.now(), on = function (x, over) { return x && x.end + over > now ? x : null; };
+  return { eyes: on(s.eyes, 0), quiet: on(s.quiet, 20000), timer: on(s.timer, 20000) };
+}
+function sgSet_(cls, k, v) {
+  var s = sgGet_(cls); s[k] = v;
+  cachePut_(sgKey_(cls), JSON.stringify(s), 3700);
+  if (k === 'eyes') { try { verBump_('cls_' + normClass_(cls)); } catch (e) { /* the next look has it */ } }
+  return s;
+}
+/* What the board draws: how long is left, so the laptop's own clock never matters. No name is ever in it. */
+function sgBoard_(cls) {
+  var s = sgGet_(cls), now = Date.now(), left = function (x) { return x ? { id: x.id, left: Math.max(0, x.end - now) } : null; };
+  return { eyes: s.eyes ? s.eyes.id : '', quiet: left(s.quiet), timer: left(s.timer) };
+}
+function sgSig_(cls) { var s = sgGet_(cls); return [s.eyes, s.quiet, s.timer].map(function (x) { return x ? x.id : ''; }).join('.'); }
+/* k: eyes, quiet or timer. secs: 0 takes it off. here: this phone is in this class now, so its Student Hubs look often. */
+function apiPhoneSignal(pin, cls, k, secs) {
+  checkPin_(pin);
+  cls = hubNormClass_(cls);
+  if (!cls) throw new Error('Choose a class first.');
+  cachePut_('rmh_' + normClass_(cls), '1', 1200);
+  if (k === 'here') return { ok: true };
+  if (!/^(eyes|quiet|timer)$/.test(k)) throw new Error('Unknown request.');
+  secs = Math.max(0, Math.min(Number(secs) || 0, k === 'eyes' ? 900 : 3600));
+  sgSet_(cls, k, secs ? { id: Date.now().toString(36), end: Date.now() + secs * 1000 } : null);
+  return { ok: true };
+}
+
+/* ================================================================== */
+/* Release 52: a class's name, its look and its list                   */
+/* ================================================================== */
+//
+// Renaming a class takes everything under its name along: the class list, seats, attendance, class notes, homework,
+// marks, points, answers in lessons, chapters given, Coaches and sign-in accounts. Students keep their passwords.
+
+/* The class in a piece of text, or in a list of them ("2A, 2B"), written as the new name. Anything else is unchanged. */
+function clsSwap_(t, oc, to, sep) {
+  return String(t).split(sep).map(function (p) { return normClass_(p) === oc && p.trim().length <= 24 ? p.replace(p.trim(), to) : p; }).join('');
+}
+function clsWalk_(x, oc, to, nc) {
+  // names of things kept by class use | or _ between their parts; the class there has no spaces
+  var k = function (s) { return clsSwap_(s, oc, nc, /([|_])/); };
+  if (typeof x === 'string') return normClass_(x) === oc && x.length <= 24 ? to : x.length <= 200 && /[|]/.test(x) ? k(x) : x;
+  if (Array.isArray(x)) return x.map(function (y) { return clsWalk_(y, oc, to, nc); });
+  if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (a) { o[k(a)] = clsWalk_(x[a], oc, to, nc); }); return o; }
+  return x;
+}
+function apiAdmClass(pin, cls, newCls) {
+  checkPin_(pin);
+  var to = admCell_(newCls, 20).toUpperCase(), old = rosterClass_(cls), oc = normClass_(old), nc = normClass_(to), left = [];
+  if (!/^[A-Z0-9][A-Z0-9 ]{0,19}$/.test(to)) throw new Error('A class name is letters and numbers, such as 2A or 3 VINCENT.');
+  if (!old) throw new Error('That class is not on the class list any more.');
+  if (old === to) return { ok: true, cls: to, left: [] };
+  if (oc === 'TEST' || nc === 'TEST' || nc === 'ALL') throw new Error('TEST and ALL are kept for the hub. Choose another name.');
+  if (oc !== nc && rosterClass_(to)) throw new Error('There is already a class called ' + rosterClass_(to) + '.');
+  if (Object.keys(runningFor_([old])).length) throw new Error('End the lesson with ' + old + ' first, then change the name.');
+  withLock_(function () {
+    // every tab with a class column
+    var seen = {}, books = [];
+    [function () { return rosterSheet_().getParent(); }, function () { return hubSheet_(TABS.students.name).getParent(); }, function () { return lbSs_(); }].forEach(function (f) { try { var s = f(), id = s.getId(); if (!seen[id]) { seen[id] = 1; books.push(s); } } catch (err) { /* not joined */ } });
+    books.forEach(function (ss) {
+      ss.getSheets().forEach(function (sh) {
+        try {
+          var lr = sh.getLastRow(), lc = sh.getLastColumn(); if (lr < 2 || lc < 1) return;
+          sh.getRange(1, 1, 1, lc).getValues()[0].forEach(function (h, i) {
+            if (!/^class(es)?\b/i.test(String(h).trim())) return;
+            var rg = sh.getRange(2, i + 1, lr - 1, 1), hit = false, v = rg.getValues().map(function (r) { var a = String(r[0] == null ? '' : r[0]), b = a ? clsSwap_(a, oc, to, /([,;\n])/) : a; if (a !== b) hit = true; return [b]; });
+            if (hit) { rg.setNumberFormat('@'); rg.setValues(v); }
+          });
+        } catch (err) { left.push(sh.getName()); }
+      });
+    });
+    // what is kept by class outside the sheets, and the students' accounts (their id comes from the class and the name)
+    var P = PropertiesService.getScriptProperties(), all = P.getProperties();
+    Object.keys(all).forEach(function (k) {
+      try {
+        var v = all[k];
+        if (k.indexOf('acct_') === 0) {
+          var a = parseJson_(v); if (!a || normClass_(a.c) !== oc || !a.n) return;
+          a.c = to; var id = acctId_(to, a.n); if ('acct_' + id !== k) P.deleteProperty(k); acctPut_(id, a); return;
+        }
+        if (/^(GH_|T_|CLAUDE_|NUDGE_|F_|SS_ID|ONE_|WEBAPP|st_secret|tok_list|dv_list)/.test(k)) return;
+        var nk = clsSwap_(k, oc, nc, /([|_])/), nv = v;
+        if (/^\s*[\[{"]/.test(v)) { var x = parseJson_(v); if (x) { var y = clsWalk_(x, oc, to, nc); if (JSON.stringify(y) !== JSON.stringify(x)) nv = JSON.stringify(y); } }
+        if (nk !== k) P.deleteProperty(k);
+        if (nk !== k || nv !== v) P.setProperty(nk, nv);
+      } catch (err) { left.push(k.split(/[|_]/)[0]); }
+    });
+    SpreadsheetApp.flush();
+  }, 30000);
+  if (oc !== nc) {
+    wasAdd_(to, '', old, '');
+    // their notes and folders: files named after the class and the student
+    try {
+      var it = folder_('NOTES').getFiles(), f, n, m;
+      while (it.hasNext()) { f = it.next(); n = f.getName(); m = /^(org_|note_)([^_]+)(_.*)$/.exec(n); if (m && normClass_(m[2]) === oc) f.setName(m[1] + hubClean_(hubNormClass_(to)) + m[3]); }
+    } catch (err) { left.push('notes'); }
+  }
+  try { atForget_(oc); atForget_(nc); rmForget_(); } catch (err) { /* they run out by themselves */ }
+  admForget_();
+  try { CacheService.getScriptCache().removeAll(['roster', 'boards', 'deckboards', 'decks', 'stu_cc', 'stu_idx', 'alloc', 'lb_teachnext', 'cmp_join']); } catch (err) { /* a few minutes late */ }
+  ['today', 'cls_' + oc, 'cls_' + nc].forEach(function (k) { try { verBump_(k); } catch (err) { /* a minute late */ } });
+  return { ok: true, cls: to, left: admUniq_(left), roster: admRoster_() };
+}
+
+/* Class names as they stand in the class list, where the hub leaves out the space: { '3VINCENT': '3 VINCENT' }. */
+function classNice_() { var o = {}; try { Object.keys(readRoster_()).forEach(function (k) { var c = hubNormClass_(k); if (c !== k) o[c] = k; }); } catch (e) { /* shown without the space */ } return o; }
+
+/* A class or a student under a newer name. Saved work and marking are files named after both, so when a file is not
+   there under the name now, the older names are tried and the file found gets the new one. */
+function wasAdd_(cls, name, oldCls, oldName) {
+  try {
+    var P = PropertiesService.getScriptProperties(), all = parseJson_(P.getProperty('WAS_NAMES')) || [];
+    all.unshift([hubNormClass_(cls), name || '', hubNormClass_(oldCls), oldName || '']);
+    while (all.length > 120 || JSON.stringify(all).length > 8500) all.pop();
+    P.setProperty('WAS_NAMES', JSON.stringify(all));
+  } catch (e) { /* only older files are harder to find */ }
+}
+function wasNames_(file) {
+  var all = parseJson_(PropertiesService.getScriptProperties().getProperty('WAS_NAMES')) || [], out = [], todo = [file];
+  while (all.length && todo.length && out.length < 6) {
+    var f = todo.shift();
+    all.forEach(function (w) {
+      (w[1] ? [[w[1], w[3]], [hubNormName_(w[1]), hubNormName_(w[3])]] : [['', '']]).forEach(function (n) {
+        var a = '_' + hubClean_(w[0] + '_' + n[0]), b = '_' + hubClean_(w[2] + '_' + n[1]), i = f.indexOf(a), end = f.charAt(i + a.length);
+        if (i < 0 || (n[0] && end !== '.' && f.indexOf('_corrections.', i + a.length) !== i + a.length)) return;
+        var g = f.slice(0, i) + b + f.slice(i + a.length);
+        if (g !== file && out.indexOf(g) < 0) { out.push(g); todo.push(g); }
+      });
+    });
+  }
+  return out;
+}
+
+/* The look of a class: its subject adds a little to the bay. Chosen by the teacher, or told from the chapters it has. */
+var LOOK_IDS = { sci: 1, phy: 1, com: 1 };
+function lookFor_(cls, all) {
+  var nc = normClass_(cls), set = (all || parseJson_(PropertiesService.getScriptProperties().getProperty('LOOKS')) || {})[nc];
+  if (LOOK_IDS[set]) return set;
+  var g = chGiven_(cls), last = Object.keys(g).sort(function (a, b) { return g[b] - g[a]; })[0] || '', s = last.split(':')[0].toLowerCase();
+  if (!s) { try { if (cmpOpenFor_(cls).length) return 'com'; } catch (e) { /* no Coaches here */ } }
+  return /comput|cmp/.test(s) ? 'com' : /phys/.test(s) ? 'phy' : 'sci';
+}
+function looksAll_() {
+  var all = parseJson_(PropertiesService.getScriptProperties().getProperty('LOOKS')) || {}, out = {};
+  Object.keys(studentsByClass_()).forEach(function (c) { out[c] = lookFor_(c, all); });
+  return out;
+}
+function api_t_look(token, cls, look) {
+  teacher_(token);
+  if (!LOOK_IDS[look]) throw new Error('Choose one of the looks.');
+  return withLock_(function () {
+    var P = PropertiesService.getScriptProperties(), all = parseJson_(P.getProperty('LOOKS')) || {};
+    all[normClass_(cls)] = look; P.setProperty('LOOKS', JSON.stringify(all));
+    try { verBump_('cls_' + normClass_(cls)); } catch (err) { /* a minute late */ }
+    return { ok: true, looks: looksAll_() };
+  }, 10000);
+}
+
+/* ---------- Release 52: the slides on the front page of a class ----------
+   One lesson (or Coach, or file) stands on the front page of both hubs. The rest is in My file. The teacher picks it in
+   the Library. Starting another lesson after that moves the front page on by itself, so an old choice never stays. */
+function frontPin_(cls) {
+  var f = parseJson_(PropertiesService.getScriptProperties().getProperty('front_' + normClass_(cls)));
+  if (!f) return null;
+  var lt = lastTaught_(cls); if (lt && lt.at >= f.at) return null;
+  try { var co = cmpOpenFor_(cls); if (co.length && co[co.length - 1] !== f.co) return null; } catch (e) { /* no Coaches here */ }   // a Coach given since
+  return f;
+}
+function frontSet_(cls, key) {
+  var co = []; try { co = cmpOpenFor_(cls); } catch (e) { co = []; }
+  PropertiesService.getScriptProperties().setProperty('front_' + normClass_(cls), JSON.stringify({ id: String(key || '').slice(0, 140), at: Date.now(), co: co[co.length - 1] || '' }));
+  frontForget_(cls);
+}
+function frontForget_(cls) {
+  try { CacheService.getScriptCache().removeAll(['lb_teachnext', 'pj_list']); } catch (e) { /* under a minute late */ }
+  try { verBump_('cls_' + normClass_(cls)); } catch (e) { /* a minute late */ }
+}
+function frontAll_() { var o = {}; Object.keys(readRoster_()).forEach(function (c) { var f = frontPin_(c); if (f) o[normClass_(c)] = f.id; }); return o; }
+/* For the student's front page: '' is nothing, null is the lesson taught last. */
+function frontFor_(cls) { var f = null; try { f = frontPin_(cls); } catch (e) { f = null; } return f ? f.id : null; }
+function api_t_front(token, cls, key) {
+  teacher_(token);
+  var c = rosterClass_(cls), m = /^([dcr]):(.+)$/.exec(String(key || '')), out = { ok: true };
+  if (!c) throw new Error('Choose a class.');
+  if (key && !m) throw new Error('Choose slides from the Library.');
+  // the front page is for something the class has, so it is given at the same time
+  if (m && m[1] === 'd') {
+    if (!readDecks_().some(function (d) { return d.id === m[2]; }) && !chaptersAll_().some(function (h) { return h.decks.some(function (d) { return d.id === m[2]; }); })) throw new Error('Those slides are not on the lesson site any more.');
+    out.alloc = allocFor_(c).indexOf(m[2]) >= 0 ? allocAll_() : setAllocMany_(c, [m[2]], true);
+  } else if (m && m[1] === 'c') { if (cmpOpenFor_(c).indexOf(m[2]) < 0) withLock_(function () { cmpOpenMany_(c, [m[2]], true); }, 10000); out.coach = cmpDash_(); }
+  else if (m) { var g = api_t_resGive(token, m[2], c, true); out.given = g.given; }
+  frontSet_(c, key || '');
+  out.front = frontAll_();
+  return out;
+}
+/* Teach next: the lesson picked for the front page comes next, from its first part, unless it is already under way. */
+function frontNext_(list, info, parts) {
+  list.forEach(function (o) {
+    var f = null; try { f = frontPin_(o.cls); } catch (e) { f = null; }
+    var m = f && /^d:(.+)$/.exec(f.id); if (!m) return;
+    if (o.next && o.next.deck.id === m[1] && o.last && o.last.deck.id === m[1]) return;
+    var d = info(m[1]); if (!d.url) return;
+    var p = parts(m[1]), a = p.lessons[0];
+    o.next = { deck: d, part: a ? 0 : -1, t: a ? a.t : 'The whole lesson', from: a ? a.from : 0, to: a ? a.to : 0 };
+  });
+  return list;
+}
+
+/* ---------- Release 52: a new year ----------
+   A class that is finished keeps everything it did under a new name ("2A 2026") and leaves the class list: its rows go
+   to the tab "Past classes". The class's own name is then free, and starts empty: no old homework, slides, points or
+   attendance. Nothing is deleted, and it can be brought back. */
+var PAST_TAB = 'Past classes';
+function apiAdmYear(pin, cls) {
+  checkPin_(pin);
+  var old = rosterClass_(cls); if (!old) throw new Error('That class is not on the class list any more.');
+  if (normClass_(old) === 'TEST') throw new Error('TEST is kept for the hub.');
+  if (old.length > 14) throw new Error('Give this class a shorter name first (14 letters at most).');
+  var now = new Date(), y = Number(Utilities.formatDate(now, TZ, 'yyyy')), m = Number(Utilities.formatDate(now, TZ, 'M'));
+  var name = old + ' ' + (m <= 3 ? y - 1 : y), past = pastRows_(), taken = {}; past.rows.forEach(function (r) { taken[normClass_(r[past.ci])] = 1; });
+  if (taken[normClass_(name)] || rosterClass_(name)) name += 'B';
+  if (taken[normClass_(name)] || rosterClass_(name)) throw new Error('This class has been put away twice this year already.');
+  var r = apiAdmClass(pin, old, name);
+  pastMove_(name, true);
+  return { ok: true, cls: old, was: name, left: r.left, roster: pastDone_(old, name) };
+}
+function apiAdmYearBack(pin, was, cls) {
+  checkPin_(pin);
+  var to = admCell_(cls, 20).toUpperCase();
+  if (rosterClass_(to)) throw new Error('There are names in ' + to + ' now. Rename that class first, then bring the old one back.');
+  if (!pastMove_(was, false)) throw new Error('That class is not in the tab ' + PAST_TAB + '.');
+  pastDone_(to, was);
+  var r = apiAdmClass(pin, was, to);
+  return { ok: true, cls: r.cls, left: r.left, roster: r.roster };
+}
+function pastSheet_(make) {
+  var ss = rosterSheet_().getParent(), sh = ss.getSheetByName(PAST_TAB);
+  if (!sh && make) {
+    sh = ss.insertSheet(PAST_TAB); var from = rosterSheet_(), w = Math.max(3, from.getLastColumn());
+    sh.getRange(1, 1, 1, w).setValues(from.getRange(1, 1, 1, w).getValues()).setFontWeight('bold'); sh.setFrozenRows(1);
+  }
+  return sh;
+}
+function pastRows_() {
+  var sh = pastSheet_(false), ci = admTab_().col.ci;
+  return { sh: sh, ci: ci, rows: sh && sh.getLastRow() > 1 ? sh.getRange(2, 1, sh.getLastRow() - 1, Math.max(3, sh.getLastColumn())).getValues() : [] };
+}
+/* Moves a class's rows out of the Students tab (or back). They are written in their new place before they leave the old one. */
+function pastMove_(cls, out) {
+  return withLock_(function () {
+    var main = rosterSheet_(), ci = admTab_().col.ci, a = out ? main : pastSheet_(false), b = out ? pastSheet_(true) : main; if (!a || a.getLastRow() < 2) return 0;
+    var w = Math.max(3, a.getLastColumn()), rows = a.getRange(2, 1, a.getLastRow() - 1, w).getValues(), at = [], put = [];
+    rows.forEach(function (r, i) { if (normClass_(r[ci]) === normClass_(cls)) { at.push(i + 2); put.push(r.map(function (x) { return x == null ? '' : x; })); } });
+    if (!put.length) return 0;
+    var start = b.getLastRow() + 1; ensureRows_(b, start + put.length - 1);
+    b.getRange(start, 1, put.length, w).setNumberFormat('@').setValues(put.map(function (r) { return r.map(String); }));
+    SpreadsheetApp.flush();
+    for (var i = at.length - 1; i >= 0; i--) { var n = 1; while (i > 0 && at[i - 1] === at[i] - 1) { i--; n++; } a.deleteRows(at[i], n); }
+    return put.length;
+  }, 30000);
+}
+function pastDone_(cls, was) {
+  admForget_(); forgetStudents_();
+  try { CacheService.getScriptCache().removeAll(['roster', 'alloc', 'lb_teachnext', 'pj_list', 'stu_idx', 'stu_cc']); } catch (e) { /* a few minutes late */ }
+  ['today', 'work', 'cls_' + normClass_(cls), 'cls_' + normClass_(was)].forEach(function (k) { try { verBump_(k); } catch (e) { /* a minute late */ } });
+  return admRoster_();
+}
+
+/* ---------- Release 52: the weekly backup ----------
+   Once a week, at night, the hub's sheet is copied into the folder "learnwithmrcedric backups" in the teacher's own
+   Drive, with the hub's settings on a tab of their own. The last six copies stay. A copy that did not work is tried again
+   the next night. Students' passwords, sign-ins and keys are never written into the settings tab. */
+var BK_KEEP = 6, BK_WEEK = 6.5 * 86400000, BK_FOLDER = 'learnwithmrcedric backups', BK_TAB = 'Hub settings';
+var BK_SECRET = /^(T_|GH_|CLAUDE|NUDGE|acct_|stf_|saf_|srf_|st_secret|tok_|dv_|PJ_|BACKUP$)|secret|token|pass|key|pin\b/i;
+function bkGet_() { return parseJson_(PropertiesService.getScriptProperties().getProperty('BACKUP')) || {}; }
+function bkPut_(b) { PropertiesService.getScriptProperties().setProperty('BACKUP', JSON.stringify(b)); }
+function bkSay_() { var b = bkGet_(); return { at: b.at || 0, since: b.since || 0, err: b.err || '', url: b.folder ? 'https://drive.google.com/drive/folders/' + b.folder : '', n: (b.list || []).length }; }
+/* The nightly timer, made the first time the teacher opens the hub, and looked for again once a day. */
+function bkEnsure_() {
+  var cache = CacheService.getScriptCache(); if (cache.get('bk_ok')) return;
+  if (!bkGet_().since) { var b = bkGet_(); b.since = Date.now(); bkPut_(b); }
+  if (!ScriptApp.getProjectTriggers().some(function (t) { return t.getHandlerFunction() === 'hubBackup'; })) ScriptApp.newTrigger('hubBackup').timeBased().atHour(3).everyDays(1).create();
+  cachePut_('bk_ok', '1', 21600);
+}
+function hubBackup() {
+  guardJob_('hubBackup');
+  if (frozen_() || Date.now() - (bkGet_().at || 0) < BK_WEEK) return false;
+  try { bkRun_(); return true; } catch (e) { return false; }   // the reason is kept, and it is tried again tomorrow night
+}
+function api_t_backup(token) { teacher_(token); needUnfrozen_(); bkRun_(); return bkSay_(); }
+function bkRun_() {
+  var cache = CacheService.getScriptCache(); if (cache.get('bk_busy')) throw new Error('A backup is being made now. Look again in a few minutes.');
+  cachePut_('bk_busy', '1', 360);
+  var made = [];
+  try {
+    var dir = bkFolder_(), day = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd HHmm'), own = '', seen = {}, books = [];
+    try { own = SpreadsheetApp.getActiveSpreadsheet().getId(); } catch (e) { own = ''; }
+    [lbSs_(), hubSs_()].forEach(function (s) { if (!seen[s.getId()]) { seen[s.getId()] = 1; books.push(s); } });
+    SpreadsheetApp.flush();
+    books.forEach(function (ss, i) {
+      var name = 'Hub backup ' + day + (books.length > 1 ? (i ? ' (class work)' : ' (live lessons)') : ''), rows = {}, copy;
+      ss.getSheets().forEach(function (s) { rows[s.getName()] = s.getLastRow(); });
+      if (ss.getId() === own) copy = bkTabs_(ss, name, dir, made);      // this sheet holds the hub's code: only its tabs are copied, never the code
+      else { var f = DriveApp.getFileById(ss.getId()).makeCopy(name, dir); made.push(f.getId()); copy = SpreadsheetApp.openById(f.getId()); }
+      Object.keys(rows).forEach(function (n) { var s = copy.getSheetByName(n); if (!s || s.getLastRow() < rows[n]) throw new Error('The copy of the tab ' + n + ' is not complete.'); });
+      if (!i) bkSettings_(copy);
+    });
+    var b = bkGet_(), list = (b.list || []).concat([{ ids: made, at: Date.now() }]);
+    while (list.length > BK_KEEP) list.shift().ids.forEach(bkBin_);      // only copies made here, to Drive's bin
+    b.at = Date.now(); b.err = ''; b.folder = dir.getId(); b.list = list; bkPut_(b);
+  } catch (e) {
+    made.forEach(bkBin_);                                              // half a copy is not a backup
+    var x = bkGet_(); x.err = String(e.message || e).slice(0, 160); x.tried = Date.now(); bkPut_(x);
+    throw e;
+  } finally { cache.remove('bk_busy'); }
+}
+function bkBin_(id) { try { DriveApp.getFileById(id).setTrashed(true); } catch (e) { /* already gone */ } }
+function bkFolder_() {
+  var id = bkGet_().folder; if (id) { try { var f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (e) { /* made again */ } }
+  return DriveApp.getRootFolder().createFolder(BK_FOLDER);      // its own folder in My Drive, never inside one that is shared
+}
+function bkTabs_(ss, name, dir, made) {
+  var out = SpreadsheetApp.create(name); made.push(out.getId());
+  DriveApp.getFileById(out.getId()).moveTo(dir);
+  var first = out.getSheets()[0]; first.setName('x' + Date.now());
+  ss.getSheets().forEach(function (s) { s.copyTo(out).setName(s.getName()); });
+  out.deleteSheet(first);
+  return out;
+}
+function bkSettings_(ss) {
+  var all = PropertiesService.getScriptProperties().getProperties(), rows = Object.keys(all).filter(function (k) { return !BK_SECRET.test(k); }).sort().map(function (k) { return [k, String(all[k]).slice(0, 49000)]; });
+  var sh = ss.getSheetByName(BK_TAB) || ss.insertSheet(BK_TAB), v = [['Name', 'Value']].concat(rows);
+  ensureRows_(sh, v.length); sh.getRange(1, 1, v.length, 2).setNumberFormat('@').setValues(v);
+}
+
+/* ---------- Release 52: finished lessons ----------
+   A lesson is finished with a class when it ends on its last slides, or when the teacher marks it. Kept by class. */
+function doneFor_(cls) { return parseJson_(PropertiesService.getScriptProperties().getProperty('done_' + normClass_(cls))) || {}; }
+function doneSet_(cls, deckId, on) {
+  var c = normClass_(cls); if (!c || !deckId) return;
+  var P = PropertiesService.getScriptProperties(), d = doneFor_(cls); if (on) d[deckId] = Date.now(); else delete d[deckId];
+  var k = Object.keys(d).sort(function (a, b) { return d[a] - d[b]; }); while (k.length && JSON.stringify(d).length > 8000) delete d[k.shift()];
+  if (k.length) P.setProperty('done_' + c, JSON.stringify(d)); else P.deleteProperty('done_' + c);
+  try { verBump_('cls_' + c); CacheService.getScriptCache().removeAll(['lb_teachnext']); } catch (e) { /* a minute late */ }
+}
+/* Called as a lesson ends, whichever way it ends. Where the slides stood then decides, so a jump to the end and back does not count. */
+function doneCheck_(deckId, cls) {
+  try {
+    var l = parseJson_(CacheService.getScriptCache().get(leadKey_(deckId, cls))); if (!l || !l.n) return;
+    var rec = null, total = l.total || 0; if (!total) { rec = deckSlides_(deckId, 0); total = rec && rec.dom ? rec.dom.length : 0; }
+    if (total > 3 && l.n >= total - 2) doneSet_(cls, deckId, true);
+  } catch (e) { /* the teacher can mark it in the Library */ }
+}
+function doneAll_() { var o = {}; Object.keys(readRoster_()).forEach(function (c) { var d = doneFor_(c); if (Object.keys(d).length) o[normClass_(c)] = d; }); return o; }
+function api_t_done(token, cls, deckId, on) {
+  teacher_(token);
+  if (!rosterClass_(cls)) throw new Error('Choose a class.');
+  deckId = clean_(deckId, 120); if (!deckId) throw new Error('Choose a lesson.');
+  withLock_(function () { doneSet_(cls, deckId, !!on); }, 10000);
+  return { ok: true, done: doneAll_() };
 }

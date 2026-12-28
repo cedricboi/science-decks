@@ -665,6 +665,9 @@
     '.lbend{position:fixed;left:50%;transform:translateX(-50%);top:16px;z-index:2147483350;display:flex;align-items:center;gap:16px;background:#101014;color:#fff;padding:12px 14px 12px 18px;border:3px solid #fff;box-shadow:6px 6px 0 #e9082b;font:700 18px Arial,sans-serif}' +
     '.lbend button{font:900 17px Arial,sans-serif!important;padding:10px 18px!important;border:0!important;border-radius:0!important;background:#FFE45C!important;color:#101014!important;box-shadow:none!important;transform:none!important;cursor:pointer}' +
     '.lbshow{z-index:2147483150}' +
+    '.lbsig{position:fixed;inset:0;z-index:2147483200;background:#D93A1E;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;font:900 13vh/1 Arial,sans-serif;text-align:center}' +
+    '.lbsig svg{width:46vh;height:46vh;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.lbsig.quiet{background:#07365F}.lbsig b{font-size:46vh;line-height:1;font-variant-numeric:tabular-nums}.lbsig b:empty{display:none}.lbsig.quiet span{font-size:9vh}' +
+    '.lbsig-t{position:fixed;top:14px;right:14px;z-index:2147483190;background:#07365F;color:#fff;border-radius:18px;padding:10px 20px;font:900 44px/1 Arial,sans-serif;font-variant-numeric:tabular-nums;box-shadow:0 4px 14px rgba(0,0,0,.3);pointer-events:none}.lbsig-t.up{background:#D93A1E}' +
     '.lbshow-words{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;justify-content:center;padding:10px 0}' +
     '.lbshow-word{font-weight:900;font-family:Arial,sans-serif;padding:6px 14px;border:2px solid #101014;box-shadow:4px 4px 0 #101014;line-height:1.15;overflow-wrap:anywhere}' +
     '.lbshow-word small{font-size:.5em;color:#3a3740}' +
@@ -2152,7 +2155,7 @@
     leadBusy = Date.now(); leadAgain = false;
     // Version 15: the step inside the slide and the slide's kind go too (Together moves the step, and the kind
     // sets the lesson's default mode).
-    var body = { api: 'lead', pin: presPin, topicId: cfg.topicId, cls: presCls, slide: sl.id, n: slideList().indexOf(sl) + 1,
+    var body = { cmd: lastGoCmd, api: 'lead', pin: presPin, topicId: cfg.topicId, cls: presCls, slide: sl.id, n: slideList().indexOf(sl) + 1,
       step: getStep(sl), steps: stepCount(sl), kind: sl.getAttribute('data-kind') || '', total: slideCount(), title: slideTitle(sl) };
     curStep = body.step;
     if (presentPj) body.pj = presentPj;
@@ -2190,6 +2193,45 @@
   var blankBox = null, endBar = null, endTimer = null, showBox = null, showKey = '';
   var phoneLive = false, pgoBusy = false, pgoSig = '', pgoShortUntil = 0, pgoTimer = null, lastGoCmd = '', lastProbe = 0;
   var MODE_WORD = { together: 'Together', own: 'Own pace', eyes: 'Eyes on me' };
+  /* ---------------- signals on the board (version 15.1, release 52) ----------------
+     Eyes on me, a Quiet countdown and the timer, sent from the teacher's phone. The server says how long is left, so the
+     laptop's clock does not matter. Words, a number and a picture only: never a name. */
+  var sgBox = null, sgT = null, sgNow = { eyes: '', quiet: null, timer: null }, sgTick = null;
+  function takeSignal(s) {
+    if (!s) return;
+    var keep = function (old, x) { return !x ? null : old && old.id === x.id ? old : { id: x.id, end: Date.now() + (Number(x.left) || 0) }; };
+    sgNow = { eyes: s.eyes || '', quiet: keep(sgNow.quiet, s.quiet), timer: keep(sgNow.timer, s.timer) };
+    drawSignal();
+  }
+  function sgClock(ms) { var x = Math.max(0, Math.ceil(ms / 1000)); return Math.floor(x / 60) + ':' + ('0' + x % 60).slice(-2); }
+  function drawSignal() {
+    var now = Date.now(), over = function (x) { return x && now - x.end > 20000; };
+    if (over(sgNow.quiet)) sgNow.quiet = null;
+    if (over(sgNow.timer)) sgNow.timer = null;
+    var q = sgNow.quiet, t = sgNow.timer, on = presenting && presCls, big = !on ? '' : sgNow.eyes ? 'eyes' : q ? 'quiet' : '';
+    if (!big) { if (sgBox) { sgBox.remove(); sgBox = null; } }
+    else {
+      if (!sgBox || sgBox.getAttribute('data-k') !== big) {
+        if (sgBox) sgBox.remove();
+        sgBox = el('div', 'lbsig ' + big); sgBox.setAttribute('data-k', big); sgBox.setAttribute('role', 'alert');
+        sgBox.innerHTML = big === 'eyes' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>' : '<b></b>';
+        sgBox.appendChild(el('span', '', big === 'eyes' ? 'Eyes on me' : ''));
+        document.body.appendChild(sgBox);
+      }
+      if (big === 'quiet') {
+        var left = Math.ceil((q.end - now) / 1000), n = sgBox.querySelector('b'), w = sgBox.querySelector('span'), a = left > 0 ? String(left) : '', b = left > 0 ? 'Finish your talking' : 'Quiet now';
+        if (n.textContent !== a) n.textContent = a;
+        if (w.textContent !== b) w.textContent = b;
+      }
+    }
+    if (!on || !t) { if (sgT) { sgT.remove(); sgT = null; } }
+    else {
+      if (!sgT) { sgT = el('div', 'lbsig-t'); sgT.setAttribute('role', 'timer'); document.body.appendChild(sgT); }
+      var x = t.end > now ? sgClock(t.end - now) : "Time's up"; sgT.classList.toggle('up', t.end <= now);
+      if (sgT.textContent !== x) sgT.textContent = x;
+    }
+    if ((q || t) && on) { if (!sgTick) sgTick = setInterval(drawSignal, 200); } else if (sgTick) { clearInterval(sgTick); sgTick = null; }
+  }
   function cmdId() { return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
   function takeLesson(r) {
     if (!r) return;
@@ -2199,6 +2241,7 @@
     if (typeof r.active === 'number') presActive = r.active;
     if (r.quick !== undefined) presQuick = r.quick;
     if (r.show !== undefined) renderShow(r.show);
+    if (sgNow.eyes && r.lesson && r.lesson.mode && r.lesson.mode !== 'eyes') { sgNow.eyes = ''; drawSignal(); }
     if (r.phone === true && !phoneLive) { phoneLive = true; pgoLoop(); }
     if (r.phone === false) phoneLive = false;
     drawStrip();
@@ -2364,7 +2407,7 @@
   }
   function lessonEnded() {
     try { sessionStorage.setItem(PRES_NOW, '-'); } catch (e) {}
-    blankScreen(false); renderShow(null);
+    blankScreen(false); renderShow(null); takeSignal({});
     presLesson = null; presQuick = null; presMode = ''; phoneLive = false;
     showOnly();
     whoLine.textContent = 'The lesson has ended. ';
@@ -2430,7 +2473,7 @@
     if (!presenting || !presCls || !presPin || pgoBusy || !phoneLive || document.hidden) return;
     var short = Date.now() < pgoShortUntil, mine = presCls;
     pgoBusy = true;
-    api({ api: 'pgo', pin: presPin, topicId: cfg.topicId, cls: presCls, sig: pgoSig, maxMs: short ? 0 : 20000 }).then(function (r) {
+    api({ api: 'pgo', sg: 1, pin: presPin, topicId: cfg.topicId, cls: presCls, sig: pgoSig, maxMs: short ? 0 : 20000 }).then(function (r) {
       pgoBusy = false;
       if (mine !== presCls) return;
       if (!r || r.ok === false) {
@@ -2438,6 +2481,7 @@
         phoneLive = false; return;   // an older Live Board: the 12 second lead carries on alone
       }
       if (r.sig != null) pgoSig = r.sig;
+      if (r.sgn !== undefined) takeSignal(r.sgn);
       if (r.poll) { pgoShortUntil = Date.now() + 120000; pgoTimer = setTimeout(pgoLoop, Number(r.poll) * (0.85 + Math.random() * 0.3)); return; }
       if (r.go) applyGo(r.go);
       if (r.show !== undefined) renderShow(r.show);
@@ -2456,6 +2500,11 @@
     if (!g) return;
     if (g.cmd && g.cmd === lastGoCmd) return;
     lastGoCmd = g.cmd || '';
+    // Version 15.1: the phone counts its presses. Each press is one move from where the slides really are, so a card that
+    // first brings in its question (data-cx) uses a press, and two quick presses never skip a step.
+    var d = g.kid && g.kid === goKid ? Number(g.k) - goK : 0;
+    if (g.kid) { goKid = g.kid; goK = Number(g.k) || 0; }
+    if (d && Math.abs(d) <= 12) { oneMove(d > 0 ? 1 : -1, Math.abs(d)); return; }
     var all = slideList(), target = null;
     if (typeof g.slide === 'number' || /^\d+$/.test(String(g.slide))) target = all[Number(g.slide) - 1] || null;
     else if (g.slide) target = document.getElementById(String(g.slide));
@@ -2465,7 +2514,18 @@
       goSlide(target.id);
       if (g.step != null) setTimeout(function () { setStep(target, g.step); seeSlide(); }, 350);
     } else if (g.step != null) { setStep(target, g.step); }
-    setTimeout(seeSlide, 60);
+    setTimeout(function () { seeSlide(); sendLead(); }, 420);
+  }
+  var goKid = '', goK = 0;
+  function oneMove(dir, n) {
+    var all = slideList(), sl = currentSlide(), i = all.indexOf(sl);
+    if (!sl) return;
+    var ask = dir > 0 ? sl.querySelector('[data-cx="0"]') : null, st = getStep(sl), wait = 30;
+    if (ask) ask.click();
+    else if (dir > 0 ? st + 1 < stepCount(sl) : st > 0) setStep(sl, st + dir);
+    else if (all[i + dir]) { goSlide(all[i + dir].id); wait = 380; }
+    if (n > 1) setTimeout(function () { oneMove(dir, n - 1); }, wait);
+    else setTimeout(function () { seeSlide(); sendLead(); }, 60);
   }
   /* The deck's own Back and Next, for the clicker keys a deck does not handle itself. */
   function navBtn(dir) {

@@ -4,7 +4,7 @@
 <base target="_top">
 <meta charset="utf-8">
 <script>
-  /* Release 38: the student picks a Look (Me, or the Look button at the top): Night sky (the default), Dawn, Ocean,
+  /* Release 38: the student picks a Look (Me, or the Look button at the top): Evening (the default), Dawn, Ocean,
      Forest, or Paper for the daytime, or "Same as my iPad". Paper is the light theme and the others are dark ones, so
      every page that reads ms_theme still gets light or dark. Kept on this device, as ms_look. */
   (function () {
@@ -53,7 +53,7 @@
     --ink: #1B1F3B; --ink-2: #474D6B; --muted: #5A607D; --line: #DCE2EE; --canvas: #EEF2F8; --card: #FFFFFF; --soft: #F5F7FB; --blue: #2F5BFF; }
   * { box-sizing: border-box; }
   html, body { margin: 0; min-height: 100%; }
-  body { font-family: var(--body); color: var(--ink); background: var(--r-bg, #07060D); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--body); color: var(--ink); background: var(--r-bg, #061722); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
   button, select, textarea, input { font: inherit; color: inherit; }
   button { cursor: pointer; }
   :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
@@ -74,9 +74,9 @@
      Every colour comes from the tokens below, set by the Look (data-look on the page). Motion: ease-out, entrances
      once, presses at .97 over 160ms, hover only with a mouse, nothing loops. */
   :root { --e-out: cubic-bezier(0.23, 1, 0.32, 1);
-    --r-tx: #ECE8F5; --r-tx2: #B2ABC6; --r-tx3: #8E88A3; --r-bg: #07060D; --r-shd: 7,6,13; --r-inkrgb: 255,255,255;
-    --r-card: #100E1A; --r-card2: #16131F; --r-raise: #1C1730; --r-tabon: #18142A; --r-hov: #211C30; --r-solid: #2A2440; --r-panel: #17142A; --r-inp: #0E0C18; --r-me: #231D38;
-    --r-line: rgba(255,255,255,.07); --r-line2: rgba(255,255,255,.12); --r-acc: 191,162,236; --r-focus: #C9B9FF;
+    --r-tx: #EAF4F8; --r-tx2: #B4CBD6; --r-tx3: #93AEBB; --r-bg: #061722; --r-shd: 6,23,34; --r-inkrgb: 255,255,255;
+    --r-card: #0D2231; --r-card2: #12293A; --r-raise: #183247; --r-tabon: #142E41; --r-hov: #1D3A50; --r-solid: #24435B; --r-panel: #132C3E; --r-inp: #0B1E2C; --r-me: #1D3B52;
+    --r-line: rgba(255,255,255,.07); --r-line2: rgba(255,255,255,.12); --r-acc: 140,205,232; --r-focus: #BFE6F5;
     --lamp: #E4B565; --lampH: #EBC077; --lampTx: #1E1405; --late: #EBA592;
     --s0: #8CCDE8; --s1: #BFA2EC; --s2: #E8C891; --s3: #8FD3B0; --s4: #EBA592; --s5: #E7A6CF;
     --tk-finish: #F2B65A; --tk-start: #7CC4EE; --tk-corr: #5ED39C; --tk-wait: #8C8FA6; --tk-marks: #B98CFF; --tk-dark: #15110A;
@@ -448,7 +448,7 @@
 
 <!-- signed out: Computing signs in on the learnwithmrcedric page -->
 <div id="v-portal" class="c-solo hidden">
-  <div class="r38-band" aria-hidden="true"><img class="sky" alt="" src="https://cedricboi.github.io/science-decks/media/hub-sky.webp" decoding="async"><div class="shade"></div></div>
+  <div class="r38-band" aria-hidden="true"><img class="sky" alt="" src="https://cedricboi.github.io/science-decks/media/bay/a_plate.webp" decoding="async"><div class="shade"></div></div>
   <div class="c-card">
     <span class="r38-lbl">Computing</span>
     <h1>Sign in to Computing</h1>
@@ -462,9 +462,7 @@
 <!-- ============ APP ============ -->
 <div id="v-app" class="hidden">
   <div class="r38-band" aria-hidden="true">
-    <img class="sky" alt="" src="https://cedricboi.github.io/science-decks/media/hub-sky.webp" decoding="async">
-    <canvas class="fx" id="r38-stars"></canvas>
-    <img class="hills" alt="" src="https://cedricboi.github.io/science-decks/media/hub-hills.webp" decoding="async">
+    <img class="sky" alt="" src="https://cedricboi.github.io/science-decks/media/bay/a_plate.webp" decoding="async">
     <div class="shade"></div>
   </div>
   <div class="stage">
@@ -532,7 +530,7 @@
     });
   }
   function toast(t) { var n = $('toast'); n.textContent = t; n.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { n.classList.add('hidden'); }, 2600); }
-  function view(v) { ['v-load', 'v-portal', 'v-app'].forEach(function (x) { $(x).classList.toggle('hidden', x !== v); }); if (v === 'v-app') { drawStars(); } }
+  function view(v) { ['v-load', 'v-portal', 'v-app'].forEach(function (x) { $(x).classList.toggle('hidden', x !== v); }); }
   function poMsg(t) { var m = $('po-msg'); m.textContent = t || ''; m.classList.toggle('hidden', !t); }
   function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
   function initials(n) { var p = String(n || '').trim().split(/\s+/); return ((p[0] || '')[0] || '') + (p.length > 1 ? p[p.length - 1][0] : ''); }
@@ -606,22 +604,6 @@
     if (doorsBuilt) return; doorsBuilt = true;
     [['door-coaches', 0], ['door-tasks', 4], ['door-files', 8]].forEach(function (x) { $(x[0]).querySelector('.tcz').innerHTML = zodSvg(x[1], 6, 0.86, 4, 296).svg; });
   }
-  var starList = null, starT = 0;
-  function drawStars() {
-    var c = $('r38-stars'); if (!c) return;
-    var ctx = c.getContext && c.getContext('2d'); if (!ctx) return;
-    var dpr = Math.min(2, window.devicePixelRatio || 1), W = c.clientWidth, H = c.clientHeight;
-    if (!W || !H) return;
-    c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
-    if (!starList) { var sd = 11, r = function () { sd = (sd * 16807) % 2147483647; return sd / 2147483647; }; starList = []; for (var i = 0; i < 260; i++) { var k = r(); starList.push({ x: r(), y: r(), z: r(), r: r() * 0.9 + 0.3, c: k < 0.12 ? '240,214,170' : (k < 0.3 ? '205,196,240' : '235,235,245') }); } }
-    var n = Math.min(starList.length, Math.round(W * H / 9000));
-    for (var j = 0; j < n; j++) {
-      var s = starList[j], x = s.x * W, y = s.y * H, a = 0.12 + 0.38 * s.z, rr = s.r * (0.6 + s.z * 0.6);
-      if (rr > 0.9) { var g = ctx.createRadialGradient(x, y, 0, x, y, rr * 3.2); g.addColorStop(0, 'rgba(' + s.c + ',' + (a * 0.3).toFixed(3) + ')'); g.addColorStop(1, 'rgba(' + s.c + ',0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, rr * 3.2, 0, 6.283); ctx.fill(); }
-      ctx.fillStyle = 'rgba(' + s.c + ',' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, Math.max(0.45, rr * 0.7), 0, 6.283); ctx.fill();
-    }
-  }
-  window.addEventListener('resize', function () { clearTimeout(starT); starT = setTimeout(drawStars, 150); });
 
   /* ---------- what each Coach needs ---------- */
   function scoreChip(f) {
@@ -789,12 +771,12 @@
 
   /* ---------- Look, Help and you, from the top bar ---------- */
   var LOOKS = [
-    { k: 'night', name: 'Night sky', sub: 'Deep purple and quiet stars', b: '#07060D', c1: '#8CCDE8', c2: '#BFA2EC', c3: '#E8C891' },
+    { k: 'night', name: 'Evening', sub: 'Dark blue, with the bay behind', b: '#061722', c1: '#8CCDE8', c2: '#BFA2EC', c3: '#E8C891' },
     { k: 'dawn', name: 'Dawn', sub: 'Warm, like the sky before sunrise', b: '#170C0F', c1: '#F2A88E', c2: '#D8A9D6', c3: '#F0C98C' },
     { k: 'ocean', name: 'Ocean', sub: 'Deep teal, calm and cool', b: '#061518', c1: '#7FD8BF', c2: '#86D0EA', c3: '#9FB8F0' },
     { k: 'forest', name: 'Forest', sub: 'Dark green, soft and still', b: '#08120C', c1: '#9AD9A2', c2: '#E7C67E', c3: '#8FCBDD' },
     { k: 'paper', name: 'Paper', sub: 'Light and soft, for the daytime', b: '#EDE8DF', c1: '#7150B5', c2: '#2B7397', c3: '#D9A24A' },
-    { k: 'auto', name: 'Same as my laptop', sub: 'Night sky or Paper, as the laptop is set', b: 'linear-gradient(135deg,#07060D 50%,#EDE8DF 50%)', c1: '#BFA2EC', c2: '#7150B5', c3: '#E8C891' }
+    { k: 'auto', name: 'Same as my laptop', sub: 'Evening or Paper, as the laptop is set', b: 'linear-gradient(135deg,#061722 50%,#EDE8DF 50%)', c1: '#BFA2EC', c2: '#7150B5', c3: '#E8C891' }
   ];
   function drawLooks(box) {
     if (!box) return;

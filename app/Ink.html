@@ -3,7 +3,9 @@
    Shared by the student page and the Teacher Hub (which draws automatic hand-ins from saved drafts),
    so both make exactly the same PDF. Strokes are in page points, top-left origin:
    pen {c, w, p:[x,y,...]}, highlighter {k:'hl'}, shapes {k: line|dline|arrow|rect|oval, p:[x1,y1,x2,y2], d},
-   stamps {k:'stamp', id, p}, plot crosses {k:'cross', p:[x,y]}, typed text {k:'text', t, sz, p, bw, bh}. */
+   stamps {k:'stamp', id, p}, plot crosses {k:'cross', p:[x,y]}, typed text {k:'text', t, sz, p, bw, bh}.
+   Writing kit: a fountain pen stroke also has z, one number for each point: how thick it is there, 100 being w. A page that
+   does not know z draws it as an even line. {k:'poly', p:[x,y,...]} is a closed shape with straight sides (a triangle). */
 window.Ink = (function () {
   'use strict';
   var BLANK_W = 595.28, BLANK_H = 841.89;          // A4 in PDF points
@@ -27,6 +29,22 @@ window.Ink = (function () {
     api.line(p[2 * n - 2], p[2 * n - 1]);
   }
 
+  // How thick a pen stroke is at point k: in steps of 8 in 100, too small to see, so neighbours can share one line.
+  function penW(s, k) { return s.z ? s.w * Math.max(24, Math.round((s.z[k] == null ? 100 : s.z[k]) / 8) * 8) / 100 : s.w; }
+  // A stroke that changes thickness, as short curves of one thickness each. api: width (starts a new line), move, line, quad, end.
+  function traceRuns(s, api) {
+    var p = s.p, n = p.length / 2, cur = -1;
+    function at(k, x, y) { var w = penW(s, k); if (w === cur) return; if (cur >= 0) api.end(); cur = w; api.width(w); api.move(x, y); }
+    at(0, p[0], p[1]);
+    if (n === 1) { api.line(p[0] + 0.01, p[1]); api.end(); return; }
+    var mx = p[0], my = p[1];
+    for (var k = 1; k < n - 1; k++) {
+      var cx = p[2 * k], cy = p[2 * k + 1], nx = (cx + p[2 * k + 2]) / 2, ny = (cy + p[2 * k + 3]) / 2;
+      at(k, mx, my); api.quad(mx, my, cx, cy, nx, ny); mx = nx; my = ny;
+    }
+    at(n - 1, mx, my); api.line(p[2 * n - 2], p[2 * n - 1]); api.end();
+  }
+
   // The outline of a shape as polylines, in page points. Used for the screen, the eraser and the PDF alike.
   function shapeLines(s) {
     var p = s.p, x1 = p[0], y1 = p[1], x2 = p[2], y2 = p[3];
@@ -35,6 +53,7 @@ window.Ink = (function () {
       var a = Math.atan2(y2 - y1, x2 - x1), L = Math.max(10, 4 * s.w), sp = 0.45;
       return [[x1, y1, x2, y2], [x2 - L * Math.cos(a - sp), y2 - L * Math.sin(a - sp), x2, y2, x2 - L * Math.cos(a + sp), y2 - L * Math.sin(a + sp)]];
     }
+    if (s.k === 'poly') return [p.concat([p[0], p[1]])];
     if (s.k === 'rect') return [[x1, y1, x2, y1, x2, y2, x1, y2, x1, y1]];
     if (s.k === 'oval') {
       var cx = (x1 + x2) / 2, cy = (y1 + y2) / 2, rx = Math.abs(x2 - x1) / 2, ry = Math.abs(y2 - y1) / 2, out = [];
@@ -43,7 +62,7 @@ window.Ink = (function () {
     }
     return [];
   }
-  function isShape(s) { return SHAPES.indexOf(s.k) >= 0; }
+  function isShape(s) { return SHAPES.indexOf(s.k) >= 0 || s.k === 'poly'; }
   /* ---------------- Stamps, plot crosses and dashed lines ----------------
      Each stamp is drawn in its own frame: x runs from 0 (where the drag started) to 1 (where it ended),
      y across it, both in units of the drag length. Circuit symbols follow the syllabus: the long thin plate
@@ -84,7 +103,7 @@ window.Ink = (function () {
       return out;
     });
   }
-  function isGeom(s) { return SHAPES.indexOf(s.k) >= 0 || s.k === 'stamp' || s.k === 'cross'; }
+  function isGeom(s) { return isShape(s) || s.k === 'stamp' || s.k === 'cross'; }
   function geomLines(s) {
     if (s.k === 'stamp') return stampLines(s);
     if (s.k === 'cross') { var x = s.p[0], y = s.p[1], h = 3.5; return [[x - h, y - h, x + h, y + h], [x - h, y + h, x + h, y - h]]; }
@@ -122,6 +141,15 @@ window.Ink = (function () {
         ctx.beginPath(); ctx.moveTo(ln[0], ln[1]);
         for (var k = 2; k < ln.length; k += 2) ctx.lineTo(ln[k], ln[k + 1]);
         if (ln.solid) { ctx.closePath(); ctx.fill(); } else { ctx.lineWidth = s.w * (ln.wk || 1); ctx.stroke(); }
+      });
+      ctx.restore();
+      return;
+    }
+    if (s.z) {
+      traceRuns(s, {
+        width: function (w) { ctx.lineWidth = w; ctx.beginPath(); }, end: function () { ctx.stroke(); },
+        move: function (x, y) { ctx.moveTo(x, y); }, line: function (x, y) { ctx.lineTo(x, y); },
+        quad: function (x0, y0, cx, cy, x, y) { ctx.quadraticCurveTo(cx, cy, x, y); }
       });
       ctx.restore();
       return;
@@ -316,7 +344,8 @@ window.Ink = (function () {
             ops.push(L.popGraphicsState());
             return;
           }
-          tracePath(s.p, {
+          var pen = {
+            width: function (w) { ops.push(L.setLineWidth(w)); }, end: function () { ops.push(L.stroke()); },
             move: function (x, y) { var q = conv(x, y); ops.push(L.moveTo(q[0], q[1])); },
             line: function (x, y) { var q = conv(x, y); ops.push(L.lineTo(q[0], q[1])); },
             quad: function (x0, y0, cx, cy, x, y) {
@@ -326,8 +355,9 @@ window.Ink = (function () {
               var e = conv(x, y);
               ops.push(L.appendBezierCurve(a[0], a[1], b[0], b[1], e[0], e[1]));
             }
-          });
-          ops.push(L.stroke(), L.popGraphicsState());
+          };
+          if (s.z) traceRuns(s, pen); else { tracePath(s.p, pen); pen.end(); }
+          ops.push(L.popGraphicsState());
         });
         if (ops.length) page.pushOperators.apply(page, ops);
         list.forEach(function (s) {
@@ -461,7 +491,7 @@ window.Ink = (function () {
     paperLines: paperLines, drawPaper: drawPaper, notePdf: notePdf,
     BLANK_W: BLANK_W, BLANK_H: BLANK_H, HL_ALPHA: HL_ALPHA, SHAPES: SHAPES, TEXT_FONT: TEXT_FONT,
     STAMPS: STAMPS, STAMP_ORDER: STAMP_ORDER,
-    tracePath: tracePath, shapeLines: shapeLines, isShape: isShape, stampLines: stampLines, isGeom: isGeom, geomLines: geomLines,
+    penW: penW, traceRuns: traceRuns, tracePath: tracePath, shapeLines: shapeLines, isShape: isShape, stampLines: stampLines, isGeom: isGeom, geomLines: geomLines,
     stampIcon: stampIcon, textLines: textLines, textFont: textFont, drawStroke: drawStroke, hexRgb: hexRgb, textPng: textPng,
     viewports: viewports, buildPdf: buildPdf, label: label, draftPages: draftPages,
     nameBoxes: nameBoxes, nameBoxesOf: nameBoxesOf, withoutNames: withoutNames, coverNames: coverNames,
