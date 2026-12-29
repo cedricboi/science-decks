@@ -1,24 +1,24 @@
 {
- "build": "2026-12-29-empty-classes",
- "seq": 59,
- "ref": "4890f29a334b53c14f5a3961df4c195fe799a3f1",
+ "build": "2026-12-29-phone-page",
+ "seq": 60,
+ "ref": "326b7993bda597fc4111f97c930cdd524dd69bf5",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "My phone: the code opens a page on the lesson site, so it works on a phone with two Google accounts",
   "Teacher Hub: the subject of a class sticks, and a class with no names yet is kept",
   "Changing a class name and starting a new year now move the name list too, and Upload always shows in the Library",
   "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
   "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most",
   "Points has a new Arcade part, where prices and how many can be changed",
   "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
-  "Your phone pairs once with a code on the screen: slides, timer, Eyes on me, toilet list and stars",
-  "The new Student Hub and the seashore writing page show for the TEST class only until you turn it on in Settings"
+  "Your phone pairs once with a code on the screen: slides, timer, Eyes on me, toilet list and stars"
  ],
  "files": [
   {
    "name": "App",
    "type": "SERVER_JS",
    "path": "App.gs",
-   "sha256": "fbe7fcbf7e5f3439167ee5e28648188e9b2e66ece50e6e9b6de11259987f6d32"
+   "sha256": "0daeb282137d15f1e2575f305f226210e487e5ced5ef420867ae5c8217ff0306"
   },
   {
    "name": "Code",
@@ -54,7 +54,7 @@
    "name": "Hub",
    "type": "SERVER_JS",
    "path": "Hub.gs",
-   "sha256": "e30789fdd72e15cf84af40504f2fea68a94e6fb36ca83b5e35ca259ff7a8f971"
+   "sha256": "92a466f79bbe7ef85a4197cd7fa14a5e2d2d67912f63ca375f44fb17dea424ce"
   },
   {
    "name": "HubTeacher",
@@ -72,7 +72,7 @@
    "name": "Phone",
    "type": "HTML",
    "path": "Phone.html",
-   "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
+   "sha256": "fcebfaa942a32796d4b5001f70f592c35e0a0cbe0157d0d1159dd14c58de0067"
   },
   {
    "name": "Rewards",
@@ -112,6 +112,69 @@
   }
  ],
  "pages": [
+  {
+   "seq": 60,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "326b7993bda597fc4111f97c930cdd524dd69bf5",
+   "needsServer": 56,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "5e313536babaa042ef0ab50f7f82ae67d3772a0de250936a278a2ed022ab2ae8"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "ba9854c62db704d48eebdb63e150c12e0d1302e9df95eb81340deebb2def4b86"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "fcebfaa942a32796d4b5001f70f592c35e0a0cbe0157d0d1159dd14c58de0067"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
+    },
+    {
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
+    }
+   ]
+  },
   {
    "seq": 59,
    "build": "2026-12-28-seats-and-attendance",
@@ -220,69 +283,6 @@
      "name": "Student",
      "path": "Student.html",
      "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
-    },
-    {
-     "name": "Writing",
-     "path": "Writing.html",
-     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
-    }
-   ]
-  },
-  {
-   "seq": 55,
-   "build": "2026-12-28-seats-and-attendance",
-   "ref": "df4e245dcecd772df3f259c32d8e2c94a5b482b6",
-   "needsServer": 52,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "3f7f18ab71b241bac64f28bb1f66df302b3ea34bf40223229d71ba31dcc0c271"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "85c001e065971ec8535c4e6657c0af642453cc599c6b043513f4df79a0f848d8"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "66dd163c36c6c3812cca908d1032ff0996143d98a57340a727c4c2b56d0277da"
     },
     {
      "name": "Styles",
