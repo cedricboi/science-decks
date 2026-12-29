@@ -1844,7 +1844,7 @@ function apiGithubForget(pin) {
   return { ok: true };
 }
 /* The list of lessons, read from the lesson site and kept for 5 minutes. */
-function catalog_() {
+function catalogSite_() {
   var cache = CacheService.getScriptCache(), hit = cache.get('catalog');
   if (hit) { try { return JSON.parse(hit); } catch (err) { /* read again */ } }
   var site = lessonSite_(), cat = null;
@@ -1864,12 +1864,13 @@ function apiCatalog(pin) {
   return { catalog: catalog_(), site: lessonSite_(), github: { repo: g.repo || DEFAULT_REPO, connected: !!(g.repo && g.token) } };
 }
 /* After a lesson is put online the new list is used at once (GitHub takes about a minute to show it). */
-function apiCatalogSet(pin, cat) {
+function apiCatalogSet(pin, cat, up) {
   checkPin_(pin);
   if (!cat || !Array.isArray(cat.subjects)) throw new Error('Not a list of lessons.');
   cat.site = lessonSite_();
   cachePut_('catalog', JSON.stringify(cat), 600);
-  return { ok: true };
+  lbUp_(up);
+  return { ok: true, catalog: catalog_() };
 }
 /* learnwithmrcedric: every lesson on the site by subject and chapter. Lessons connected to Live Board carry this
    student's progress; older decks are plain links. */
@@ -4706,10 +4707,11 @@ function stRequest_(d) {
 function allocAll_() {
   var cache = CacheService.getScriptCache(), hit = cache.get('alloc');
   if (hit) { try { return JSON.parse(hit); } catch (err) { /* read again */ } }
-  var props = PropertiesService.getScriptProperties(), a = {};
+  var props = PropertiesService.getScriptProperties(), a = {}, out = lbOut_();   // slides taken out of the Library are open to nobody
   Object.keys(readRoster_()).forEach(function (c) {
     var k = normClass_(c), v = null;
     try { v = JSON.parse(props.getProperty('alloc_' + k) || 'null'); } catch (err) { v = null; }
+    if (v) v = v.filter(function (id) { return !out[id]; });
     if (v && v.length) a[k] = v;
   });
   cachePut_('alloc', JSON.stringify(a), 21600);

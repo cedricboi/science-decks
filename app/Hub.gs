@@ -1640,7 +1640,7 @@ function api_t_dashboard(token) {
     classes: Object.keys(byClass).sort(), looks: (function () { try { return looksAll_(); } catch (e) { return {}; } })(), nice: classNice_(), backup: (function () { try { bkEnsure_(); } catch (e) { /* made next time */ } return bkSay_(); })(),
     links: { student: (hubUrl_() || '').replace(/\?teacher$/, ''), own: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: ownUrl_(liveBoardUrl_() + '?view=teacher'), lessons: lessonSiteUrl_() },
     worksheets: list,
-    chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, coach: c.coach, topical: topicalAll_() }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
+    chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, coach: c.coach, topical: topicalAll_(), edit: c.edit }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
     attention: attention_(list.filter(function (w) { return !w.practice; }), now, follow.length, red, extraNeeds_(now, live)),
     claude: { connected: !!(PropertiesService.getScriptProperties().getProperty('CLAUDE_FIRE_URL') && PropertiesService.getScriptProperties().getProperty('CLAUDE_FIRE_TOKEN')) },
     updated: Utilities.formatDate(now, TZ, 'h:mm a')
@@ -6096,7 +6096,7 @@ function apiAdmClass(pin, cls, newCls) {
           var a = parseJson_(v); if (!a || normClass_(a.c) !== oc || !a.n) return;
           a.c = to; var id = acctId_(to, a.n); if ('acct_' + id !== k) P.deleteProperty(k); acctPut_(id, a); return;
         }
-        if (/^(GH_|T_|CLAUDE_|NUDGE_|F_|SS_ID|ONE_|WEBAPP|st_secret|tok_list|dv_list)/.test(k)) return;
+        if (/^(LB_ED|GH_|T_|CLAUDE_|NUDGE_|F_|SS_ID|ONE_|WEBAPP|st_secret|tok_list|dv_list)/.test(k)) return;
         var nk = clsSwap_(k, oc, nc, /([|_])/), nv = v;
         if (/^\s*[\[{"]/.test(v)) { var x = parseJson_(v); if (x) { var y = clsWalk_(x, oc, to, nc); if (JSON.stringify(y) !== JSON.stringify(x)) nv = JSON.stringify(y); } }
         if (nk !== k) P.deleteProperty(k);
@@ -6181,7 +6181,7 @@ function api_t_look(token, cls, look) {
    the Library. Starting another lesson after that moves the front page on by itself, so an old choice never stays. */
 function frontPin_(cls) {
   var f = parseJson_(PropertiesService.getScriptProperties().getProperty('front_' + normClass_(cls)));
-  if (!f) return null;
+  if (!f || (/^d:/.test(f.id) && lbOut_()[f.id.slice(2)])) return null;
   var lt = lastTaught_(cls); if (lt && lt.at >= f.at) return null;
   try { var co = cmpOpenFor_(cls); if (co.length && co[co.length - 1] !== f.co) return null; } catch (e) { /* no Coaches here */ }   // a Coach given since
   return f;
@@ -6245,6 +6245,7 @@ function apiAdmYear(pin, cls) {
   var look = lookFor_(old), r = apiAdmClass(pin, old, name);
   if (!pastMove_(name, true)) { apiAdmClass(pin, name, old); throw new Error('The names could not be put away, so the class is as it was. Try again in a minute.'); }
   emptyPut_(old, name);   // the class itself stays, empty, with the same look
+  lbUseKeep_(name, old);
   withLock_(function () { var P = PropertiesService.getScriptProperties(), L = parseJson_(P.getProperty('LOOKS')) || {}; L[normClass_(old)] = look; P.setProperty('LOOKS', JSON.stringify(L)); }, 10000);
   return { ok: true, cls: old, was: name, left: r.left, roster: pastDone_(old, name) };
 }

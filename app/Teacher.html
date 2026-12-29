@@ -2795,7 +2795,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return ghCommit(files, edit, (up.at ? 'Update ' : 'Add ') + form.file + ' (' + form.title + ') from Live Board').then(function (cat) {
         s3.className = 'done'; s3.textContent = 'On GitHub, with the list of lessons updated';
         LS.cat = cat; LS.cat.site = LS.site;
-        return call('apiCatalogSet', pin, cat).catch(function () { /* the list catches up within 5 minutes */ });
+        var here = catItems(cat).filter(function (x) { return x.it.file === item.file; })[0];
+        return call('apiCatalogSet', pin, cat, { id: item.topicId || '', sub: here ? here.s.id : form.sub, ch: form.ch }).then(function (r) { if (r && r.catalog) LS.cat = r.catalog; }).catch(function () { /* the list catches up within 5 minutes */ });
       });
     }).then(function () {
       up.busy = false; up.done = true; $('up-close').disabled = false; $('up-close').classList.add('hidden');
@@ -2836,7 +2837,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cat.subjects.push(s);
     } else {
       s = cat.subjects.filter(function (x) { return x.id === form.sub; })[0];
-      if (!s) { s = { id: form.sub, name: form.sub, color: PALETTE[0], groups: [] }; cat.subjects.push(s); }
+      if (!s) { var kn = ((LS.cat && LS.cat.subjects) || []).filter(function (x) { return x.id === form.sub; })[0]; s = { id: form.sub, name: kn ? kn.name : form.sub, color: PALETTE[0], groups: [] }; cat.subjects.push(s); }
     }
     var g = (s.groups || (s.groups = [])).filter(function (x) { return x.name.toLowerCase() === form.ch.toLowerCase(); })[0];
     if (!g) {

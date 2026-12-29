@@ -17,7 +17,7 @@
 //   /exec?phone           the teacher's phone during a lesson (release 34; paired with a code from the Hub)
 //   ?classic              any page as it was in release 33 (the fallback while the new pages settle in)
 
-var APP_BUILD = '2026-12-29-phone-page';
+var APP_BUILD = '2026-12-29-edit-library';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -1101,7 +1101,7 @@ function showLinks() {
 // that changed server code, which of Code.gs, Hub.gs, App.gs and appsscript.json changed. Those are the only files
 // ever pasted by hand (Google lets a script change its own code only through a Cloud project). Setup check and the
 // Home card say which files to paste, with the code page's link; nothing else is ever pasted.
-var APP_SEQ = 56;   // the release number of this server code (newer releases have bigger numbers)
+var APP_SEQ = 57;   // the release number of this server code (newer releases have bigger numbers)
 /* The server files changed by releases newer than this one, and what those releases bring. */
 function updServerNeeded_(rel) {
   var files = {}, notes = [], latest = 0;
@@ -1299,7 +1299,7 @@ function chaptersAll_() {
         .map(function (it) { return { id: String(it.topicId), title: String(it.title || ''), num: String(it.num || ''), file: String(it.file || '') }; });
       if (!decks.length) return;
       var m = /\bchapter\s+(\d+[a-z]?)\b/i.exec(String(g.name || ''));
-      out.push({ key: chapterKey_(s.id, g.name), subject: String(s.id || ''), subjectName: String(s.name || ''), color: String(s.color || ''),
+      out.push({ key: g.key || chapterKey_(s.id, g.name), subject: String(s.id || ''), subjectName: String(s.name || ''), color: String(s.color || ''),
         name: String(g.name || ''), num: m ? m[1] : '', decks: decks });
     });
   });
@@ -1308,6 +1308,7 @@ function chaptersAll_() {
     cmpChapters_().forEach(function (c) { var x = out.filter(function (o) { return o.key === c.key; })[0]; if (x) x.coaches = c.coaches; else out.push(c); });
   } catch (err) { /* the list of Coaches did not load */ }
   try { ownPlace_(out); } catch (err) { /* the lesson site's chapters only */ }
+  try { out = lbDress_(out); } catch (err) { /* as the lesson site has them */ }
   CH_MEMO_.all = out;
   return out;
 }
@@ -1330,13 +1331,13 @@ function chapterOfTitle_(title) {
 /* Worksheets set by themselves from a lesson: worksheet id -> its lesson's chapter key (from WSD|deck|part|CLASS). */
 function chapterBySet_() {
   if (CH_MEMO_.bySet) return CH_MEMO_.bySet;
-  var out = {}, props = allProps_();
+  var out = {}, props = allProps_(), gone = lbOut_();
   Object.keys(props).forEach(function (k) {
     if (k.indexOf('WSD|') !== 0) return;
     var v = parseJson_(props[k]), deck = k.split('|')[1];
     if (!v || !v.id || !deck) return;
     var ch = chapterOfDeck_(deck);
-    if (ch) out[v.id] = ch.key;
+    if (ch) out[v.id] = ch.key; else if (gone[deck] && chapterByKey_(gone[deck])) out[v.id] = gone[deck];   // its slides were taken out: the homework stays in the chapter
   });
   CH_MEMO_.bySet = out;
   return out;
@@ -1399,7 +1400,7 @@ function api_t_chapters(token) {
       counts[k] = (counts[k] || 0) + 1;
     });
   } catch (err) { counts = {}; }
-  return { chapters: chaptersAll_().map(function (c) { return { key: c.key, subject: c.subject, subjectName: c.subjectName, color: c.color, name: c.name, num: c.num, lessons: c.decks.length, worksheets: counts[c.key] || 0, coaches: c.coaches ? c.coaches.map(function (x) { return { id: x.id, title: x.title, kind: x.kind }; }) : undefined, own: c.own ? 1 : undefined }; }), coach: (function () { try { return cmpDash_(); } catch (e) { return { open: {}, n: {} }; } })(), given: given };
+  return { chapters: chaptersAll_().map(function (c) { return { key: c.key, subject: c.subject, subjectName: c.subjectName, color: c.color, name: c.name, num: c.num, lessons: c.decks.length, worksheets: counts[c.key] || 0, coaches: c.coaches ? c.coaches.map(function (x) { return { id: x.id, title: x.title, kind: x.kind }; }) : undefined, own: c.own ? 1 : undefined }; }), coach: (function () { try { return cmpDash_(); } catch (e) { return { open: {}, n: {} }; } })(), given: given, edit: lbPage_() };
 }
 /* Give a chapter to a class (all its slides open for revision now; its homework comes as each part is taught), or
    take it back (its slides close; homework already set stays). */
@@ -2268,15 +2269,15 @@ function t_flag(token, name, value) {
    with the worksheets and notes already in it. */
 var CH_OWN_MAX = 80;
 function ownChapters_() { var v = parseJson_(PropertiesService.getScriptProperties().getProperty('CH_OWN')); return Array.isArray(v) ? v : []; }
-function ownKey_(x) { return x.s + ':' + String(x.n).toLowerCase(); }
-function ownSave_(L) { var p = PropertiesService.getScriptProperties(); if (L.length) p.setProperty('CH_OWN', JSON.stringify(L)); else p.deleteProperty('CH_OWN'); CH_MEMO_ = {}; }
+function ownKey_(x) { return x.k || x.s + ':' + String(x.n).toLowerCase(); }
+function ownSave_(L) { var p = PropertiesService.getScriptProperties(); if (L.length) p.setProperty('CH_OWN', JSON.stringify(L)); else p.deleteProperty('CH_OWN'); CH_MEMO_ = CH_MEMO_.lbe ? { lbe: CH_MEMO_.lbe } : {}; }
 /* Puts them in their places among the lesson site's chapters: after the last smaller number of the same subject. */
 function ownPlace_(out) {
   ownChapters_().forEach(function (x) {
     var k = ownKey_(x), at = -1, first = -1, like = null;
     if (out.some(function (c) { return c.key === k; })) return;
     out.forEach(function (c, i) { if (c.subject !== x.s) return; like = c; if (first < 0) first = i; if (c.num && parseFloat(c.num) <= parseFloat(x.n)) at = i; });
-    out.splice(at >= 0 ? at + 1 : first >= 0 ? first : out.length, 0, { key: k, subject: x.s, subjectName: like ? like.subjectName : x.sn, color: like ? like.color : '', name: 'Chapter ' + x.n + (x.t ? ' — ' + x.t : ''), num: String(x.n), decks: [], own: true });
+    out.splice(at >= 0 ? at + 1 : first >= 0 ? first : out.length, 0, { key: k, subject: x.s, subjectName: like ? like.subjectName : x.sn, color: like ? like.color : '', name: lbName(x.n, x.t), num: String(x.n), decks: [], own: true });
   });
   return out;
 }
@@ -2292,15 +2293,16 @@ function api_t_chapterAdd(token, sub, subName, num, title) {
     var hit = chaptersAll_().filter(function (c) { return String(c.subjectName).toLowerCase() === sn.toLowerCase(); })[0];
     s = hit ? hit.subject : sn.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'subject';   // the id the lesson upload would give it
   }
-  var has = chapterByKey_(s + ':' + n);
+  var has = chaptersAll_().filter(function (c) { return c.subject === s && String(c.num) === n; })[0], k = s + ':' + n;
+  while (!has && chapterByKey_(k)) k += '~2';   // that key went to another subject with its chapter
   if (!has) withLock_(function () {
     var L = ownChapters_();
     if (L.length >= CH_OWN_MAX) throw new Error('That is ' + CH_OWN_MAX + ' chapters without slides. Remove one first.');
-    L.push({ s: s, sn: sn || s, n: n, t: t });
+    L.push(k === s + ':' + n ? { s: s, sn: sn || s, n: n, t: t } : { s: s, sn: sn || s, n: n, t: t, k: k });
     ownSave_(L);
   }, 10000);
   var r = api_t_chapters(token);
-  r.key = s + ':' + n; r.had = !!has;
+  r.key = has ? has.key : k; r.had = !!has;
   return r;
 }
 /* A new name for a chapter made here. Its number is its place, so that stays. */
@@ -2322,5 +2324,272 @@ function api_t_chapterRemove(token, key) {
   var used = (topicalAll_()[key] || []).length || rsAll_(true).some(function (r) { return r.ch === key; }) || getAssignments_().some(function (a) { return chapterOfWs_(a) === key; });
   if (used) throw new Error('This chapter still has things in it. Take them out first.');
   withLock_(function () { ownSave_(ownChapters_().filter(function (o) { return ownKey_(o) !== key; })); }, 10000);
+  if (lbE_().c[key]) lbDo_(function (E) { delete E.c[key]; });
   return api_t_chapters(token);
+}
+/* ---------- Release 57: the teacher edits the Library ----------
+   What was changed is kept here and laid over the lesson site's list each time it is read (lbMerge). The slides, the
+   list on the lesson site, students' answers, marks and homework are never touched, so everything can be put back.
+   LB_ED     how many pieces;  LB_ED0, LB_ED1 ...   the changes as JSON (a script property holds 9 KB) */
+/* The Library as the teacher has arranged it, over the lesson site's own list (lessons.json is never changed by it).
+   E = { s: { subject id: { n name, p picture, x removed } }, so: [subject ids in order],
+         c: { chapter key: { s subject, n number, t name } }   a chapter keeps its key for good, so homework, notes and
+                                                               the classes that have it follow it anywhere,
+         i: { lesson id: { c chapter, n number, t title, o place, x removed at, w the chapter it was removed from } },
+         u: { CLASS: subject id } }
+   The same words run on the server and in the Teacher Hub, so both always show one Library. */
+function lbKeyOf(s, name) {
+  var m = /\bchapter\s+(\d+[a-z]?)\b/i.exec(String(name || ''));
+  return String(s || '') + ':' + (m ? m[1].toLowerCase() : String(name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40));
+}
+function lbName(n, t) { return n ? 'Chapter ' + n + (t ? ' — ' + t : '') : String(t || ''); }
+function lbNum(v) { var f = parseFloat(String(v || '').replace(/^L/i, '')); return isNaN(f) ? null : f; }
+function lbCmp(a, b) { return String(a.num || '').localeCompare(String(b.num || ''), undefined, { numeric: true }); }
+function lbLive(it) { return (it.kind || 'deck') === 'deck' && !!it.topicId; }
+/* items in the teacher's own order; one with no place yet goes after the last smaller number */
+function lbSort(L, EI) {
+  var put = L.filter(function (x) { return EI[x.topicId] && EI[x.topicId].o; }).sort(function (a, b) { return EI[a.topicId].o - EI[b.topicId].o; }), rest = L.filter(function (x) { return put.indexOf(x) < 0; });
+  if (!put.length) return rest.some(function (x) { return EI[x.topicId]; }) && rest.every(function (x) { return lbNum(x.num) !== null; }) ? rest.sort(lbCmp) : rest;
+  rest.forEach(function (x) { var at = -1; put.forEach(function (y, i) { if (lbNum(x.num) === null || lbCmp(y, x) <= 0) at = i; }); put.splice(at + 1, 0, x); });
+  return put;
+}
+function lbMerge(cat, E) {
+  if (!cat || !Array.isArray(cat.subjects) || !E || !(E.s || E.c || E.i)) return cat;
+  var ES = E.s || {}, EC = E.c || {}, EI = E.i || {}, out = {}, S = [], by = {}, G = {}, shown = {};
+  Object.keys(cat).forEach(function (k) { out[k] = cat[k]; });
+  var sub = function (id, name, color) { var e = ES[id] || {}; if (!by[id]) S.push(by[id] = { id: id, name: e.n || name || id, color: color || '', pic: e.p || '', groups: [] }); return by[id]; };
+  Object.keys(EC).forEach(function (k) { var e = EC[k], x = lbKeyOf(e.s, lbName(e.n, e.t)); if (!shown[x]) shown[x] = k; });
+  var group = function (k, s, name) {
+    var e = EC[k]; if (e) { s = e.s; name = lbName(e.n, e.t); }
+    if (!G[k]) { G[k] = { key: k, name: name, items: [] }; sub(s).groups.push(G[k]); }
+    return G[k];
+  };
+  cat.subjects.forEach(function (s) { sub(s.id, s.name, s.color); });
+  (E.so || []).forEach(function (id) { if (ES[id]) sub(id); });
+  cat.subjects.forEach(function (s) {
+    (s.groups || []).forEach(function (g) {
+      var rk = lbKeyOf(s.id, g.name), here = shown[rk] || (EC[rk] ? rk + '~2' : rk);
+      (g.items || []).forEach(function (it) {
+        if (!lbLive(it)) { group(rk, s.id, g.name).items.push(it); return; }
+        var e = EI[it.topicId];
+        if (e && e.x) return;
+        var o = it;
+        if (e) { o = {}; Object.keys(it).forEach(function (k) { o[k] = it[k]; }); if (e.n !== undefined) o.num = e.n; if (e.t) o.title = e.t; }
+        group(e && e.c || here, s.id, g.name).items.push(o);
+      });
+    });
+  });
+  Object.keys(G).forEach(function (k) { G[k].items = lbSort(G[k].items, EI); });
+  S.forEach(function (s) { s.groups = lbChapters(s.groups, function (g) { return g.name; }); });
+  out.subjects = lbSubjects(S, E).filter(function (s) { return !(ES[s.id] && ES[s.id].x) || s.groups.some(function (g) { return g.items.some(lbLive); }); });
+  return out;
+}
+/* chapters by number, and those with no number (Study tools) after them */
+function lbChapters(L, name) {
+  var n = function (g) { var m = /\bchapter\s+(\d+)([a-z]?)\b/i.exec(String(name(g) || '')); return m ? Number(m[1]) + (m[2] ? (m[2].toLowerCase().charCodeAt(0) - 96) / 100 : 0) : 1e6; };
+  return L.map(function (g, i) { return [n(g), i, g]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+}
+/* subjects in the teacher's order, new ones after them */
+function lbSubjects(S, E) {
+  var so = (E && E.so) || [];
+  return S.map(function (s, i) { var at = so.indexOf(s.id); return [at < 0 ? 1e6 : at, i, s]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }).map(function (x) { return x[2]; });
+}
+/* the lessons taken out: [{ id, num, title, file, at }], newest first */
+function lbGone(cat, E) {
+  var L = [], EI = (E && E.i) || {};
+  ((cat && cat.subjects) || []).forEach(function (s) { (s.groups || []).forEach(function (g) { (g.items || []).forEach(function (it) {
+    var e = lbLive(it) && EI[it.topicId]; if (e && e.x) L.push({ id: it.topicId, num: e.n !== undefined ? e.n : it.num || '', title: e.t || it.title || '', file: it.file, at: e.x });
+  }); }); });
+  return L.sort(function (a, b) { return b.at - a.at; });
+}
+
+function lbE_() {
+  if (CH_MEMO_.lbe) return CH_MEMO_.lbe;
+  var v = null;
+  try { v = parseJson_(getBig_('lb_edit')); } catch (e) { v = null; }
+  if (!v) {
+    var P = PropertiesService.getScriptProperties().getProperties(), n = Number(P.LB_ED) || 0, s = '';
+    for (var i = 0; i < n; i++) s += P['LB_ED' + i] || '';
+    v = parseJson_(s) || {};
+    try { putBig_('lb_edit', JSON.stringify(v), 21600); } catch (e) { /* read again next time */ }
+  }
+  ['s', 'c', 'i'].forEach(function (k) { v[k] = v[k] || {}; }); v.so = v.so || [];
+  return (CH_MEMO_.lbe = v);
+}
+function lbPut_(E) {
+  var s = JSON.stringify(E).replace(/[\u007f-\uffff]/g, function (c) { return '\\u' + ('0000' + c.charCodeAt(0).toString(16)).slice(-4); }), P = PropertiesService.getScriptProperties(), n = Math.ceil(s.length / 8000), o = { LB_ED: String(n) };
+  if (n > 40) throw new Error('That is more changes than the Library can keep.');
+  for (var i = 0; i < n; i++) o['LB_ED' + i] = s.slice(i * 8000, (i + 1) * 8000);
+  P.setProperties(o, false);
+  var c = CacheService.getScriptCache();
+  try { c.removeAll(['lb_edit', 'alloc', 'lb_teachnext', 'pj_list']); } catch (e) { /* they run out by themselves */ }
+  try { putBig_('lb_edit', JSON.stringify(E), 21600); } catch (e) { /* read again next time */ }
+  CH_MEMO_ = {};
+  try { Object.keys(readRoster_()).forEach(function (k) { verBump_('cls_' + normClass_(k)); }); } catch (e) { /* a minute late */ }
+}
+/* One change at a time, on the newest copy. */
+function lbDo_(fn) {
+  return withLock_(function () { try { CacheService.getScriptCache().remove('lb_edit'); } catch (e) { /* read from the properties */ } CH_MEMO_ = {}; var E = lbE_(), r = fn(E); lbPut_(E); return r; }, 15000);
+}
+function lbIs_(E) { return !!(E.so.length || Object.keys(E.s).length || Object.keys(E.c).length || Object.keys(E.i).length); }
+function catalog_() { var c = catalogSite_(); if (!c) return c; var E = lbE_(); return lbIs_(E) ? lbMerge(c, E) : c; }
+/* Lessons taken out: { lesson id: the chapter it was in }. */
+function lbOut_() { var o = {}, I = lbE_().i; Object.keys(I).forEach(function (k) { if (I[k].x) o[k] = (I[k].w && I[k].w.k) || '-'; }); return o; }
+/* The chapters that do not come from the lesson site's list (Coaches, and those made here) take the changes too. */
+function lbDress_(out) {
+  var E = lbE_(); if (!lbIs_(E)) return out;
+  var cat = null, names = {}; try { cat = catalog_(); } catch (e) { cat = null; }
+  ((cat && cat.subjects) || []).forEach(function (s) { names[s.id] = s; });
+  out.forEach(function (c) {
+    var e = E.c[c.key]; if (e) { c.subject = e.s; c.name = lbName(e.n, e.t); c.num = String(e.n || ''); c.subjectName = names[e.s] ? names[e.s].name : c.subjectName; c.color = names[e.s] ? names[e.s].color : c.color; }
+    var s = E.s[c.subject]; if (s && s.n) c.subjectName = s.n;
+  });
+  var S = []; ((cat && cat.subjects) || []).concat(out.map(function (c) { return { id: c.subject }; })).forEach(function (s) { if (!S.some(function (x) { return x.id === s.id; })) S.push({ id: s.id }); });
+  var L = []; lbSubjects(S, E).forEach(function (s) { L = L.concat(lbChapters(out.filter(function (c) { return c.subject === s.id; }), function (c) { return c.name; })); });
+  return L;
+}
+function lbTxt_(s, n) { return String(s === undefined || s === null ? '' : s).replace(/[<>\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+function lbSay_(token, r) { var o = api_t_chapters(token), k; for (k in (r || {})) o[k] = r[k]; return o; }
+/* a chapter's place, written down before something moves into or out of it, so it stays whatever the lesson site says */
+function lbHold_(E, c) { if (!E.c[c.key]) E.c[c.key] = { s: c.subject, n: c.num, t: c.num ? String(c.name).replace(/^\s*chapter\s+\S+\s*[—–:\-·]?\s*/i, '') : c.name }; lbSub_(E, c.subject, c.subjectName); }
+function lbSub_(E, id, name) {
+  var cat = catalogSite_(), site = ((cat && cat.subjects) || []).some(function (s) { return s.id === id; });
+  if (!site && !E.s[id]) { E.s[id] = { n: name || id }; lbSeat_(E, id); }
+}
+/* every subject has a place before one is added or moved */
+function lbSeat_(E, id) { lbSubNow_().forEach(function (s) { if (E.so.indexOf(s.id) < 0) E.so.push(s.id); }); if (id && E.so.indexOf(id) < 0) E.so.push(id); }
+/* the subjects there are now, in order: the lesson site's, those made here, and those that only have Coaches or new chapters */
+function lbSubNow_() {
+  var L = [], cat = catalog_(), add = function (id, n) { if (id && !L.some(function (x) { return x.id === id; })) L.push({ id: id, name: n || id }); };
+  ((cat && cat.subjects) || []).forEach(function (s) { add(s.id, s.name); });
+  chaptersAll_().forEach(function (c) { add(c.subject, c.subjectName); });
+  return lbSubjects(L, lbE_());
+}
+/* a chapter whose last slides leave stays, as one made here, with its worksheets and notes */
+function lbKeep_(c) {
+  if (c.own || c.coaches) return;
+  var L = ownChapters_(); if (L.some(function (x) { return ownKey_(x) === c.key; })) return;
+  L.push({ s: c.subject, sn: c.subjectName, n: c.num, t: c.num ? String(c.name).replace(/^\s*chapter\s+\S+\s*[—–:\-·]?\s*/i, '') : c.name, k: c.key }); ownSave_(L);
+}
+function lbDeck_(id) { var c = chapterOfDeck_(id); if (!c) throw new Error('Those slides are not in the Library any more.'); return { c: c, d: c.decks.filter(function (d) { return d.id === id; })[0] }; }
+function lbTaken_(s, n, k) { return chaptersAll_().filter(function (c) { return c.key !== k && c.subject === s && n && String(c.num) === n; })[0]; }
+function lbUsed_(k) { return (topicalAll_()[k] || []).length > 0 || rsAll_(true).some(function (r) { return r.ch === k; }) || getAssignments_().some(function (a) { return chapterOfWs_(a) === k; }); }
+/* Takes lessons out. Students stop seeing them at once. The slides, answers and marks stay where they are. */
+function lbTake_(E, ids) {
+  var R = {}; try { R = runningFor_(Object.keys(readRoster_())); } catch (e) { R = {}; }
+  ids.forEach(function (id) {
+    var x = lbDeck_(id), on = Object.keys(R).filter(function (c) { return R[c] && R[c].id === id; });
+    if (on.length) throw new Error(on.join(', ') + ' is in this lesson now. End the lesson first.');
+    var e = E.i[id] = E.i[id] || {}; e.x = Date.now(); e.w = { k: x.c.key, s: x.c.subject, sn: x.c.subjectName, n: x.c.num, t: x.c.num ? String(x.c.name).replace(/^\s*chapter\s+\S+\s*[—–:\-·]?\s*/i, '') : x.c.name };
+  });
+}
+var LB_DO = {
+  /* a lesson's number, title and chapter */
+  les: function (E, a) {
+    var x = lbDeck_(String(a.id)), t = lbTxt_(a.t, 120), n = lbTxt_(a.n, 12), to = a.c ? chapterByKey_(String(a.c)) : x.c, e;
+    if (!t) throw new Error('Type a title.'); if (!to) throw new Error('Choose a chapter.');
+    e = E.i[a.id] = E.i[a.id] || {}; if (n !== x.d.num) e.n = n; if (t !== x.d.title) e.t = t;
+    if (to.key !== x.c.key) { lbHold_(E, to); e.c = to.key; delete e.o; if (x.c.decks.length === 1) lbKeep_(x.c); }
+  },
+  take: function (E, a) { var x = lbDeck_(String(a.id)); lbTake_(E, [String(a.id)]); if (x.c.decks.length === 1) lbKeep_(x.c); },
+  back: function (E, a) {
+    var e = E.i[String(a.id)]; if (!e || !e.x) return; var w = e.w || {}; delete e.x; delete e.w; delete e.o;
+    if (E.s[w.s]) delete E.s[w.s].x;
+    if (w.k && chapterByKey_(w.k)) { lbHold_(E, chapterByKey_(w.k)); e.c = w.k; }
+    else if (w.k) { E.c[w.k] = { s: w.s, n: w.n, t: w.t }; lbSub_(E, w.s, w.sn); e.c = w.k; }
+    return { ch: w.k };
+  },
+  order: function (E, a) { var c = chapterByKey_(String(a.c)); if (!c) return; (a.ids || []).forEach(function (id, i) { if (c.decks.some(function (d) { return d.id === id; })) (E.i[id] = E.i[id] || {}).o = i + 1; }); },
+  /* a chapter's name, number and subject */
+  ch: function (E, a) {
+    var c = chapterByKey_(String(a.k)), t = lbTxt_(a.t, 80), n = String(a.n || '').trim().toLowerCase().replace(/^0+/, ''), s = String(a.s || (c && c.subject));
+    if (!c) throw new Error('That chapter is not in the Library any more.');
+    if (n ? !/^\d{1,2}[a-z]?$/.test(n) : c.num) throw new Error('Type the chapter\'s number, such as 10.'); if (!n && !t) throw new Error('Type a name.');
+    var had = lbTaken_(s, n, c.key); if (had) throw new Error('There is a Chapter ' + n + ' in ' + had.subjectName + ' already. Choose another number.');
+    lbMove_(E, c, s, n, t);
+  },
+  /* a chapter goes only when nothing but slides is in it, and its slides go to Removed */
+  chX: function (E, a) {
+    var c = chapterByKey_(String(a.k)); if (!c) return;
+    if (c.coaches) throw new Error('This chapter has Coaches in it, so it stays.');
+    if (lbUsed_(c.key)) throw new Error('This chapter has worksheets or notes in it. Move or remove those first.');
+    lbTake_(E, c.decks.map(function (d) { return d.id; }));
+    ownSave_(ownChapters_().filter(function (o) { return ownKey_(o) !== c.key; })); delete E.c[c.key];
+  },
+  /* a subject: a new one, or a new name or picture */
+  sub: function (E, a) {
+    var n = lbTxt_(a.n, 60), id = String(a.id || ''), L = lbSubNow_(), cat = catalogSite_(); if (!n) throw new Error('Type the name of the subject.');
+    if (L.some(function (x) { return x.id !== id && x.name.toLowerCase() === n.toLowerCase(); })) throw new Error('There is a subject called ' + n + ' already.');
+    if (!id) {
+      var was = ((cat && cat.subjects) || []).concat(Object.keys(E.s).map(function (k) { return { id: k, name: E.s[k].n || '' }; })).filter(function (x) { return E.s[x.id] && E.s[x.id].x && String(E.s[x.id].n || x.name).toLowerCase() === n.toLowerCase(); })[0], b = n.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 24) || 'subject', i = 1;
+      id = was ? was.id : b; if (!was) while (E.s[id] || L.some(function (x) { return x.id === id; }) || ((cat && cat.subjects) || []).some(function (x) { return x.id === id; })) id = b + (++i);
+    }
+    var e = E.s[id] = E.s[id] || {}; lbSeat_(E, id); e.n = n; delete e.x; if (a.p !== undefined) { if (/^[a-z0-9_]{1,20}$/.test(a.p)) e.p = a.p; else delete e.p; }
+    return { sub: id };
+  },
+  subO: function (E, a) { var L = lbSubNow_().map(function (s) { return s.id; }), w = (a.ids || []).map(String).filter(function (x) { return L.indexOf(x) >= 0; }); E.so = w.concat(L.filter(function (x) { return w.indexOf(x) < 0; })); },
+  /* a subject goes once its chapters have another one ('to'), or their slides are out ('' : only when there is nothing else in them) */
+  subX: function (E, a) {
+    var id = String(a.id), L = chaptersAll_().filter(function (c) { return c.subject === id; }), to = String(a.to || ''), S = lbSubNow_();
+    if (S.length < 2) throw new Error('Keep at least one subject.');
+    if (L.some(function (c) { return c.coaches; })) throw new Error('The Coaches are in this subject, so it stays. You can rename it.');
+    if (to && (to === id || !S.some(function (s) { return s.id === to; }))) throw new Error('Choose another subject for its chapters.');
+    if (!to) { if (L.some(function (c) { return lbUsed_(c.key); })) throw new Error('There are worksheets or notes in it. Choose a subject to move its chapters to.'); L.forEach(function (c) { LB_DO.chX(E, { k: c.key }); }); }
+    else L.forEach(function (c) { lbMove_(E, c, to, c.num, c.num ? String(c.name).replace(/^\s*chapter\s+\S+\s*[—–:\-·]?\s*/i, '') : c.name); });
+    var nm = S.filter(function (s) { return s.id === id; })[0]; lbSeat_(E, id); (E.s[id] = E.s[id] || { n: nm ? nm.name : id }).x = Date.now();
+    var U = lbUse_(); Object.keys(U).forEach(function (k) { if (U[k] === id) { if (to) U[k] = to; else delete U[k]; } }); lbUsePut_(U);
+  }
+};
+/* The subject each class opens on, on every device: { CLASS: subject id }. It takes a class's new name with it (apiAdmClass). */
+function lbUse_() { return parseJson_(PropertiesService.getScriptProperties().getProperty('LB_USE')) || {}; }
+function lbUsePut_(U) { PropertiesService.getScriptProperties().setProperty('LB_USE', JSON.stringify(U)); }
+function lbUseKeep_(was, now) { var U = lbUse_(), a = normClass_(was), b = normClass_(now); if (U[a] && !U[b]) { U[b] = U[a]; lbUsePut_(U); } }
+/* What the Teacher Hub's page needs to lay the same changes over the same list. */
+function lbPage_() { var E = lbE_(); return { s: E.s, so: E.so, c: E.c, i: E.i, u: lbUse_() }; }
+function lbMove_(E, c, s, n, t) {
+  if (s !== c.subject || n !== String(c.num)) c.decks.forEach(function (d) { (E.i[d.id] = E.i[d.id] || {}).c = c.key; });
+  E.c[c.key] = { s: s, n: n, t: t }; var S = lbSubNow_().filter(function (x) { return x.id === s; })[0]; if (!S && !E.s[s]) throw new Error('Choose a subject.'); lbSub_(E, s, S && S.name);
+}
+function api_t_lib(token, op, a) {
+  teacher_(token);
+  if (op === 'use') return withLock_(function () { var U = lbUse_(); U[normClass_(a.cls)] = String(a.id); lbUsePut_(U); return { ok: true, edit: lbPage_() }; }, 10000);
+  if (!Object.prototype.hasOwnProperty.call(LB_DO, op)) throw new Error('Not something the Library can do.');
+  var r = lbDo_(function (E) { return LB_DO[op](E, a || {}); });
+  return op === 'order' ? { ok: true, edit: lbPage_() } : lbSay_(token, r);
+}
+/* A lesson has just been uploaded: what was typed there wins, and it stands in the chapter that was chosen. */
+function lbUp_(up) {
+  if (!up || !up.id || !lbIs_(lbE_())) return;
+  lbDo_(function (E) {
+    var e = E.i[up.id] = E.i[up.id] || {}, o = e.o; ['n', 't', 'x', 'w', 'c', 'o'].forEach(function (k) { delete e[k]; }); CH_MEMO_ = { lbe: E };
+    var c = chaptersAll_().filter(function (x) { return x.subject === up.sub && String(x.name).toLowerCase() === String(up.ch).toLowerCase(); })[0], at = chapterOfDeck_(up.id);
+    if (c && at && c.key !== at.key) { lbHold_(E, c); e.c = c.key; } if (o && at && c && at.key === c.key) e.o = o;
+    if (!Object.keys(e).length) delete E.i[up.id];
+  });
+}
+/* A note, lab or link: its name and chapter, and bringing one back. */
+function api_t_resEdit(token, id, title, ch) {
+  teacher_(token);
+  var t = lbTxt_(title, 120); if (!t) throw new Error('Give it a name.'); if (!chapterByKey_(String(ch || ''))) throw new Error('Choose a chapter.');
+  return atLock_(function () {
+    var x = rsAll_(true).filter(function (r) { return r.id === String(id); })[0]; if (!x) throw new Error('That one is not in the Library any more.');
+    rsTab_(RS_TAB, RS_COLS, true).getRange(x.row, 2, 1, 2).setValues([[String(ch), t]]); SpreadsheetApp.flush(); rsForget_(); x.given.forEach(function (c) { verBump_('cls_' + c); });
+    return { ok: true, item: rsPublic_(rsAll_(true).filter(function (r) { return r.id === x.id; })[0]) };
+  });
+}
+function rsGone_() {
+  var sh = rsTab_(RS_TAB, RS_COLS, false), out = [];
+  if (sh && sh.getLastRow() > 1) sh.getRange(2, 1, sh.getLastRow() - 1, RS_COLS.length).getValues().forEach(function (r, i) { if (r[0] && String(r[9] || '').trim()) out.push({ id: String(r[0]), ch: String(r[1]), title: String(r[2]), kind: String(r[3]), row: i + 2 }); });
+  return out.reverse();
+}
+function api_t_resGone(token) { teacher_(token); return { list: rsGone_().map(function (x) { return { id: x.id, title: x.title, kind: x.kind }; }) }; }
+function api_t_resBack(token, id, ch) {
+  teacher_(token);
+  return atLock_(function () {
+    var x = rsGone_().filter(function (r) { return r.id === String(id); })[0]; if (!x) return { ok: true };
+    var sh = rsTab_(RS_TAB, RS_COLS, true), to = chapterByKey_(x.ch) ? x.ch : String(ch || ''); if (!chapterByKey_(to)) throw new Error('Its chapter is gone. Make the chapter first.');
+    sh.getRange(x.row, 2).setValue(to); sh.getRange(x.row, 10).setValue(''); SpreadsheetApp.flush(); rsForget_();
+    var y = rsAll_(true).filter(function (r) { return r.id === x.id; })[0]; y.given.forEach(function (c) { verBump_('cls_' + c); });
+    return { ok: true, item: rsPublic_(y), ch: to };
+  });
 }
