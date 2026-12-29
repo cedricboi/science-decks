@@ -13908,7 +13908,7 @@ function TBayUI(host) {
             var head = "<div class=\"nmh\"><label class=\"cname\"><span>Class name<\/span><input id=\"nm-c\" data-nm=\"cls\" value=\"".concat(esc(C), "\" maxlength=\"20\" autocomplete=\"off\" spellcheck=\"false\" style=\"width:").concat(max(3, C.length + 1), "ch\">").concat(ic('pen'), "<\/label><div class=\"looks\" role=\"group\" aria-label=\"Look\">").concat(Object.keys(LOOKS).map(function (k) { return "<button data-do=\"look:".concat(k, "\" aria-pressed=\"").concat(D.look === k, "\">").concat(img(LOOKS[k].box + 's'), "<span>").concat(LOOKS[k].name, "<\/span><\/button>"); }).join(''), "<\/div><\/div>");
             var row = function (s) { return "<div class=\"nmr\" data-i=\"".concat(s.i, "\"><input data-nm=\"reg:").concat(s.i, "\" value=\"").concat(esc(s.reg), "\" inputmode=\"numeric\" maxlength=\"3\" aria-label=\"Number of ").concat(esc(s.name), "\" ").concat(D.hidden ? 'disabled' : '', "><input data-nm=\"name:").concat(s.i, "\" value=\"").concat(esc(s.name), "\" maxlength=\"80\" autocomplete=\"off\" spellcheck=\"false\" aria-label=\"Name\" ").concat(D.hidden ? 'disabled' : '', "><button class=\"dots\" data-do=\"nmmore:").concat(s.i, "\" aria-label=\"More for ").concat(esc(s.name), "\">").concat(ic('dots'), "<\/button><\/div>"); };
             var add = "<div class=\"nmr add\"><input id=\"nm-ar\" data-nm=\"areg\" inputmode=\"numeric\" maxlength=\"3\" placeholder=\"No.\" aria-label=\"New student's number\"><input id=\"nm-an\" data-nm=\"aname\" maxlength=\"80\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"Add a name\" aria-label=\"New student's name\"><button class=\"round\" data-do=\"nmadd\" aria-label=\"Add\">".concat(ic('plus'), "<\/button><\/div>");
-            return "<div class=\"scr nms\">".concat(top('Classes', plus + r)).concat(head).concat(!N ? wait() : "<div class=\"nmb\"><b>".concat(N.length, " ").concat(N.length === 1 ? 'student' : 'students', "<\/b><button class=\"go lite\" data-do=\"nmpaste\">").concat(ic('paste'), "Paste a list<\/button>").concat(N.length ? "<button class=\"go lite\" data-do=\"nmyear\">".concat(ic('next'), "New year<\/button>") : '', "<\/div><div class=\"nmg\">").concat(N.map(row).join('')).concat(add, "<\/div>"), "<\/div>");
+            return "<div class=\"scr nms\">".concat(top('Classes', plus + r)).concat(head).concat(!N ? wait() : "<div class=\"nmb\"><b>".concat(N.length, " ").concat(N.length === 1 ? 'student' : 'students', "<\/b><button class=\"go lite\" data-do=\"nmpaste\">").concat(ic('paste'), "Paste a list<\/button>").concat(N.length ? "<button class=\"go lite\" data-do=\"nmyear\">".concat(ic('next'), "New year<\/button>") : "<button class=\"go lite\" data-do=\"nmdrop\">".concat(ic('x'), "Remove class<\/button>"), "<\/div><div class=\"nmg\">").concat(N.map(row).join('')).concat(add, "<\/div>"), "<\/div>");
         },
         admin: function () {
             var T = [['go:names', 'a_reg', 'Classes'], ['page:adm', 'g_key', 'Passwords'], ['page:rw', 'g_cup', 'Points'], ['page:tr', 'n_i_sheet', 'All marks'], ['phone', 'g_phone', 'My phone'], ['preview', 'a_me', 'Student view'], ['page:set', 'g_gear', 'Settings'], ['go:help', 'g_ring', 'Help'], ['out', 'g_door', 'Sign out']];
@@ -13960,7 +13960,7 @@ function TBayUI(host) {
             only: function () { only = a; draw(); }, stu: function () { return host.student(+a); }, job: function () { var _a = __read(a.split(':'), 2), x = _a[0], y = _a[1]; var j = D.jobs[+x]; if (j)
                 j.run(+y, el); }, later: function () { var j = D.jobs[+a]; if (j)
                 j.later(); },
-            look: function () { return host.look(a); }, nmnew: function () { return host.newClass(); }, nmpaste: function () { return host.paste(); }, nmyear: function () { return host.newYear(); }, nmmore: function () { return host.nameMore(+a, el); }, nmadd: function () { return addName(); },
+            look: function () { return host.look(a); }, nmnew: function () { return host.newClass(); }, nmpaste: function () { return host.paste(); }, nmyear: function () { return host.newYear(); }, nmdrop: function () { return host.dropClass(); }, nmmore: function () { return host.nameMore(+a, el); }, nmadd: function () { return addName(); },
             page: function () { return host.page(a); },
             home: home,
             hwgo: function () { return go(['homework', a]); }, phone: function () { return host.phone(); }, preview: function () { return host.preview(); }, guide: function () { return host.guide(); }, out: function () { return host.signout(); }
@@ -14600,12 +14600,15 @@ function TBayUI(host) {
     var todo = function (c) { return ((H.dash && H.dash.worksheets) || []).filter(function (w) { if (!w43Mine(w, c) || w.practice) return false; var k = stageOf(w).k; return k === 'ready' || k === 'sample' || k === 'solution' || k === 'marked' || (k === 'answers' && !w.answersAfter); }).length; };
     var x = tnFor(cls), bx = tbBox(cls);
     return { cls: cls, ready: sxReady(), run: !!(x && x.running), classes: w43Order().map(function (c) { return { cls: c, todo: todo(c) }; }), box: bx, att: { off: AT.off(), here: here ? here.here + '/' + here.of : '' }, marks: hw.mark.filter(function (q) { return !q.busy; }).length, hw: { list: hw }, hidden: pvOn(), todo: jobs.length, jobs: jobs,
-      look: (H.dash.looks || {})[chNorm(cls)] || 'sci', nice: H.dash.nice || {}, nm: at[0] === 'names' ? tbNames(cls) : null,
+      look: tbLook(cls), nice: H.dash.nice || {}, nm: at[0] === 'names' ? tbNames(cls) : null,
       ws: at[0] === 'sheet' || at[0] === 'marks' ? tbWs(at[1]) : null,
       lib: at[0] === 'library' ? tbLibrary(cls) : null, stu: at[0] === 'students' ? tbStudents(cls) : null };
   }
   /* Classes: the class list, typed over in place. The PIN is asked once in a visit, as on the Passwords page. */
-  var NMS = { busy: 0, fresh: [] };
+  var NMS = { busy: 0, fresh: [], look: {}, made: Promise.resolve() };
+  // the look just picked stays, whatever an older answer from the server says
+  function tbLook(c) { return NMS.look[chNorm(c)] || (H.dash.looks || {})[chNorm(c)] || 'sci'; }
+  function tbGone(c) { NMS.fresh = NMS.fresh.filter(function (x) { return x !== c; }); H.dash.classes = H.dash.classes.filter(function (x) { return x !== c; }); }
   function tbRoster(cls) { return ((ADM.roster && ADM.roster.classes) || []).filter(function (c) { return chNorm(c.cls) === chNorm(cls); })[0] || (NMS.fresh.indexOf(cls) >= 0 && ADM.roster ? { cls: cls, students: [] } : null); }
   function tbNames(cls) { if (!ADM.roster) return null; var c = tbRoster(cls); return ((c && c.students) || []).map(function (s, i) { return { i: i, reg: s.reg || '', name: pvName(s.name) }; }); }
   function tbStu(i) { var c = tbRoster(nxCls()); return c && c.students[i]; }
@@ -14621,6 +14624,7 @@ function TBayUI(host) {
   function tbNew(v) {
     var c = v.replace(/\s+/g, ''); if (NMS.fresh.indexOf(c) < 0) NMS.fresh.push(c);
     H.dash.nice = H.dash.nice || {}; H.dash.nice[c] = v; if (H.dash.classes.indexOf(c) < 0) H.dash.classes.push(c);     // an empty class shows until the first name is saved
+    NMS.made = tcall('api_t_newClass', v).catch(function (e) { tbGone(c); setClass(teClasses()[0] || ''); tbUpd2(); toast(msg(e)); });   // kept on the server too, so it is there tomorrow
     setClass(c); tbUpd2();
   }
   /* the name as the class list has it, so a new row never makes a second spelling of the class */
@@ -14643,7 +14647,17 @@ function TBayUI(host) {
     chapter: function (k, on) { giveChapter(k, nxCls(), on, function () { tbUpd2(); }); },
     subject: function (b) { var c = nxCls(), subs = []; sxAllChapters(c).forEach(function (x) { if (subs.indexOf(x.sub) < 0) subs.push(x.sub); }); sxMenu(b, subs.map(function (s) { return { label: s.name, run: function () { (TBF.sub = TBF.sub || {})[c] = s.id; lsSet('lb_tbsub_' + chNorm(c), s.id); tbUpd2(); } }; })); },
     upload: function (k) { W43L.open = k || ''; lxUpload(k, nxCls()); }, student: function (i) { var n = (TBF.names || [])[i]; if (n) nxOpenRecord(nxCls(), n); },
-    look: function (k) { var c = nxCls(); H.dash.looks = H.dash.looks || {}; H.dash.looks[chNorm(c)] = k; tbUpd(); tcall('api_t_look', c, k).then(function (r) { H.dash.looks = r.looks; tbUpd(); }, tbBad); },
+    look: function (k) {
+      var c = nxCls(), n = chNorm(c); NMS.look[n] = k; tbUpd();
+      // one pick at a time, in the order they were pressed; one that could not be saved goes back and says so
+      NMS.lk = (NMS.lk || Promise.resolve()).then(function () { return tcall('api_t_look', c, k); }).then(function (r) { H.dash.looks = r.looks; tbUpd(); }, function (e) { if (NMS.look[n] === k) delete NMS.look[n]; tbUpd(); toast(msg(e)); });
+    },
+    dropClass: function () {
+      var c = nxCls(), n = tbSay(c);
+      tbAsk('Remove ' + n + '? It has no names in it.', 'Remove', function () {
+        NMS.made.then(function () { return tcall('api_t_dropClass', c); }).then(function () { tbGone(c); if (ADM.roster) ADM.roster.classes = ADM.roster.classes.filter(function (x) { return chNorm(x.cls) !== chNorm(c); }); setClass(teClasses()[0] || ''); toast(n + ' is gone'); tbUpd2(); loadDash(true); loadTeachNext(true); }).catch(function (e) { toast(msg(e)); tbUpd2(); });
+      });
+    },
     nameSet: function (i, k, v) {
       var s = tbStu(i), c = nxCls(); if (!s) return; var was = s.name, reg = s.reg;
       if (k === 'name') { s.name = v; tbNmDo('Change a name', 'This changes ' + was + ' to ' + v + ' on the class list. Their work and points go with them.', 'apiAdmRename', function () { return [tbSay(c), was, v]; }, 'Saved'); }
@@ -14658,17 +14672,19 @@ function TBayUI(host) {
     },
     rename: function (v) {
       var c = nxCls(), to = v.toUpperCase(), R = tbRoster(c);
-      if (R && !R.students.length) { NMS.fresh = NMS.fresh.filter(function (x) { return x !== c; }); H.dash.classes = H.dash.classes.filter(function (x) { return x !== c; }); tbNew(to); return; }
-      tbAsk('Change ' + tbSay(c) + ' to ' + to + '?', 'Change it', function () {
+      var go = function () {
         admDo('Change the class name', 'Marks, homework, points, seats and attendance go with it.', 'apiAdmClass', [c, to]).then(function (r) {
           lsSet('w43_order', JSON.stringify(w43Order().map(function (x) { return x === c ? r.cls.replace(/\s+/g, '') : x; }))); lsSet('wsh_cls', r.cls.replace(/\s+/g, '')); 
           // everything kept by class on this page is read again under the new name
           H.tn = null; H.tnBusy = null; H.wl = null; H.wlAt = 0; H.wlBusy = null; H.tracker = null; H.rw = null; H.lxAt = 0; NX.rwBusy = null; NX.room = {}; NX.roomAt = {}; NX.deb = {}; ADM.roster = r.roster || null; ADM.cls = r.cls;
+          var was = chNorm(c); if (NMS.look[was]) { NMS.look[chNorm(r.cls)] = NMS.look[was]; delete NMS.look[was]; }
+          var nn = r.cls.replace(/\s+/g, ''); H.dash.looks = H.dash.looks || {}; H.dash.looks[chNorm(nn)] = H.dash.looks[was] || 'sci'; H.dash.nice = H.dash.nice || {}; H.dash.nice[nn] = r.cls; tbGone(c); if (H.dash.classes.indexOf(nn) < 0) H.dash.classes.push(nn);
           setClass(r.cls.replace(/\s+/g, '')); toast(r.cls + ' it is');
           Promise.all([loadDash(), loadTeachNext(true), sxLinks(true), AT.load ? AT.load().catch(function () { /* read when it opens */ }) : null]).then(function () { tbNmLoad(); tbUpd2(); });
           if (r.left && r.left.length) alertBox('Changed to ' + r.cls, 'These parts still have the old name: ' + r.left.join(', ') + '.');
         }).catch(function (e) { if (!(e && e.quiet)) toast(msg(e)); tbUpd2(); });
-      });
+      };
+      if (R && !R.students.length) NMS.made.then(go); else tbAsk('Change ' + tbSay(c) + ' to ' + to + '?', 'Change it', go);
     },
     // the class starts empty; everything it did stays in the sheet under last year's name
     newYear: function () {

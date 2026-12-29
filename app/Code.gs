@@ -432,6 +432,7 @@ function readRoster_() {
       return a.name.localeCompare(b.name);
     });
   });
+  emptyJoin_(out);   // classes made before their list arrives
   if (!Object.keys(out).length && col.plain) {
     var where = '';
     try { where = ' of the "' + sh.getParent().getName() + '" sheet'; } catch (err) { where = ''; }
@@ -709,11 +710,11 @@ function publicPost_(p, showNames) {
 /* The classes for the sign-in. Release 26: never the names. Students type their own name, so the class list
    stays in the sheet. (names is kept, empty, for a page opened before the update.) */
 function apiRoster() {
-  return Object.keys(readRoster_()).sort().map(function (c) { return { cls: c, names: [] }; });
+  var R = readRoster_(); return Object.keys(R).filter(function (c) { return R[c].length; }).sort().map(function (c) { return { cls: c, names: [] }; });
 }
 /* Everything the sign-in page needs: the classes and the security questions. */
 function apiSignInInfo() {
-  return { classes: Object.keys(readRoster_()).sort(), questions: ST_QUESTIONS };
+  var R = readRoster_(); return { classes: Object.keys(R).filter(function (c) { return R[c].length; }).sort(), questions: ST_QUESTIONS };
 }
 
 function studentBoards_(cls, name) {
@@ -5850,7 +5851,7 @@ function apiAdmMove(pin, cls, name, newCls) {
     if (normClass_(s.cls) === normClass_(newCls)) return;
     if (admFind_(tab, newCls, s.name)) throw new Error(s.name + ' is already in ' + newCls + '.');
     tab.sh.getRange(s.row, tab.col.ci + 1).setValue(newCls);
-    warnings = admCarry_(s.cls, s.name, newCls, s.name);
+    warnings = admCarry_(s.cls, s.name, newCls, s.name); emptyKeep_(s.cls);
   }, 30000);
   return { ok: true, warnings: warnings, roster: admRoster_() };
 }
@@ -5861,7 +5862,7 @@ function apiAdmRemove(pin, cls, name) {
   withLock_(function () {
     var tab = admTab_(), s = admFind_(tab, cls, name);
     if (!s) throw new Error('That student is not on the class list any more.');
-    tab.sh.deleteRow(s.row);
+    tab.sh.deleteRow(s.row); emptyKeep_(s.cls);
   }, 20000);
   return { ok: true, roster: admRoster_() };
 }

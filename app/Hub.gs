@@ -1127,7 +1127,7 @@ function studentsByClass_() {
     if (st.cls === 'TEST') return;
     (byClass[st.cls] = byClass[st.cls] || []).push(st);
   });
-  return byClass;
+  return emptyJoin_(byClass, hubNormClass_);
 }
 
 function assignsForClass_(assigns, cls) {
@@ -5993,6 +5993,46 @@ function clsWalk_(x, oc, to, nc) {
   if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (a) { var n = k(a), y = clsWalk_(x[a], oc, to, nc); if (n in o && JSON.stringify(o[n]).length >= JSON.stringify(y).length) return; o[n] = y; }); return o; }
   return x;
 }
+/* ---------- Release 55: a class with no names yet ----------
+   A class made before its list arrives is kept by its name, so it is still there tomorrow, with its look, its lessons
+   and its homework. Students are not shown it until it has a name in it. */
+function emptyCls_() {
+  var P = PropertiesService.getScriptProperties(), v = P.getProperty('EMPTYCLS');
+  if (v != null) return (parseJson_(v) || []).map(String);
+  var seed = [];   // the first time: classes that New year emptied before this release
+  try { var past = pastRows_(); past.rows.forEach(function (r) { var m = /^(.+) 20\d\dB?$/.exec(String(r[past.ci]).trim()); if (m && seed.indexOf(m[1]) < 0) seed.push(m[1]); }); } catch (e) { return []; }
+  P.setProperty('EMPTYCLS', JSON.stringify(seed)); return seed;
+}
+function emptyPut_(add, drop) {
+  var nd = normClass_(drop || ''), na = normClass_(add || ''), l = emptyCls_().filter(function (c) { var n = normClass_(c); return n !== nd && n !== na; });
+  if (na) l.push(String(add).toUpperCase());
+  PropertiesService.getScriptProperties().setProperty('EMPTYCLS', JSON.stringify(l.slice(-40)));
+  try { CacheService.getScriptCache().removeAll(['roster', 'alloc', 'lb_teachnext']); } catch (e) { /* two minutes late */ }
+  try { verBump_('today'); } catch (e) { /* a minute late */ }
+}
+/* The classes in a list of { name: students }, with the ones that have no names yet. */
+function emptyJoin_(out, name) {
+  var have = {}; Object.keys(out).forEach(function (k) { have[normClass_(k)] = 1; });
+  emptyCls_().forEach(function (c) { if (!have[normClass_(c)]) out[name ? name(c) : c] = []; });
+  return out;
+}
+function api_t_newClass(token, name) {
+  teacher_(token);
+  var c = admCell_(name, 20).toUpperCase();
+  if (!/^[A-Z0-9][A-Z0-9 ]{0,19}$/.test(c)) throw new Error('A class name is letters and numbers, such as 2A or 3 VINCENT.');
+  if (c === 'TEST' || c === 'ALL') throw new Error('TEST and ALL are kept for the hub. Choose another name.');
+  return withLock_(function () { var is = rosterClass_(c); if (!is) emptyPut_(c); return { ok: true, cls: is || c }; }, 10000);
+}
+function api_t_dropClass(token, cls) {
+  teacher_(token);
+  return withLock_(function () {
+    if (admTab_().list.some(function (s) { return normClass_(s.cls) === normClass_(cls); })) throw new Error('There are names in this class. Only an empty class can be removed.');
+    emptyPut_('', cls); return { ok: true };
+  }, 10000);
+}
+/* After a student is taken out or moved: a class that lost its last name stays, empty. */
+function emptyKeep_(cls) { if (!admTab_().list.some(function (s) { return normClass_(s.cls) === normClass_(cls); })) emptyPut_(cls); }
+
 /* The name a class was half changed to: its work already has that name and its class list does not. '' when nothing is half done. */
 function clsHalf_(cls) {
   var oc = normClass_(cls), all = parseJson_(PropertiesService.getScriptProperties().getProperty('WAS_NAMES')) || [];
@@ -6017,7 +6057,7 @@ function apiAdmClass(pin, cls, newCls) {
     at.forEach(function (r) { v1[r - 1][0] = to; });
     if (at.length) { c1.setNumberFormat('@'); c1.setValues(v1); SpreadsheetApp.flush(); }
     var there = admTab_().list.filter(function (s) { return normClass_(s.cls) === nc; }).length;
-    if (!at.length || there < at.length) throw new Error('The class list did not take the new name, so nothing was changed. Try again in a minute.');
+    if ((!at.length && !emptyCls_().some(function (c) { return normClass_(c) === oc; })) || there < at.length) throw new Error('The class list did not take the new name, so nothing was changed. Try again in a minute.');
     // every tab with a class column
     var seen = {}, books = [];
     [function () { return rosterSheet_().getParent(); }, function () { return hubSheet_(TABS.students.name).getParent(); }, function () { return lbSs_(); }].forEach(function (f) { try { var s = f(), id = s.getId(); if (!seen[id]) { seen[id] = 1; books.push(s); } } catch (err) { /* not joined */ } });
@@ -6108,6 +6148,7 @@ function lookFor_(cls, all) {
 function looksAll_() {
   var all = parseJson_(PropertiesService.getScriptProperties().getProperty('LOOKS')) || {}, out = {};
   Object.keys(studentsByClass_()).forEach(function (c) { out[c] = lookFor_(c, all); });
+  Object.keys(all).forEach(function (c) { if (!out[c] && LOOK_IDS[all[c]]) out[c] = all[c]; });   // a class with no names yet has its look too
   return out;
 }
 function api_t_look(token, cls, look) {
@@ -6180,22 +6221,25 @@ function apiAdmYear(pin, cls) {
   checkPin_(pin);
   var old = rosterClass_(cls); if (!old) throw new Error('That class is not on the class list any more.');
   if (normClass_(old) === 'TEST') throw new Error('TEST is kept for the hub.');
+  if (!admTab_().list.some(function (s) { return normClass_(s.cls) === normClass_(old); })) throw new Error(old + ' has no names in it, so it is ready for the new year.');
   if (old.length > 14) throw new Error('Give this class a shorter name first (14 letters at most).');
   var half = clsHalf_(old); if (half) throw new Error('The change of ' + old + ' to ' + half + ' stopped halfway. Change the class name once more, then start the new year.');
   var now = new Date(), y = Number(Utilities.formatDate(now, TZ, 'yyyy')), m = Number(Utilities.formatDate(now, TZ, 'M'));
   var name = old + ' ' + (m <= 3 ? y - 1 : y), past = pastRows_(), taken = {}; past.rows.forEach(function (r) { taken[normClass_(r[past.ci])] = 1; });
   if (taken[normClass_(name)] || rosterClass_(name)) name += 'B';
   if (taken[normClass_(name)] || rosterClass_(name)) throw new Error('This class has been put away twice this year already.');
-  var r = apiAdmClass(pin, old, name);
+  var look = lookFor_(old), r = apiAdmClass(pin, old, name);
   if (!pastMove_(name, true)) { apiAdmClass(pin, name, old); throw new Error('The names could not be put away, so the class is as it was. Try again in a minute.'); }
+  emptyPut_(old, name);   // the class itself stays, empty, with the same look
+  withLock_(function () { var P = PropertiesService.getScriptProperties(), L = parseJson_(P.getProperty('LOOKS')) || {}; L[normClass_(old)] = look; P.setProperty('LOOKS', JSON.stringify(L)); }, 10000);
   return { ok: true, cls: old, was: name, left: r.left, roster: pastDone_(old, name) };
 }
 function apiAdmYearBack(pin, was, cls) {
   checkPin_(pin);
   var to = admCell_(cls, 20).toUpperCase();
-  if (rosterClass_(to)) throw new Error('There are names in ' + to + ' now. Rename that class first, then bring the old one back.');
+  if (admTab_().list.some(function (s) { return normClass_(s.cls) === normClass_(to); })) throw new Error('There are names in ' + to + ' now. Rename that class first, then bring the old one back.');
   if (!pastMove_(was, false)) throw new Error('That class is not in the tab ' + PAST_TAB + '.');
-  pastDone_(to, was);
+  emptyPut_('', to); pastDone_(to, was);
   var r = apiAdmClass(pin, was, to);
   return { ok: true, cls: r.cls, left: r.left, roster: r.roster };
 }
