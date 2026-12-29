@@ -1,30 +1,30 @@
 {
- "build": "2026-12-29-class-names",
- "seq": 58,
- "ref": "804cb484a6d0e903fa07e03721ab6f7206a80e61",
+ "build": "2026-12-29-empty-classes",
+ "seq": 59,
+ "ref": "4890f29a334b53c14f5a3961df4c195fe799a3f1",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "Teacher Hub: the subject of a class sticks, and a class with no names yet is kept",
   "Changing a class name and starting a new year now move the name list too, and Upload always shows in the Library",
   "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
   "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most",
   "Points has a new Arcade part, where prices and how many can be changed",
   "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
   "Your phone pairs once with a code on the screen: slides, timer, Eyes on me, toilet list and stars",
-  "The new Student Hub and the seashore writing page show for the TEST class only until you turn it on in Settings",
-  "These pages need the release 53 server code: App.gs and Hub.gs. Until it is deployed, everything works as before"
+  "The new Student Hub and the seashore writing page show for the TEST class only until you turn it on in Settings"
  ],
  "files": [
   {
    "name": "App",
    "type": "SERVER_JS",
    "path": "App.gs",
-   "sha256": "17192a382982f4564c0ff30911c0ac544426896eb9d6ff97abfef88624f93659"
+   "sha256": "fbe7fcbf7e5f3439167ee5e28648188e9b2e66ece50e6e9b6de11259987f6d32"
   },
   {
    "name": "Code",
    "type": "SERVER_JS",
    "path": "Code.gs",
-   "sha256": "0977518448d2f7e8c0497a6867e98246ceeddfe9ce31c3724bc447429d729f31"
+   "sha256": "3868aafb424cd54e541f25a66054c7e15652fb91c35becc4c68e04da41e86f19"
   },
   {
    "name": "Computing",
@@ -54,13 +54,13 @@
    "name": "Hub",
    "type": "SERVER_JS",
    "path": "Hub.gs",
-   "sha256": "a47352e13189e1227f0a85c7fa31ac98fbf231771be3bd84eef77d93c9e1ff5a"
+   "sha256": "e30789fdd72e15cf84af40504f2fea68a94e6fb36ca83b5e35ca259ff7a8f971"
   },
   {
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "00b404913f73e4ea24fd5aad259c7e69c823e99646f903e41b2749096c1d9d15"
+   "sha256": "ba9854c62db704d48eebdb63e150c12e0d1302e9df95eb81340deebb2def4b86"
   },
   {
    "name": "Ink",
@@ -113,10 +113,10 @@
  ],
  "pages": [
   {
-   "seq": 58,
+   "seq": 59,
    "build": "2026-12-28-seats-and-attendance",
-   "ref": "804cb484a6d0e903fa07e03721ab6f7206a80e61",
-   "needsServer": 53,
+   "ref": "4890f29a334b53c14f5a3961df4c195fe799a3f1",
+   "needsServer": 55,
    "files": [
     {
      "name": "Computing",
@@ -136,7 +136,7 @@
     {
      "name": "HubTeacher",
      "path": "HubTeacher.html",
-     "sha256": "00b404913f73e4ea24fd5aad259c7e69c823e99646f903e41b2749096c1d9d15"
+     "sha256": "ba9854c62db704d48eebdb63e150c12e0d1302e9df95eb81340deebb2def4b86"
     },
     {
      "name": "Ink",
@@ -176,9 +176,9 @@
    ]
   },
   {
-   "seq": 57,
+   "seq": 58,
    "build": "2026-12-28-seats-and-attendance",
-   "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
+   "ref": "804cb484a6d0e903fa07e03721ab6f7206a80e61",
    "needsServer": 53,
    "files": [
     {
@@ -199,7 +199,7 @@
     {
      "name": "HubTeacher",
      "path": "HubTeacher.html",
-     "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
+     "sha256": "00b404913f73e4ea24fd5aad259c7e69c823e99646f903e41b2749096c1d9d15"
     },
     {
      "name": "Ink",
