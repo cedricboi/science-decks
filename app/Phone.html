@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>Lesson phone</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,9 +214,21 @@ button:focus-visible{outline:4px solid #07365F;outline-offset:2px}
     if (/iPad/.test(u) || (/Macintosh/.test(u) && navigator.maxTouchPoints > 1)) return 'An iPad';
     return 'A computer';
   }
-  /* google.script.run as a promise. */
+  /* google.script.run as a promise. Opened from the lesson site, the same calls go by themselves, with no Google sign-in
+     (a phone with two Google accounts cannot open the page at Google's own address). */
+  var PH_APP = 'https://script.google.com/macros/s/AKfycbx-MTv5lHHVpwgMB0dz1Zo-8iwln05emI8GGv_LJIBAjCEG4po_3ZY050uXdZYgINOYjA/exec';
+  var PH_OUT = !(window.google && window.google.script && window.google.script.run);
   function run(name) {
     var args = Array.prototype.slice.call(arguments, 1);
+    if (PH_OUT) {
+      return fetch(PH_APP, { method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ api: 'ph', fn: name, a: args }) })
+        .then(function (r) { return r.text(); }).then(function (t) {
+          var j = null; try { j = JSON.parse(t); } catch (e) { j = null; }
+          if (!j) throw new Error('No answer. Try again.');
+          if (!j.ok) throw new Error(j.error || 'That did not work. Try again.');
+          return j.v;
+        });
+    }
     return new Promise(function (ok, bad) {
       try {
         var r = google.script.run.withSuccessHandler(ok).withFailureHandler(function (e) { bad(e instanceof Error ? e : new Error(String((e && e.message) || e))); });
@@ -225,7 +239,7 @@ button:focus-visible{outline:4px solid #07365F;outline-offset:2px}
   function errText(e) { return String((e && e.message) || e || ''); }
   function authLost(e) {
     if (!/not paired any more|has run out|Sign in again|Wrong key|not signed in/i.test(errText(e))) return false;
-    store('lb_dev_key', ''); S.key = ''; S.view = 'nopair'; S.lostWhy = 'This phone is not paired any more.';
+    store('lb_dev_key', ''); S.key = ''; keepKey(''); S.view = 'nopair'; S.lostWhy = 'This phone is not paired any more.';
     clearTimeout(S.timer); draw();
     return true;
   }
@@ -1994,10 +2008,13 @@ function SeatsUI(host) {
   (function () { var f = document.createElement('style'); f.textContent = AT_FONTS; document.head.appendChild(f); })();
   function atLoad() { if (S.key) AT.load().then(function () { draw(); hereNow(); }, function () { /* tried again on the next look */ }); }
   /* the key in this phone's own address: kept there, so the Home Screen icon opens signed in even when the phone clears what pages keep */
-  function keepKey(k) { try { google.script.history.replace(null, { phone: '1', k: k }, ''); } catch (e) { /* not in Apps Script */ } }
+  function keepKey(k) { if (PH_OUT) { try { history.replaceState(null, '', location.pathname + (k ? '#k=' + k : '')); } catch (e) { /* kept by the page itself */ } return; } try { google.script.history.replace(null, { phone: '1', k: k }, ''); } catch (e) { /* not in Apps Script */ } }
   var booted = false;
   function bootOnce(hash, k) { if (booted) return; booted = true; boot(hash, k); }
-  try {
+  if (PH_OUT) {   // on the lesson site: the key stands after the # of this address, which is never sent to any site
+    bootOnce(location.hash, (/[#&]k=(dv_[a-f0-9]{24,})/.exec(location.hash) || [])[1]);
+    window.addEventListener('hashchange', function () { if (/[#&]pair=/.test(location.hash)) location.reload(); });
+  } else try {
     google.script.url.getLocation(function (loc) { bootOnce((loc && loc.hash) || location.hash, loc && loc.parameter && loc.parameter.k); });
     setTimeout(function () { bootOnce(location.hash); }, 2000);
   } catch (e) { bootOnce(location.hash); }

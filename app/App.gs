@@ -17,7 +17,7 @@
 //   /exec?phone           the teacher's phone during a lesson (release 34; paired with a code from the Hub)
 //   ?classic              any page as it was in release 33 (the fallback while the new pages settle in)
 
-var APP_BUILD = '2026-12-29-empty-classes';
+var APP_BUILD = '2026-12-29-phone-page';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -54,6 +54,7 @@ function doPost(e) {
   if (d && !d.api && d.action && d.key && d.version == null) return hubDoPost_(e);
   // The projector screen (a page on the lesson site), and the slides on the projector checking in.
   if (d && /^pj(pair|teach|parts)?$/.test(String(d.api || ''))) return appJson_(appSafe_(function () { return projectorPost_(d); }));
+  if (d && d.api === 'ph') return appJson_(appSafe_(function () { return phPost_(d); }));   // the teacher's phone, on the lesson site
   if (d && d.api === 'lead' && d.pj) {
     return appJson_(appSafe_(function () {
       var o = presenterLead_(d);
@@ -1100,7 +1101,7 @@ function showLinks() {
 // that changed server code, which of Code.gs, Hub.gs, App.gs and appsscript.json changed. Those are the only files
 // ever pasted by hand (Google lets a script change its own code only through a Cloud project). Setup check and the
 // Home card say which files to paste, with the code page's link; nothing else is ever pasted.
-var APP_SEQ = 55;   // the release number of this server code (newer releases have bigger numbers)
+var APP_SEQ = 56;   // the release number of this server code (newer releases have bigger numbers)
 /* The server files changed by releases newer than this one, and what those releases bring. */
 function updServerNeeded_(rel) {
   var files = {}, notes = [], latest = 0;
@@ -2148,7 +2149,8 @@ function t_pairStart(token) {
   var k = Utilities.getUuid().replace(/-/g, '').slice(0, 24);
   cachePut_('pr_' + k, JSON.stringify({ state: 'wait', at: Date.now(), tries: 0 }), PAIR_SECS);
   var url = selfUrl_();
-  return { k: k, url: (url || '') + '?phone#pair=' + k, until: Date.now() + PAIR_SECS * 1000 };
+  var at = url === PHONE_APP ? lessonSiteUrl_() + 'app/Phone.html' : (url || '') + '?phone';
+  return { k: k, url: at + '#pair=' + k, until: Date.now() + PAIR_SECS * 1000 };
 }
 function pairRec_(k) { try { return JSON.parse(CacheService.getScriptCache().get('pr_' + String(k || '').replace(/[^a-f0-9]/g, '').slice(0, 24)) || 'null'); } catch (err) { return null; } }
 function pairPut_(k, r, secs) { cachePut_('pr_' + String(k).replace(/[^a-f0-9]/g, '').slice(0, 24), JSON.stringify(r), secs || 300); }

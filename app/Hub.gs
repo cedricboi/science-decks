@@ -5842,6 +5842,20 @@ function apiPhonePoints(pin, cls, codes, points, id) {
   });
 }
 
+/* ---------- Release 56: the phone page on the lesson site ----------
+   A phone browser signed in to two Google accounts cannot open a script.google.com page (Google sends it to an address
+   that does not exist). So the page itself opens from the lesson site, and only asks this script for what it needs,
+   without any Google sign-in. The key goes from the phone to this script and nowhere else. */
+var PHONE_APP = 'https://script.google.com/macros/s/AKfycbx-MTv5lHHVpwgMB0dz1Zo-8iwln05emI8GGv_LJIBAjCEG4po_3ZY050uXdZYgINOYjA/exec';
+function phPost_(d) {
+  var F = { apiGivePoints: apiGivePoints, apiPhoneAtt: apiPhoneAtt, apiPhoneHome: apiPhoneHome, apiPhonePoints: apiPhonePoints, apiPhoneSignal: apiPhoneSignal,
+    apiStReset: apiStReset, t_do: t_do, t_live: t_live, t_pairJoin: t_pairJoin, t_pairWait: t_pairWait };
+  var fn = String(d.fn || '');
+  if (!Object.prototype.hasOwnProperty.call(F, fn)) throw new Error('Unknown request.');
+  var v = F[fn].apply(null, (Array.isArray(d.a) ? d.a : []).slice(0, 10));
+  return { ok: true, v: v === undefined ? null : v };
+}
+
 /* ================================================================== */
 /* Release 52: the class in the room (from the teacher's phone)        */
 /* ================================================================== */
