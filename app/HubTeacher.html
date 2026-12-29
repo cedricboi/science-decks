@@ -13885,7 +13885,7 @@ function TBayUI(host) {
                 return "<div class=\"scr\">".concat(top('Library')).concat(wait(), "<\/div>");
             var upb = "<button class=\"go\" data-do=\"upload\">".concat(ic('up'), "Upload<\/button>");
             if (!B.C.length)
-                return "<div class=\"scr\">".concat(top('Library', '')).concat(none('a_file', 'No chapters yet', "<button class=\"go\" data-do=\"chnew\">".concat(ic('plus'), "New chapter<\/button>")), "<\/div>");
+                return "<div class=\"scr\">".concat(top('Library', upb)).concat(none('a_file', 'No chapters yet', "<button class=\"go\" data-do=\"chnew\">".concat(ic('plus'), "New chapter<\/button>")), "<\/div>");
             var c = B.C.find(function (x) { return x.key === k; }) || B.C.find(function (x) { return x.key === B.here; }) || B.C.filter(function (x) { return x.given; }).pop() || B.C[0], col = COL[B.C.indexOf(c) % COL.length], cls = esc(say(D.cls));
             nav[nav.length - 1][1] = c.key;
             var give = function (r) { return r.wait ? "<span class=\"has\">".concat(ic('later'), "<\/span>") : r.on ? "<button class=\"has\" data-do=\"take:".concat(esc(r.key), "\" aria-label=\"").concat(cls, " has ").concat(esc(r.t), ". Take it back\">").concat(ic('tick')).concat(cls, "<\/button>") : "<button class=\"giv\" data-do=\"give:".concat(esc(r.key), "\" aria-label=\"Give ").concat(esc(r.t), " to ").concat(cls, "\">").concat(ic('plus'), "Give<\/button>"); };
@@ -14535,6 +14535,7 @@ function TBayUI(host) {
     if (!sxReady()) return null;
     var all = sxAllChapters(cls), subs = [], x = tnFor(cls), ck = chNorm(cls); all.forEach(function (c) { if (!subs.some(function (s) { return s.id === c.sub.id; })) subs.push(c.sub); });
     var g = all.filter(function (c) { return c.given; })[0] || (coOf(cls, 'open').length ? all.filter(function (c) { return c.c.coaches; })[0] : null), want = TBF.sub && TBF.sub[cls] || (g ? g.sub.id : lsGet('lb_tbsub_' + ck) || (subs[0] || {}).id), here = '';
+    if (subs.length && !subs.some(function (s) { return s.id === want; })) want = subs[0].id;   // the subject looked at last has no chapters any more
     var C = all.filter(function (c) { return c.sub.id === want; }).map(function (ch) {
       var rows = [];
       ch.items.forEach(function (it) {

@@ -5990,8 +5990,14 @@ function clsWalk_(x, oc, to, nc) {
   var k = function (s) { return clsSwap_(s, oc, nc, /([|_])/); };
   if (typeof x === 'string') return normClass_(x) === oc && x.length <= 24 ? to : x.length <= 200 && /[|]/.test(x) ? k(x) : x;
   if (Array.isArray(x)) return x.map(function (y) { return clsWalk_(y, oc, to, nc); });
-  if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (a) { o[k(a)] = clsWalk_(x[a], oc, to, nc); }); return o; }
+  if (x && typeof x === 'object') { var o = {}; Object.keys(x).forEach(function (a) { var n = k(a), y = clsWalk_(x[a], oc, to, nc); if (n in o && JSON.stringify(o[n]).length >= JSON.stringify(y).length) return; o[n] = y; }); return o; }
   return x;
+}
+/* The name a class was half changed to: its work already has that name and its class list does not. '' when nothing is half done. */
+function clsHalf_(cls) {
+  var oc = normClass_(cls), all = parseJson_(PropertiesService.getScriptProperties().getProperty('WAS_NAMES')) || [];
+  var w = all.filter(function (x) { return !x[1] && normClass_(x[2]) === oc; })[0];
+  return w && !w[4] && normClass_(w[0]) !== oc && !rosterClass_(w[0]) ? String(w[0]) : '';
 }
 function apiAdmClass(pin, cls, newCls) {
   checkPin_(pin);
@@ -6002,7 +6008,16 @@ function apiAdmClass(pin, cls, newCls) {
   if (oc === 'TEST' || nc === 'TEST' || nc === 'ALL') throw new Error('TEST and ALL are kept for the hub. Choose another name.');
   if (oc !== nc && rosterClass_(to)) throw new Error('There is already a class called ' + rosterClass_(to) + '.');
   if (Object.keys(runningFor_([old])).length) throw new Error('End the lesson with ' + old + ' first, then change the name.');
+  var half = oc !== nc ? clsHalf_(old) : '';
+  if (half && normClass_(half) !== nc) { old = apiAdmClass(pin, old, half).cls; oc = normClass_(old); half = ''; }   // finish the earlier change first, so nothing stays behind under its name
   withLock_(function () {
+    // The class list first, by its own class column (its heading may be blank), and it must take the name before anything else does.
+    var tab = admTab_(), at = tab.list.filter(function (s) { return normClass_(s.cls) === oc; }).map(function (s) { return s.row; });
+    var c1 = tab.sh.getRange(1, tab.col.ci + 1, Math.max(1, tab.sh.getLastRow()), 1), v1 = c1.getValues();
+    at.forEach(function (r) { v1[r - 1][0] = to; });
+    if (at.length) { c1.setNumberFormat('@'); c1.setValues(v1); SpreadsheetApp.flush(); }
+    var there = admTab_().list.filter(function (s) { return normClass_(s.cls) === nc; }).length;
+    if (!at.length || there < at.length) throw new Error('The class list did not take the new name, so nothing was changed. Try again in a minute.');
     // every tab with a class column
     var seen = {}, books = [];
     [function () { return rosterSheet_().getParent(); }, function () { return hubSheet_(TABS.students.name).getParent(); }, function () { return lbSs_(); }].forEach(function (f) { try { var s = f(), id = s.getId(); if (!seen[id]) { seen[id] = 1; books.push(s); } } catch (err) { /* not joined */ } });
@@ -6031,6 +6046,7 @@ function apiAdmClass(pin, cls, newCls) {
         var nk = clsSwap_(k, oc, nc, /([|_])/), nv = v;
         if (/^\s*[\[{"]/.test(v)) { var x = parseJson_(v); if (x) { var y = clsWalk_(x, oc, to, nc); if (JSON.stringify(y) !== JSON.stringify(x)) nv = JSON.stringify(y); } }
         if (nk !== k) P.deleteProperty(k);
+        if (half && nk !== k && all[nk] != null && String(all[nk]).length >= String(nv).length) return;
         if (nk !== k || nv !== v) P.setProperty(nk, nv);
       } catch (err) { left.push(k.split(/[|_]/)[0]); }
     });
@@ -6059,7 +6075,7 @@ function classNice_() { var o = {}; try { Object.keys(readRoster_()).forEach(fun
 function wasAdd_(cls, name, oldCls, oldName) {
   try {
     var P = PropertiesService.getScriptProperties(), all = parseJson_(P.getProperty('WAS_NAMES')) || [];
-    all.unshift([hubNormClass_(cls), name || '', hubNormClass_(oldCls), oldName || '']);
+    all.unshift([hubNormClass_(cls), name || '', hubNormClass_(oldCls), oldName || '', 1]);
     while (all.length > 120 || JSON.stringify(all).length > 8500) all.pop();
     P.setProperty('WAS_NAMES', JSON.stringify(all));
   } catch (e) { /* only older files are harder to find */ }
@@ -6165,12 +6181,13 @@ function apiAdmYear(pin, cls) {
   var old = rosterClass_(cls); if (!old) throw new Error('That class is not on the class list any more.');
   if (normClass_(old) === 'TEST') throw new Error('TEST is kept for the hub.');
   if (old.length > 14) throw new Error('Give this class a shorter name first (14 letters at most).');
+  var half = clsHalf_(old); if (half) throw new Error('The change of ' + old + ' to ' + half + ' stopped halfway. Change the class name once more, then start the new year.');
   var now = new Date(), y = Number(Utilities.formatDate(now, TZ, 'yyyy')), m = Number(Utilities.formatDate(now, TZ, 'M'));
   var name = old + ' ' + (m <= 3 ? y - 1 : y), past = pastRows_(), taken = {}; past.rows.forEach(function (r) { taken[normClass_(r[past.ci])] = 1; });
   if (taken[normClass_(name)] || rosterClass_(name)) name += 'B';
   if (taken[normClass_(name)] || rosterClass_(name)) throw new Error('This class has been put away twice this year already.');
   var r = apiAdmClass(pin, old, name);
-  pastMove_(name, true);
+  if (!pastMove_(name, true)) { apiAdmClass(pin, name, old); throw new Error('The names could not be put away, so the class is as it was. Try again in a minute.'); }
   return { ok: true, cls: old, was: name, left: r.left, roster: pastDone_(old, name) };
 }
 function apiAdmYearBack(pin, was, cls) {
