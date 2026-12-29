@@ -17,7 +17,7 @@
        "title": "What is the particulate nature of matter?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-7-1",
+       "topicId2026": "lss-7-1",
        "live": true
       },
       {
@@ -26,7 +26,7 @@
        "title": "How do we explain the properties of the states of matter?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-7-2",
+       "topicId2026": "lss-7-2",
        "live": true
       },
       {
@@ -35,7 +35,7 @@
        "title": "How does it explain heating and cooling?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-7-3",
+       "topicId2026": "lss-7-3",
        "live": true
       },
       {
@@ -44,7 +44,7 @@
        "title": "How does it help explain other phenomena?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-7-4",
+       "topicId2026": "lss-7-4",
        "live": true
       }
      ]
@@ -58,7 +58,7 @@
        "title": "What is the simplest unit of an element?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-8-1",
+       "topicId2026": "lss-8-1",
        "live": true
       },
       {
@@ -67,7 +67,7 @@
        "title": "How does proton number identify an element?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-8-2",
+       "topicId2026": "lss-8-2",
        "live": true
       },
       {
@@ -76,7 +76,7 @@
        "title": "How do we represent elements and compounds?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-8-3",
+       "topicId2026": "lss-8-3",
        "live": true
       },
       {
@@ -85,7 +85,7 @@
        "title": "What can atomic technologies do, and what do they cost us?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-8-4",
+       "topicId2026": "lss-8-4",
        "live": true
       }
      ]
@@ -99,7 +99,7 @@
        "title": "How do forces in nature affect us?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-9-1",
+       "topicId2026": "lss-9-1",
        "live": true
       },
       {
@@ -108,7 +108,7 @@
        "title": "What are the types of forces?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-9-2",
+       "topicId2026": "lss-9-2",
        "live": true
       },
       {
@@ -117,7 +117,7 @@
        "title": "What happens when objects interact?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-9-3",
+       "topicId2026": "lss-9-3",
        "live": true
       },
       {
@@ -126,7 +126,7 @@
        "title": "How is energy conserved?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-9-4",
+       "topicId2026": "lss-9-4",
        "live": true
       },
       {
@@ -135,7 +135,7 @@
        "title": "What are the sources of energy we use?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-9-5",
+       "topicId2026": "lss-9-5",
        "live": true
       }
      ]
@@ -149,7 +149,7 @@
        "title": "What is the function of the system?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-16-1",
+       "topicId2026": "lss-16-1",
        "live": true
       },
       {
@@ -158,7 +158,7 @@
        "title": "How do the parts work together?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-16-2",
+       "topicId2026": "lss-16-2",
        "live": true
       },
       {
@@ -167,7 +167,7 @@
        "title": "How can the function be disrupted?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-16-3",
+       "topicId2026": "lss-16-3",
        "live": true
       },
       {
@@ -176,7 +176,7 @@
        "title": "How do medical advancements impact us?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "lss-16-4",
+       "topicId2026": "lss-16-4",
        "live": true
       }
      ]
@@ -217,7 +217,7 @@
        "num": "1",
        "title": "How do we measure physical quantities accurately?",
        "kind": "deck",
-       "topicId": "ch1-physical-quantities-6091-v1",
+       "topicId2026": "ch1-physical-quantities-6091-v1",
        "live": true,
        "note": "Slides, interactives, and questions to submit"
       },
@@ -226,7 +226,7 @@
        "num": "1.5",
        "title": "Which instrument fits the job?",
        "kind": "deck",
-       "topicId": "g3p-ch1-l5",
+       "topicId2026": "g3p-ch1-l5",
        "live": true,
        "note": "Slides, interactives, and questions to submit"
       }
@@ -240,7 +240,7 @@
        "num": "2",
        "title": "How do we describe the motion of objects?",
        "kind": "deck",
-       "topicId": "ch2-kinematics-6091-v1",
+       "topicId2026": "ch2-kinematics-6091-v1",
        "live": true,
        "note": "Slides, interactives, and questions to submit"
       }
@@ -273,7 +273,7 @@
        "title": "How can we describe wave motion?",
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
-       "topicId": "g2phy-9-1",
+       "topicId2026": "g2phy-9-1",
        "live": true
       },
       {
@@ -283,7 +283,7 @@
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
        "small": true,
-       "topicId": "g2phy-9-2a",
+       "topicId2026": "g2phy-9-2a",
        "live": true
       },
       {
@@ -293,7 +293,7 @@
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
        "small": true,
-       "topicId": "g2phy-9-2b",
+       "topicId2026": "g2phy-9-2b",
        "live": true
       },
       {
@@ -303,7 +303,7 @@
        "note": "Slides, interactives, and questions to submit",
        "kind": "deck",
        "small": true,
-       "topicId": "g2phy-9-2c",
+       "topicId2026": "g2phy-9-2c",
        "live": true
       }
      ]
