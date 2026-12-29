@@ -1,9 +1,10 @@
 {
- "build": "2026-12-29-arcade-points",
- "seq": 57,
- "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
+ "build": "2026-12-29-class-names",
+ "seq": 58,
+ "ref": "804cb484a6d0e903fa07e03721ab6f7206a80e61",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "Changing a class name and starting a new year now move the name list too, and Upload always shows in the Library",
   "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
   "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most",
   "Points has a new Arcade part, where prices and how many can be changed",
@@ -17,7 +18,7 @@
    "name": "App",
    "type": "SERVER_JS",
    "path": "App.gs",
-   "sha256": "34f61f92d7276806a508f293463fac94a941b160ca4f93f0107d8be616dc4a70"
+   "sha256": "17192a382982f4564c0ff30911c0ac544426896eb9d6ff97abfef88624f93659"
   },
   {
    "name": "Code",
@@ -53,13 +54,13 @@
    "name": "Hub",
    "type": "SERVER_JS",
    "path": "Hub.gs",
-   "sha256": "e8131ff49780ac7960ce27353b7bdd9b036082628e3783b56fe5bf6fd409c38b"
+   "sha256": "a47352e13189e1227f0a85c7fa31ac98fbf231771be3bd84eef77d93c9e1ff5a"
   },
   {
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
+   "sha256": "00b404913f73e4ea24fd5aad259c7e69c823e99646f903e41b2749096c1d9d15"
   },
   {
    "name": "Ink",
@@ -112,9 +113,9 @@
  ],
  "pages": [
   {
-   "seq": 57,
+   "seq": 58,
    "build": "2026-12-28-seats-and-attendance",
-   "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
+   "ref": "804cb484a6d0e903fa07e03721ab6f7206a80e61",
    "needsServer": 53,
    "files": [
     {
@@ -135,7 +136,7 @@
     {
      "name": "HubTeacher",
      "path": "HubTeacher.html",
-     "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
+     "sha256": "00b404913f73e4ea24fd5aad259c7e69c823e99646f903e41b2749096c1d9d15"
     },
     {
      "name": "Ink",
@@ -175,9 +176,9 @@
    ]
   },
   {
-   "seq": 56,
+   "seq": 57,
    "build": "2026-12-28-seats-and-attendance",
-   "ref": "b3b91922ed9670a1ab6446d060011fe5fda98c88",
+   "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
    "needsServer": 53,
    "files": [
     {
@@ -198,7 +199,7 @@
     {
      "name": "HubTeacher",
      "path": "HubTeacher.html",
-     "sha256": "a1ef68fc0ab3f24f529af3b35328c2665a5e4232113b1490f459c184333831c6"
+     "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
     },
     {
      "name": "Ink",
