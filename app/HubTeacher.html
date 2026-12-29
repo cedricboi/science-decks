@@ -4260,13 +4260,14 @@
   }
   document.addEventListener('keydown', function (e) {
     if ($('app').classList.contains('hidden') || H.view === 'review') return;
-    var tag = (e.target && e.target.tagName) || '', typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (e.target && e.target.isContentEditable);
+    var at = (e.composedPath && e.composedPath()[0]) || e.target, tag = (at && at.tagName) || '', typing = /INPUT|TEXTAREA|SELECT/.test(tag) || (at && at.isContentEditable);   // the bay is in a shadow root, so e.target is only its outer box
     var modalOpen = !$('veil').classList.contains('hidden');
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's' && H.view === 'detail' && $('savebar') && !$('savebar').classList.contains('hidden')) { e.preventDefault(); $('save-go').click(); return; }
     if (typing || modalOpen || e.ctrlKey || e.metaKey || e.altKey) {
       if (typing && H.view === 'detail' && e.target.closest && e.target.closest('table.mk') && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && !e.shiftKey) { e.preventDefault(); moveRow(e.target, e.key === 'ArrowDown' ? 1 : -1); }
       return;
     }
+    if (tbOn()) return;   // no one-key shortcuts in the new hub
     var k = e.key;
     if (!$('nx-find').classList.contains('hidden') || !$('w43-rd').classList.contains('hidden')) return;
     if (k === '?') { e.preventDefault(); shortcutsBox(); }
@@ -7533,8 +7534,8 @@
 
   document.addEventListener('keydown', function (e) {
     if (!R || H.view !== 'review' || !$('veil').classList.contains('hidden')) return;
-    var tag = (e.target && e.target.tagName) || '';
-    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    var at = (e.composedPath && e.composedPath()[0]) || e.target, tag = (at && at.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag) || (at && at.isContentEditable)) return;
     var k = e.key.toLowerCase();
     if ((e.ctrlKey || e.metaKey) && k === 'z') { e.preventDefault(); if (e.shiftKey) rvRedo(); else rvUndo(); return; }
     if ((e.ctrlKey || e.metaKey) && k === 'y') { e.preventDefault(); rvRedo(); return; }
@@ -12130,7 +12131,7 @@
     h += '<div class="s43-cards">' +
       '<section class="s43-card"><h2>Look and shortcuts</h2><p class="nx-muted">How the Hub looks on this laptop.</p><div class="nx-seg nx-lookseg" role="group" aria-label="Look"><button type="button" data-tblook="1" aria-pressed="' + tbOn() + '">Seaplane bay</button>' + (tbOn() ? '<button type="button" data-tblook="0" aria-pressed="false">Old look</button>' : '') + (tbOn() ? [] : THEMES).map(function (t) { return '<button type="button" data-theme-pick="' + t[0] + '" aria-pressed="' + (themePick() === t[0]) + '">' + t[1] + '</button>'; }).join('') + '</div>' +
         '<label class="nx-check"><input type="checkbox" id="st-fun"' + (lsGet('wsh_fun') === '1' ? ' checked' : '') + '> Confetti when the last script is marked</label>' +
-        '<div class="nx-acts"><button type="button" class="nx-btn sm ghost" data-st="keys">Keyboard shortcuts</button><button type="button" class="nx-btn sm ghost" data-st="news">What\'s new</button></div></section>' +
+        '<div class="nx-acts">' + (tbOn() ? '' : '<button type="button" class="nx-btn sm ghost" data-st="keys">Keyboard shortcuts</button>') + '<button type="button" class="nx-btn sm ghost" data-st="news">What\'s new</button></div></section>' +
       '<section class="s43-card"><h2>Account</h2><p class="nx-muted">Your username, password and teacher PIN are in Admin, with the class lists and student sign-in.</p>' +
         '<div class="nx-acts"><button type="button" class="nx-btn sm" data-st="adm">Open Admin</button><button type="button" class="nx-btn sm ghost" data-st="acct">Username and password</button><button type="button" class="nx-btn sm ghost" data-st="pin">Teacher PIN</button><button type="button" class="nx-btn sm ghost" data-st="out">Sign out</button></div></section>' +
       '<section class="s43-card"><h2>Links</h2><p class="nx-muted">Each opens in a new tab.</p><div class="nx-acts">' + (l.student ? '<a class="nx-btn sm ghost" href="' + esc(l.own || l.student) + '" target="_blank" rel="noopener">Student page</a>' : '') + (l.site ? '<a class="nx-btn sm ghost" href="' + esc(l.site) + '" target="_blank" rel="noopener">Class site</a>' : '') +
