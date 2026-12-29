@@ -1,9 +1,10 @@
 {
  "build": "2026-12-29-arcade-points",
- "seq": 56,
- "ref": "b3b91922ed9670a1ab6446d060011fe5fda98c88",
+ "seq": 57,
+ "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
   "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most",
   "Points has a new Arcade part, where prices and how many can be changed",
   "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters",
@@ -58,7 +59,7 @@
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "a1ef68fc0ab3f24f529af3b35328c2665a5e4232113b1490f459c184333831c6"
+   "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
   },
   {
    "name": "Ink",
@@ -110,6 +111,69 @@
   }
  ],
  "pages": [
+  {
+   "seq": 57,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "ce42a837c86289ea86ba32dca03336ef344b861a",
+   "needsServer": 53,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "5e313536babaa042ef0ab50f7f82ae67d3772a0de250936a278a2ed022ab2ae8"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "22a17daa710721d1a9594b857181eae2099abe597aa79846d2151397d03073d3"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
+    },
+    {
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
+    }
+   ]
+  },
   {
    "seq": 56,
    "build": "2026-12-28-seats-and-attendance",
