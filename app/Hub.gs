@@ -304,7 +304,7 @@ function hubDoGet_(e) {
 
 /* The homework page's heading. Release 26: no class list (it never needed one). */
 function api_roster() {
-  return { classes: [], names: {}, title: APP_TITLE, school: APP_SCHOOL, myScience: liveBoardUrl_() };
+  return { classes: [], names: {}, title: APP_TITLE, school: APP_SCHOOL, myScience: studentUrl_() };
 }
 
 function issueStudent_(s, secs) {
@@ -1321,7 +1321,7 @@ function hubSetWebAppLink() {
     return;
   }
   PropertiesService.getScriptProperties().setProperty('WEBAPP_URL', u);
-  ui.alert('Saved.\n\nStudent link:\n' + u + '\n\nTeacher Hub:\n' + u + '?teacher');
+  ui.alert('Saved.\n\nStudent link:\n' + studentUrl_() + '\n\nTeacher Hub:\n' + u + '?teacher');
 }
 
 function showTeacherHub() {
@@ -1331,7 +1331,7 @@ function showTeacherHub() {
   if (isDev) url = '';
   var hasPass = true;   // the teacher PIN (Live Board's Settings tab)
   var html = url
-    ? '<p><a href="' + url + '" target="_blank"><b>Open the Teacher Hub</b></a></p><p>Bookmark this link. Students use the same link without <b>?teacher</b> at the end.</p>'
+    ? '<p><a href="' + url + '" target="_blank"><b>Open the Teacher Hub</b></a></p><p>Bookmark this link. Students open ' + studentUrl_() + '</p>'
     : '<p>' + (isDev ? 'Google only gave the test link for this script, which may not open. ' : 'Deploy the web app first (Deploy &gt; New deployment). ') +
       'Then choose <b>Worksheet Hub &gt; Set the web app link</b> and paste the Web app URL from Deploy &gt; Manage deployments (it ends in /exec).</p>';
   if (!hasPass) html += '<p>Set a teacher passcode too (Worksheet Hub &gt; Set teacher passcode), so that you can open the Hub on any device.</p>';
@@ -1638,7 +1638,7 @@ function api_t_dashboard(token) {
   return {
     title: APP_TITLE, school: APP_SCHOOL,
     classes: Object.keys(byClass).sort(), looks: (function () { try { return looksAll_(); } catch (e) { return {}; } })(), nice: classNice_(), backup: (function () { try { bkEnsure_(); } catch (e) { /* made next time */ } return bkSay_(); })(),
-    links: { student: (hubUrl_() || '').replace(/\?teacher$/, ''), own: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: ownUrl_(liveBoardUrl_() + '?view=teacher'), lessons: lessonSiteUrl_() },
+    links: { student: studentUrl_(), own: ownUrl_((hubUrl_() || '').replace(/\?teacher$/, '')), site: SITE_URL, sheet: ss.getUrl ? ss.getUrl() : '', folder: folder_('ROOT').getUrl(), liveboard: ownUrl_(liveBoardUrl_() + '?view=teacher'), lessons: lessonSiteUrl_() },
     worksheets: list,
     chapters: (function () { try { var c = api_t_chapters(token); return { list: c.chapters, given: c.given, coach: c.coach, topical: topicalAll_(), edit: c.edit }; } catch (e) { return { list: [], given: {}, topical: {} }; } })(),
     attention: attention_(list.filter(function (w) { return !w.practice; }), now, follow.length, red, extraNeeds_(now, live)),
@@ -6723,3 +6723,34 @@ function arcWallet_(s, me, at) {
 }
 // The old carnival took tokens for real prizes. In the new Arcade a token only wins clothes, so the old stalls stay shut there.
 function arcOld_(s) { if (arcFor_(s.cls)) throw new Error('The carnival is in the new Arcade now. Open it from your front page.'); return s; }
+
+/* ---------- Release 58: the Student Hub on the lesson site ----------
+   As the phone page (release 56): a browser with two Google accounts signed in cannot open a script.google.com page, so
+   the Student Hub opens from the lesson site and asks this script, without any Google sign-in, for the same things the
+   page at Google's address asks for. Only what a student's page uses is here; each one still checks the student's own
+   sign-in, exactly as before. */
+function hubPost_(d) {
+  var F = {
+    apiCmpChangePass: apiCmpChangePass, apiCmpForgot: apiCmpForgot, apiCmpInfo: apiCmpInfo, apiCmpSetup: apiCmpSetup, apiCmpSignIn2: apiCmpSignIn2,
+    apiGateHelp: apiGateHelp, apiGateHelpState: apiGateHelpState, apiSignInInfo: apiSignInInfo, apiStChangePass: apiStChangePass,
+    apiStForgot: apiStForgot, apiStSetup: apiStSetup, apiStSignIn2: apiStSignIn2, apiStudentHome: apiStudentHome,
+    apiStudentOverview: apiStudentOverview, api_answers: api_answers, api_clean: api_clean, api_daily: api_daily, api_daily_answer: api_daily_answer,
+    api_flag: api_flag, api_fun: api_fun, api_handed: api_handed, api_hint: api_hint, api_list: api_list, api_marked: api_marked,
+    api_note_delete: api_note_delete, api_note_new: api_note_new, api_note_open: api_note_open, api_note_save: api_note_save, api_notes: api_notes,
+    api_nudge: api_nudge, api_open: api_open, api_openCorrection: api_openCorrection, api_org: api_org, api_org_save: api_org_save, api_pdf: api_pdf,
+    api_roster: api_roster, api_rush_finish: api_rush_finish, api_rush_start: api_rush_start, api_rw_exchange: api_rw_exchange,
+    api_rw_market: api_rw_market, api_rw_order: api_rw_order, api_rw_pack: api_rw_pack, api_rw_sell: api_rw_sell, api_rw_state: api_rw_state,
+    api_rw_sticker: api_rw_sticker, api_rw_summary: api_rw_summary, api_rw_theme: api_rw_theme, api_rw_ui: api_rw_ui, api_rw_wear: api_rw_wear,
+    api_saveCorrectionDraft: api_saveCorrectionDraft, api_saveDraft: api_saveDraft, api_submit: api_submit,
+    api_submitCorrection: api_submitCorrection, api_ticketLogin: api_ticketLogin, s_arc: s_arc, s_att: s_att, s_coach: s_coach, s_home: s_home,
+    s_points: s_points, s_quick: s_quick, s_res: s_res, s_seen: s_seen, s_signout: s_signout };
+  var fn = String(d.fn || '');
+  if (!Object.prototype.hasOwnProperty.call(F, fn)) throw new Error('Unknown request.');
+  var v = F[fn].apply(null, (Array.isArray(d.a) ? d.a : []).slice(0, 10));
+  return { ok: true, v: v === undefined ? null : v };
+}
+/* The address students open. */
+function studentUrl_() {
+  var u = selfUrl_();
+  return u === PHONE_APP ? lessonSiteUrl_() + 'hub/' : u;
+}

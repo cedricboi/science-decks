@@ -1359,6 +1359,7 @@
   /* learnwithmrcedric's own address (…/exec): this page runs in Google's sandbox frame, so its own address is not it. */
   var APP_URL = 'https://script.google.com/macros/s/AKfycbx-MTv5lHHVpwgMB0dz1Zo-8iwln05emI8GGv_LJIBAjCEG4po_3ZY050uXdZYgINOYjA/exec';
   function appBase() {
+    if (window.__HUB_OUT) return window.__HUB_OUT;   // on the lesson site: the Student Hub beside this page
     var ok = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/, h = location.href.split('?')[0].split('#')[0];
     if (ok.test(h)) return h;
     var r = String(document.referrer || '').split('?')[0].split('#')[0];
@@ -1376,7 +1377,7 @@
     whereAmI();
   }
   // The one origin check for every message between this page and learnwithmrcedric.
-  function okOrigin(o) { return /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(o || ''); }
+  function okOrigin(o) { return /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(o || '') || !!(window.__HUB_OUT && o === location.origin); }
   function tellMs(type, extra) {
     if (!EMBED) return;
     if (SHELL) { shellSay(type, extra); return; }

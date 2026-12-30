@@ -1094,7 +1094,8 @@
     $('v-app').classList.add('hidden'); baySync(); $('v-portal').classList.remove('hidden'); hwHide();
     poShow('po-doors'); setSubj(subj, true); if (note) poMsg(note, true);
     $('cmpgo-link').href = base() + '?computing';
-    $('door-teacher').href = base() + '?teacher';
+    // On the lesson site the browser may have two Google accounts: the school's own form of the address opens in both cases.
+    $('door-teacher').href = (window.__HUB_OUT ? base().replace('/macros/s/', '/a/macros/moe.edu.sg/s/') : base()) + '?teacher';
     if (!$('in-name').value) setTimeout(function () { $('in-name').focus(); }, 80);
   }
   $('pass-eye').addEventListener('click', function () {
@@ -3101,7 +3102,7 @@ function BayUI(host) {
 
   /* ---------- the Homework engine: one hidden iframe, made on first need and kept (WP12) ---------- */
   var hw = { frame: null, win: null, origin: '', q: [], want: null, link: '' };
-  function okOrigin(o) { return /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(o || ''); }
+  function okOrigin(o) { return /^https:\/\/([a-z0-9-]+\.)*(googleusercontent\.com|script\.google\.com)$|^http:\/\/localhost(:\d+)?$/.test(o || '') || !!(window.__HUB_OUT && o === location.origin); }
   function hubLink() {
     if (me && me.own) return Promise.resolve(me.own);   // Student view in the teacher's own browser
     var l = (D && (D.hub || (D.me && D.me.hub))) || hw.link;
@@ -3111,10 +3112,11 @@ function BayUI(host) {
   }
   function hwEnsure() {
     if (hw.frame) return Promise.resolve();
-    return hubLink().then(function (link) {
+    var kitOn = (D ? !!D.bay : load('lb_bayon') === 1);
+    return (window.__HUB_OUT ? Promise.resolve(window.__HUB_OUT + (kitOn ? 'work.html' : 'work0.html')) : hubLink()).then(function (link) {
       if (hw.frame) return;
       var f = document.createElement('iframe'); f.title = 'Worksheet'; f.setAttribute('allow', 'fullscreen; clipboard-write');
-      f.src = link + (link.indexOf('?') >= 0 ? '&' : '?') + 'embed=ms&shell=1' + ((D ? !!D.bay : load('lb_bayon') === 1) ? '&kit=1' : '');
+      f.src = link + (link.indexOf('?') >= 0 ? '&' : '?') + 'embed=ms&shell=1' + (kitOn ? '&kit=1' : '');
       hw.frame = f; $('hwhost').appendChild(f);
     });
   }

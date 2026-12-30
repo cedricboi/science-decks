@@ -17,7 +17,7 @@
 //   /exec?phone           the teacher's phone during a lesson (release 34; paired with a code from the Hub)
 //   ?classic              any page as it was in release 33 (the fallback while the new pages settle in)
 
-var APP_BUILD = '2026-12-29-edit-library';
+var APP_BUILD = '2026-12-30-student-link';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -54,6 +54,7 @@ function doPost(e) {
   if (d && !d.api && d.action && d.key && d.version == null) return hubDoPost_(e);
   // The projector screen (a page on the lesson site), and the slides on the projector checking in.
   if (d && /^pj(pair|teach|parts)?$/.test(String(d.api || ''))) return appJson_(appSafe_(function () { return projectorPost_(d); }));
+  if (d && d.api === 'hub') return appJson_(appSafe_(function () { return hubPost_(d); }));   // the Student Hub, on the lesson site
   if (d && d.api === 'ph') return appJson_(appSafe_(function () { return phPost_(d); }));   // the teacher's phone, on the lesson site
   if (d && d.api === 'lead' && d.pj) {
     return appJson_(appSafe_(function () {
@@ -1087,7 +1088,7 @@ function menuSetupCheck() {
 function showLinks() {
   guardJob_('showLinks');
   var url = selfUrl_();
-  var rows = url ? [['Teacher Hub (bookmark this)', url + '?teacher'], ['learnwithmrcedric, for students', url], ['Computing, for students (Spreadsheet Coaches)', url + '?computing'], ['Live Board teacher page', url + '?view=teacher'], ['Projector screen (on the laptop)', projectorUrl_() + '#app=' + encodeURIComponent(url)]] : [];
+  var rows = url ? [['Teacher Hub (bookmark this)', url + '?teacher'], ['Student Hub', studentUrl_()], ['Live Board teacher page', url + '?view=teacher'], ['Projector screen (on the laptop)', projectorUrl_() + '#app=' + encodeURIComponent(url)]] : [];
   var html = '<div style="font:14px Arial,sans-serif;line-height:1.5">' + (rows.length ? rows.map(function (r) {
     return '<p style="margin:0 0 10px"><b>' + esc_(r[0]) + '</b><br><a href="' + esc_(r[1]) + '" target="_blank">' + esc_(r[1]) + '</a></p>';
   }).join('') : '<p>The web address is not known yet. Deploy, then learnwithmrcedric > Change the web app link.</p>') + '</div>';
@@ -1101,7 +1102,7 @@ function showLinks() {
 // that changed server code, which of Code.gs, Hub.gs, App.gs and appsscript.json changed. Those are the only files
 // ever pasted by hand (Google lets a script change its own code only through a Cloud project). Setup check and the
 // Home card say which files to paste, with the code page's link; nothing else is ever pasted.
-var APP_SEQ = 57;   // the release number of this server code (newer releases have bigger numbers)
+var APP_SEQ = 58;   // the release number of this server code (newer releases have bigger numbers)
 /* The server files changed by releases newer than this one, and what those releases bring. */
 function updServerNeeded_(rel) {
   var files = {}, notes = [], latest = 0;
