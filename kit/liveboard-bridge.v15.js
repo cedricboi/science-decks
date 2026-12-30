@@ -171,7 +171,8 @@
     try { drawMode(); } catch (e) { /* before the page is ready */ }
   }
   /* learnwithmrcedric (the student page): signing in for the first time, and Forgot my PIN, are there. */
-  var MS_URL = String(cfg.endpoint || '').replace(/[?#].*$/, '');
+  // The Student Hub opens from the lesson site: an iPad with two Google accounts cannot open the script's own address.
+  var MS_URL = String(cfg.endpoint || '').replace(/[?#].*$/, ''); if (/\/AKfycbx-MTv5lHHVpwgMB0dz1Zo-8iwln05emI8GGv_LJIBAjCEG4po_3ZY050uXdZYgINOYjA\//.test(MS_URL)) MS_URL = 'https://cedricboi.github.io/science-decks/hub/';
   function stNow() { var me = readJ(ID_KEY); return me && me.st ? me.st : ''; }
 
   /* One request to Live Board. When nothing comes back it is tried once more a moment later. A failure
