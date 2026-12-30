@@ -1,24 +1,24 @@
 {
- "build": "2026-12-29-edit-library",
- "seq": 61,
- "ref": "f7a42b55c00b437adddcee47d1062a5705dde397",
+ "build": "2026-12-30-student-link",
+ "seq": 62,
+ "ref": "653b748ae9c06eb3ac762e987a6e9ccd4842ec4d",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "The Student Hub opens from the lesson site, so it also opens with two Google accounts signed in",
   "Library: rename, move, reorder and remove slides and chapters, a Removed page to bring them back, and subjects as pictures you can add, rename, reorder and remove",
   "My phone: the code opens a page on the lesson site, so it works on a phone with two Google accounts",
   "Teacher Hub: the subject of a class sticks, and a class with no names yet is kept",
   "Changing a class name and starting a new year now move the name list too, and Upload always shows in the Library",
   "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
   "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most",
-  "Points has a new Arcade part, where prices and how many can be changed",
-  "The Teacher Hub now looks like the Student Hub: four boxes, one Start button, attendance on a seating plan, and one Library with your own chapters"
+  "Points has a new Arcade part, where prices and how many can be changed"
  ],
  "files": [
   {
    "name": "App",
    "type": "SERVER_JS",
    "path": "App.gs",
-   "sha256": "d37cd83453438695967c2bf8896a43ef56b0b7e8c05730ca4933a70752bc7ad7"
+   "sha256": "11714e405a16ac7184dee1df225bacd76c27bdc251cffb3053a505dc3eb2aeb1"
   },
   {
    "name": "Code",
@@ -48,13 +48,13 @@
    "name": "Homework",
    "type": "HTML",
    "path": "Homework.html",
-   "sha256": "5e313536babaa042ef0ab50f7f82ae67d3772a0de250936a278a2ed022ab2ae8"
+   "sha256": "d671f79518e42d9c7bb0ca49aac6ce36effe0d65ce5ab9eb23d3e59d91e820b3"
   },
   {
    "name": "Hub",
    "type": "SERVER_JS",
    "path": "Hub.gs",
-   "sha256": "cc9ce176e1b9afe0ac6a01997c1394bb0290fe3c79c44255d17a687db3f584b7"
+   "sha256": "f7802e8e613d6969d0993078da865a4e5808d05ea74478ce1397db358a17bfdb"
   },
   {
    "name": "HubTeacher",
@@ -84,7 +84,7 @@
    "name": "Student",
    "type": "HTML",
    "path": "Student.html",
-   "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
+   "sha256": "3d8995d023717fe56a746d1466dc7fe1e4a8cce9306181c944517fab39728105"
   },
   {
    "name": "Styles",
@@ -108,10 +108,73 @@
    "name": "Writing",
    "type": "HTML",
    "path": "Writing.html",
-   "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
+   "sha256": "447c21830c1c1c660382a951bd29a1d97f9a744582e610104dde38fc1e194403"
   }
  ],
  "pages": [
+  {
+   "seq": 62,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "653b748ae9c06eb3ac762e987a6e9ccd4842ec4d",
+   "needsServer": 57,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "d671f79518e42d9c7bb0ca49aac6ce36effe0d65ce5ab9eb23d3e59d91e820b3"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "7eeb533bfe7a62cbeb72627def69622853687711cbe84522f82e74c60cb0c3d2"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "fcebfaa942a32796d4b5001f70f592c35e0a0cbe0157d0d1159dd14c58de0067"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "3d8995d023717fe56a746d1466dc7fe1e4a8cce9306181c944517fab39728105"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "d17fd89cb5ef9177b34492da44adca2b477a56fa9dc0bcb647523fcd00190f56"
+    },
+    {
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "447c21830c1c1c660382a951bd29a1d97f9a744582e610104dde38fc1e194403"
+    }
+   ]
+  },
   {
    "seq": 61,
    "build": "2026-12-28-seats-and-attendance",
@@ -167,69 +230,6 @@
      "name": "Teacher",
      "path": "Teacher.html",
      "sha256": "d17fd89cb5ef9177b34492da44adca2b477a56fa9dc0bcb647523fcd00190f56"
-    },
-    {
-     "name": "Writing",
-     "path": "Writing.html",
-     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
-    }
-   ]
-  },
-  {
-   "seq": 60,
-   "build": "2026-12-28-seats-and-attendance",
-   "ref": "326b7993bda597fc4111f97c930cdd524dd69bf5",
-   "needsServer": 56,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "5e313536babaa042ef0ab50f7f82ae67d3772a0de250936a278a2ed022ab2ae8"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "ba9854c62db704d48eebdb63e150c12e0d1302e9df95eb81340deebb2def4b86"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "fcebfaa942a32796d4b5001f70f592c35e0a0cbe0157d0d1159dd14c58de0067"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
     },
     {
      "name": "Writing",
