@@ -1,17 +1,17 @@
 {
  "build": "2027-01-01-passport",
- "seq": 63,
- "ref": "ead0197259b4ab371378cef10bff83c1f3974818",
+ "seq": 64,
+ "ref": "cbb77e19d83ca9652aba0c419a820f1eeed9637a",
  "title": "learnwithmrcedric: the new Teacher Hub, Student Hub and phone",
  "notes": [
+  "Passports in the Teacher Hub show the TEST class while it is for TEST only",
   "Flight passport for the TEST class: stamps for homework in, corrections done and a chapter check, a rank that never drops, and a line from you",
   "The Student Hub opens from the lesson site, so it also opens with two Google accounts signed in",
   "Library: rename, move, reorder and remove slides and chapters, a Removed page to bring them back, and subjects as pictures you can add, rename, reorder and remove",
   "My phone: the code opens a page on the lesson site, so it works on a phone with two Google accounts",
   "Teacher Hub: the subject of a class sticks, and a class with no names yet is kept",
   "Changing a class name and starting a new year now move the name list too, and Upload always shows in the Library",
-  "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub",
-  "The new Arcade now uses real points, for classes on the new Student Hub: points buy prizes, tokens win clothes, 100 points a week at most"
+  "Typing in a box on the Teacher Hub no longer jumps to another page. The one-key shortcuts (1, 2, T, N and so on) are off in the new hub"
  ],
  "files": [
   {
@@ -60,7 +60,7 @@
    "name": "HubTeacher",
    "type": "HTML",
    "path": "HubTeacher.html",
-   "sha256": "2f087e00abc496c6f40fed3ce19f444dc6b032524069e3116cbb1aa04a6e9be7"
+   "sha256": "6fcb6ed1b9f75e451635812d48f657664715d2552bcc093dedcf4d46d56a5109"
   },
   {
    "name": "Ink",
@@ -112,6 +112,69 @@
   }
  ],
  "pages": [
+  {
+   "seq": 64,
+   "build": "2026-12-28-seats-and-attendance",
+   "ref": "cbb77e19d83ca9652aba0c419a820f1eeed9637a",
+   "needsServer": 63,
+   "files": [
+    {
+     "name": "Computing",
+     "path": "Computing.html",
+     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
+    },
+    {
+     "name": "Guide",
+     "path": "Guide.html",
+     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
+    },
+    {
+     "name": "Homework",
+     "path": "Homework.html",
+     "sha256": "d671f79518e42d9c7bb0ca49aac6ce36effe0d65ce5ab9eb23d3e59d91e820b3"
+    },
+    {
+     "name": "HubTeacher",
+     "path": "HubTeacher.html",
+     "sha256": "6fcb6ed1b9f75e451635812d48f657664715d2552bcc093dedcf4d46d56a5109"
+    },
+    {
+     "name": "Ink",
+     "path": "Ink.html",
+     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
+    },
+    {
+     "name": "Phone",
+     "path": "Phone.html",
+     "sha256": "fcebfaa942a32796d4b5001f70f592c35e0a0cbe0157d0d1159dd14c58de0067"
+    },
+    {
+     "name": "Rewards",
+     "path": "Rewards.html",
+     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
+    },
+    {
+     "name": "Student",
+     "path": "Student.html",
+     "sha256": "75282fb4c6d19a2bf50fff03a90361042f78ef2bae9b5c61b959a2774605584b"
+    },
+    {
+     "name": "Styles",
+     "path": "Styles.html",
+     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
+    },
+    {
+     "name": "Teacher",
+     "path": "Teacher.html",
+     "sha256": "d17fd89cb5ef9177b34492da44adca2b477a56fa9dc0bcb647523fcd00190f56"
+    },
+    {
+     "name": "Writing",
+     "path": "Writing.html",
+     "sha256": "447c21830c1c1c660382a951bd29a1d97f9a744582e610104dde38fc1e194403"
+    }
+   ]
+  },
   {
    "seq": 63,
    "build": "2026-12-28-seats-and-attendance",
@@ -235,69 +298,6 @@
      "name": "Writing",
      "path": "Writing.html",
      "sha256": "447c21830c1c1c660382a951bd29a1d97f9a744582e610104dde38fc1e194403"
-    }
-   ]
-  },
-  {
-   "seq": 59,
-   "build": "2026-12-28-seats-and-attendance",
-   "ref": "4890f29a334b53c14f5a3961df4c195fe799a3f1",
-   "needsServer": 55,
-   "files": [
-    {
-     "name": "Computing",
-     "path": "Computing.html",
-     "sha256": "d59bee8380fdc41965bc22dc26389a98eb926c168ce6fe230023a86203d2c3af"
-    },
-    {
-     "name": "Guide",
-     "path": "Guide.html",
-     "sha256": "3c8bada946dc8a0922d16c5220913982f65464a7ce07885c5b31718031209914"
-    },
-    {
-     "name": "Homework",
-     "path": "Homework.html",
-     "sha256": "5e313536babaa042ef0ab50f7f82ae67d3772a0de250936a278a2ed022ab2ae8"
-    },
-    {
-     "name": "HubTeacher",
-     "path": "HubTeacher.html",
-     "sha256": "ba9854c62db704d48eebdb63e150c12e0d1302e9df95eb81340deebb2def4b86"
-    },
-    {
-     "name": "Ink",
-     "path": "Ink.html",
-     "sha256": "6cd557a9e1590117935847b8c1be92b18cb3a4102339389f471b31c9d8cd2839"
-    },
-    {
-     "name": "Phone",
-     "path": "Phone.html",
-     "sha256": "a996bb7110f4b4992c251ec7d323e716124a07abf80d1d954e093a459caec8bb"
-    },
-    {
-     "name": "Rewards",
-     "path": "Rewards.html",
-     "sha256": "ab6870516c081268338361385f214ed98eb613bdbff09378701ae592d628ac0c"
-    },
-    {
-     "name": "Student",
-     "path": "Student.html",
-     "sha256": "7691546b1ee0a0bbcdd9e10dc122bf3790b65893460292a3f2920370b94073f4"
-    },
-    {
-     "name": "Styles",
-     "path": "Styles.html",
-     "sha256": "15ec677c523ec78c9b76632541113c9f1da8ea5b69de18c9135b6cadf72b6fb7"
-    },
-    {
-     "name": "Teacher",
-     "path": "Teacher.html",
-     "sha256": "8808b6ce6ff163ee2293ceffedb3993659779488eadbcd42f00798351278557b"
-    },
-    {
-     "name": "Writing",
-     "path": "Writing.html",
-     "sha256": "22f3ca70f2258a294cf2a895611f59889d6d1254eaa4fd2354351d3a29528cfd"
     }
    ]
   },
