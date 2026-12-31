@@ -3465,6 +3465,7 @@ function rwSheet_(key) {
     }
     if (key === 'log') { sh.getRange('A:A').setNumberFormat('d mmm yyyy, h:mm am/pm'); sh.getRange('J:J').setNumberFormat('d mmm yyyy, h:mm am/pm'); sh.getRange('B:C').setNumberFormat('@'); }
     if (key === 'avatars') sh.getRange('A:C').setNumberFormat('@');
+    if (key === 'passport') { sh.getRange('A:B').setNumberFormat('@'); sh.getRange('E:E').setNumberFormat('@'); sh.getRange('F:F').setNumberFormat('d mmm yyyy, h:mm am/pm'); sh.setColumnWidth(5, 420); }
   }
   return sh;
 }
@@ -5316,7 +5317,7 @@ function s_home(st, have) {
   var out = { ok: true, hub: hubUrl, me: { cls: who.cls, name: name, first: String(name).split(' ')[0] },
     now: { lesson: run ? { deckId: run.id, title: run.title, url: run.url, at: run.at } : null, ask: run ? ask : null, quick: quick, before: before },
     eyes: !!sgGet_(cls).eyes, wallet: arcWallet_(s, me, cm.at), fun: fun,
-    binder: { chapters: chapters, loose: loose }, back: back, puzzle: null, remind: [], bay: bayFor_(who.cls), look: lookFor_(cls), taught: taughtLast_(cls), front: front, helper: atHelpHome_(who) };
+    binder: { chapters: chapters, loose: loose }, back: back, puzzle: null, remind: [], bay: bayFor_(who.cls), look: lookFor_(cls), taught: taughtLast_(cls), front: front, helper: atHelpHome_(who), pass: passHome_(s, cm, me) };
   out.poll = run || out.eyes ? 5000 : (before || CacheService.getScriptCache().get('rmh_' + normClass_(cls)) ? 10000 : 60000);
   var v = hash_(JSON.stringify(out));
   if (have && have.v === v) return { ok: true, v: v, same: true, poll: out.poll };
@@ -6742,7 +6743,7 @@ function hubPost_(d) {
     api_rw_market: api_rw_market, api_rw_order: api_rw_order, api_rw_pack: api_rw_pack, api_rw_sell: api_rw_sell, api_rw_state: api_rw_state,
     api_rw_sticker: api_rw_sticker, api_rw_summary: api_rw_summary, api_rw_theme: api_rw_theme, api_rw_ui: api_rw_ui, api_rw_wear: api_rw_wear,
     api_saveCorrectionDraft: api_saveCorrectionDraft, api_saveDraft: api_saveDraft, api_submit: api_submit,
-    api_submitCorrection: api_submitCorrection, api_ticketLogin: api_ticketLogin, s_arc: s_arc, s_att: s_att, s_coach: s_coach, s_home: s_home,
+    api_submitCorrection: api_submitCorrection, api_ticketLogin: api_ticketLogin, s_arc: s_arc, s_att: s_att, s_coach: s_coach, s_home: s_home, s_pass: s_pass,
     s_points: s_points, s_quick: s_quick, s_res: s_res, s_seen: s_seen, s_signout: s_signout };
   var fn = String(d.fn || '');
   if (!Object.prototype.hasOwnProperty.call(F, fn)) throw new Error('Unknown request.');
@@ -6753,4 +6754,239 @@ function hubPost_(d) {
 function studentUrl_() {
   var u = selfUrl_();
   return u === PHONE_APP ? lessonSiteUrl_() + 'hub/' : u;
+}
+/* ---------- Release 63: the flight passport ----------
+   Three stamps for each chapter: every worksheet in, every correction in, and 80% on a short check that can be taken again
+   and again. Stamps give a rank. A stamp or a rank once given is never taken back, points have nothing to do with it, and
+   only the student and the teacher see it. Kept in the Passport tab by class and code, never by name. */
+RW_TABS.passport = { name: 'Passport', headers: ['Class', 'Code', 'Rank', 'Stamps', 'Your line to them', 'Updated', 'Data (leave this)'] };
+var PASS = { ranks: ['Crew', 'Navigator', 'Co-pilot', 'Captain', 'Commander'], at: [0, 2, 7, 14, 21], per: 24, ask: 5, need: 0.8, line: 150, words: 6 };
+// Sec 2 LSS: the year's chapters in the order they are taught.
+var PASS_LSS = [[11, 'Chemical changes'], [9, 'Forces and energy'], [10, 'Heat'], [12, 'Ecosystems'], [13, 'Electrical systems'], [14, 'Digestion'], [15, 'Transport'], [16, 'Reproduction']];
+
+/* off, test (the TEST class only) or on (every class that has the new Student Hub) */
+function passFlag_() {
+  var v = '', c = CacheService.getScriptCache();
+  try { v = c.get('flag_pass'); } catch (e) { v = ''; }
+  if (!v) { v = PropertiesService.getScriptProperties().getProperty('PASS') || 'test'; cachePut_('flag_pass', v, 600); }
+  return /^(off|test|on)$/.test(v) ? v : 'test';
+}
+function passFor_(cls) { var v = passFlag_(); return (v === 'on' || (v === 'test' && hubNormClass_(cls) === 'TEST')) && bayFor_(cls); }
+
+/* ---------- what is kept ---------- */
+// Data: { y: the year, s: { chapter: '012' } (0 not yet, 1 earned, 2 seen), r: highest rank, o: their own line, q: { chapter: { n: tries, b: best, l: last questions } }, lr: 1 when the teacher's line is read }
+function passYear_() { return Utilities.formatDate(new Date(), TZ, 'yyyy'); }
+function passBlank_() { return { y: passYear_(), s: {}, r: 0, o: 0, q: {}, lr: 0 }; }
+function passRead_(r) {
+  var d = r && parseJson_(String(r[6] || '')) || null;
+  if (!d || d.y !== passYear_()) d = passBlank_();
+  d.s = d.s || {}; d.q = d.q || {};
+  return { d: d, line: r ? String(r[4] == null ? '' : r[4]).trim() : '' };
+}
+function passKey_(s) { return s.cls + '|' + studentCode_(s); }
+function passFind_(s) {
+  var k = passKey_(s), hit = null;
+  rwRows_('passport').forEach(function (r, i) { if (!hit && hubNormClass_(r[0]) + '|' + String(r[1]).trim() === k) hit = { row: i + 2, r: r }; });
+  return hit;
+}
+function passCache_(s, p) { cachePut_('pass_' + hash_(passKey_(s)), JSON.stringify(p), 1800); }
+function passGet_(s) {
+  var hit = null;
+  try { hit = parseJson_(CacheService.getScriptCache().get('pass_' + hash_(passKey_(s)))); } catch (e) { hit = null; }
+  if (hit && hit.d && hit.d.y === passYear_()) return hit;
+  var f = passFind_(s), p = passRead_(f && f.r);
+  passCache_(s, p);
+  return p;
+}
+// Changes one student's row while nobody else can: fn gets what is kept, changes it, and says false when nothing changed.
+function passPut_(s, fn) {
+  needUnfrozen_();
+  var lock = hubLock_(), p = null;
+  lock.waitLock(30000);
+  try {
+    var sh = rwSheet_('passport'), f = passFind_(s);
+    p = passRead_(f && f.r);
+    if (fn(p) !== false) {
+      var row = [s.cls, studentCode_(s), PASS.ranks[p.d.r] || PASS.ranks[0], passCount_(p.d.s), p.line, new Date(), JSON.stringify(p.d)];
+      if (f) sh.getRange(f.row, 1, 1, 7).setValues([row]); else sh.appendRow(row);
+      SpreadsheetApp.flush();
+    }
+    passCache_(s, p);
+  } finally { lock.releaseLock(); }
+  return p;
+}
+function passCount_(S) { var n = 0; Object.keys(S || {}).forEach(function (k) { n += String(S[k]).replace(/[^12]/g, '').length; }); return n; }
+
+/* ---------- the chapters and the ranks ---------- */
+function passPlan_(cls, cm) {
+  var all = [], by = {}, want = {}, given = {};
+  try { all = chaptersAll_(); } catch (e) { all = []; }
+  all.forEach(function (c) { by[c.key] = c; });
+  cm.work.forEach(function (w) { if (w.chapter && !w.practice) want[w.chapter] = 1; });
+  try { given = chGiven_(cls); } catch (e) { given = {}; }
+  Object.keys(given).forEach(function (k) { want[k] = 1; });
+  var lss = PASS_LSS.map(function (x) { return { k: 'science:' + x[0], num: String(x[0]), n: x[1] }; });
+  if (cls === 'TEST' || lss.some(function (x) { return want[x.k]; })) return lss.map(function (x) { x.c = by[x.k] || null; x.on = cls === 'TEST' || !!want[x.k]; return x; });
+  // any other class: the chapters it has so far
+  return all.filter(function (c) { return want[c.key]; }).map(function (c) { return { k: c.key, num: c.num || '', n: chapterShort_(c).replace(/^\s*(chapter|topic|unit)\s*\d*[a-z]?\s*[·:.–—-]*\s*/i, '') || c.key, c: c, on: true }; });
+}
+// How many stamps each rank takes. A year of 8 chapters or fewer is 24 stamps; a longer one grows with it.
+function passAt_(n) { var t = Math.max(PASS.per, n * 3); return PASS.at.map(function (x, i) { return i < 2 ? x : Math.round(x / PASS.per * t); }); }
+function passRank_(n, at) { var r = 0; at.forEach(function (x, i) { if (n >= x) r = i; }); return r; }
+
+/* What the student has earned by now, from the same worksheets, marks and corrections as every other page. A chapter's first
+   two stamps wait until the chapter is over (its lessons are finished, a later chapter has begun, or three weeks have gone by
+   since its last due date), so one worksheet early on is not the whole chapter. The TEST class does not wait. */
+function passEarned_(cls, plan, cm, me, d) {
+  var out = {}, now = Date.now(), from = cls === 'TEST' ? 0 : Utilities.parseDate(passYear_() + '-01-01', TZ, 'yyyy-MM-dd').getTime(), fin = {}, W = {}, last = {}, begun = {};
+  try { fin = doneFor_(cls); } catch (e) { fin = {}; }
+  plan.forEach(function (p) {
+    W[p.k] = cm.work.filter(function (w) { return w.chapter === p.k && !w.practice && (!w.dueTs || w.dueTs >= from); });
+    last[p.k] = W[p.k].reduce(function (m, w) { return Math.max(m, w.dueTs || 0); }, 0);
+    begun[p.k] = W[p.k].length > 0 || !!(p.c && p.c.decks || []).some(function (x) { return fin[x.id] >= from; });
+  });
+  plan.forEach(function (p, i) {
+    var w = W[p.k], subs = me && me.subs || {}, decks = (p.c && p.c.decks) || [], q = d.q[p.k] || {}, inn = 0, fixed = 0, ret = 0, late = 0;
+    w.forEach(function (x) {
+      var s = subs[x.id]; if (!s) return;
+      inn++; if (s.late) late++;
+      if (!(x.shown && (s.mk || s.sc || s.cm))) return;
+      ret++; if (!s.mk || s.ci || fullMarks_(s.sc)) fixed++;
+    });
+    var over = cls === 'TEST' || (decks.length && decks.every(function (x) { return fin[x.id] >= from; })) || plan.slice(i + 1).some(function (z) { return begun[z.k]; }) || (last[p.k] && now - last[p.k] > 21 * 864e5);
+    out[p.k] = { has: [w.length, inn, ret, fixed, late], s: [w.length && inn === w.length && over ? 1 : 0, w.length && inn === w.length && ret === w.length && fixed === ret && over ? 1 : 0, q.b >= PASS.need ? 1 : 0] };
+  });
+  return out;
+}
+// New stamps go in as 1 (not seen yet). Nothing is ever taken out.
+function passSync_(p, plan, E) {
+  var hit = false;
+  plan.forEach(function (x) {
+    var was = String(p.d.s[x.k] || '000'), is = [0, 1, 2].map(function (i) { return was.charAt(i) > '0' ? was.charAt(i) : String(E[x.k].s[i]); }).join('');
+    if (is !== was) { p.d.s[x.k] = is; hit = true; }
+  });
+  var r = passRank_(passCount_(p.d.s), passAt_(plan.length));
+  if (r > (p.d.r || 0)) { p.d.r = r; hit = true; }
+  return hit;
+}
+function passUnseen_(p) { var n = 0; Object.keys(p.d.s).forEach(function (k) { n += String(p.d.s[k]).replace(/[^1]/g, '').length; }); return n + (p.line && !p.d.lr ? 1 : 0); }
+// The number beside the passport on the front page: stamps and a line from the teacher they have not seen.
+function passHome_(s, cm, me) {
+  if (!passFor_(s.cls)) return undefined;
+  try {
+    var p = passGet_(s), plan = passPlan_(s.cls, cm); p = { d: JSON.parse(JSON.stringify(p.d)), line: p.line };
+    passSync_(p, plan, passEarned_(s.cls, plan, cm, me, p.d));
+    return { n: passUnseen_(p), r: p.d.r };
+  } catch (e) { return { n: 0, r: 0 }; }
+}
+
+// The name on the cover: the name they are called by, not the surname.
+var PASS_SUR = ' ang aw boey boon chan chang chay chen cheng cheong chew chia chiam chiang chin ching choo chong choong chow chu chua chuan foo foong gan goh han heng ho hoo hong huang hui kang khoo koh kok kwan kwek kwok lai lam lau law lee leong leow li lian liang liew lim lin ling liu loh loke long loo low lu lum luo mak neo ng ngo ngu oh ong ooi pan pang peh phua poh poon quah quek seah see seet seow sia siew sim sin soh song soon tan tang tay teh teng teo thng tham tiong toh tong wang wee wong woo woon wu xie xu yam yang yap yee yeo yeoh yip yong yu yuen zhang zhao zheng zhou zhu ';
+function passName_(n) {
+  var L = String(n || '').replace(/,.*$/, '').replace(/\(.*?\)/g, ' ').trim().split(/\s+/).map(function (w) { return w === w.toUpperCase() ? w.charAt(0) + w.slice(1).toLowerCase() : w; });
+  if (L.length > 1 && PASS_SUR.indexOf(' ' + L[0].toLowerCase() + ' ') >= 0) return L.slice(1, 3).join(' ');
+  if (L.length > 1 && /^(nur|nurul|siti|muhammad|muhammed|mohammad|mohamed|mohd|muhd|ahmad|abdul|syed|sharifah)$/i.test(L[0])) return L.slice(0, 2).join(' ');
+  return L[0] || 'Student';
+}
+
+/* ---------- the chapter check ---------- */
+// The questions are files on the lesson site (media/pass), so a new chapter needs no new server code.
+function passFile_(name) {
+  var key = 'pasq_' + name, t = getBig_(key), j = null;
+  if (t) { j = parseJson_(t); if (j) return j; }
+  try {
+    var r = UrlFetchApp.fetch(lessonSiteUrl_() + 'media/pass/' + name + '.json', { muteHttpExceptions: true });
+    if (r.getResponseCode() !== 200) return null;
+    t = r.getContentText(); j = parseJson_(t);
+    if (j) putBig_(key, t, 21600);
+  } catch (e) { j = null; }
+  return j;
+}
+function passBank_(k) { var L = passFile_('checks'); return L && L.list ? L.list.filter(function (x) { return x.k.indexOf(k) >= 0; })[0] || null : null; }
+function passQs_(b) { var f = b && passFile_(b.id); if (!f || !f.q) return null; return parseJson_(Utilities.newBlob(Utilities.base64Decode(f.q)).getDataAsString()); }
+function passShuffle_(L) { L = L.slice(); for (var i = L.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = L[i]; L[i] = L[j]; L[j] = t; } return L; }
+// Five questions from different parts of the chapter, and not the last five again while there are others.
+function passPick_(Q, last) {
+  var n = Math.min(PASS.ask, Q.length), old = {}, used = {}, out = [], L = passShuffle_(Q.map(function (q, i) { return i; }));
+  (last || []).forEach(function (i) { old[i] = 1; });
+  var take = function (ok) { L.forEach(function (i) { if (out.length < n && out.indexOf(i) < 0 && ok(i)) { out.push(i); used[Q[i].p || i] = 1; } }); };
+  take(function (i) { return !old[i] && !used[Q[i].p || i]; });
+  take(function (i) { return !old[i]; });
+  take(function () { return true; });
+  return out;
+}
+function passAsk_(s, plan, k, p) {
+  var x = plan.filter(function (y) { return y.k === k; })[0], b = x && x.on ? passBank_(k) : null, Q = b && passQs_(b);
+  if (!Q || !Q.length) throw new Error('This check is not ready yet.');
+  var picks = passPick_(Q, (p.d.q[k] || {}).l).map(function (i) { return { i: i, o: Q[i].x ? Q[i].o.map(function (o, j) { return j; }) : passShuffle_(Q[i].o.map(function (o, j) { return j; })) }; });
+  var id = Utilities.getUuid().slice(0, 13);
+  CacheService.getScriptCache().put('pasc_' + id, JSON.stringify({ w: passKey_(s), k: k, p: picks }), 10800);
+  return { id: id, k: k, need: Math.ceil(picks.length * PASS.need - 1e-9), q: picks.map(function (y) { var q = Q[y.i]; return { c: q.c || '', q: q.q, i: q.i || '', g: q.g || '', o: y.o.map(function (j) { return q.o[j]; }) }; }) };
+}
+function passMark_(s, plan, a) {
+  var m = parseJson_(String(a || '')) || {}, c = CacheService.getScriptCache(), key = 'pasc_' + clean_(m.id, 20), t = parseJson_(c.get(key));
+  if (!t || t.w !== passKey_(s)) throw new Error('This check has timed out. Start it again.');
+  var Q = passQs_(passBank_(t.k)); if (!Q) throw new Error('This check did not load. Try again.');
+  var right = 0, back = t.p.map(function (y, n) {
+    var q = Q[y.i], got = Math.round(Number((m.a || [])[n])), at = y.o.indexOf(q.a), ok = got === at; if (ok) right++;
+    return { ok: ok, at: at, f: String((q.f || [])[ok || !(got >= 0 && got < y.o.length) ? q.a : y.o[got]] || ''), r: ok ? '' : String((q.f || [])[q.a] || '') };
+  });
+  c.remove(key);
+  var share = right / t.p.length, first = false;
+  var p = passPut_(s, function (p) {
+    var q = p.d.q[t.k] = p.d.q[t.k] || { n: 0, b: 0 }; first = !(q.b >= PASS.need);
+    if (first) q.n = (q.n || 0) + 1;
+    q.b = Math.max(q.b || 0, Math.round(share * 100) / 100); q.l = t.p.map(function (y) { return y.i; });
+  });
+  return { p: p, r: { k: t.k, right: right, of: t.p.length, got: share >= PASS.need - 1e-9, back: back } };
+}
+
+/* ---------- the student's calls ---------- */
+function s_pass(st, op, a) {
+  var who = stWho_(st), cls = hubNormClass_(who.cls), s = hubFindStudent_(cls, who.name);
+  if (!s) throw new Error('You are not on the class list yet. Tell your teacher.');
+  if (!passFor_(cls)) throw new Error('Passports are not open for your class yet.');
+  op = String(op || '');
+  var cm = classModel_(cls), me = cm.students[hubNormName_(s.name)], plan = passPlan_(cls, cm), p = passGet_(s), res = null;
+  if (op === 'ask') return { ask: passAsk_(s, plan, String(a || ''), p) };
+  if (op === 'mark') { var m = passMark_(s, plan, a); p = m.p; res = m.r; }
+  else if (op === 'seen') {
+    p = passPut_(s, function (p) { var hit = false; Object.keys(p.d.s).forEach(function (k) { var x = String(p.d.s[k]).replace(/1/g, '2'); if (x !== p.d.s[k]) { p.d.s[k] = x; hit = true; } }); return hit; });
+    return { ok: true };
+  } else if (op === 'read') { passPut_(s, function (p) { if (p.d.lr || !p.line) return false; p.d.lr = 1; }); return { ok: true }; }
+  else if (op === 'own') { var o = Math.round(Number(a)); if (!(o >= 0 && o < PASS.words)) throw new Error('Pick one of the lines.'); passPut_(s, function (p) { if (p.d.o === o) return false; p.d.o = o; }); return { ok: true }; }
+  else if (op) throw new Error('The passport did not understand that.');
+  var E = passEarned_(cls, plan, cm, me, p.d), try_ = { d: JSON.parse(JSON.stringify(p.d)), line: p.line };
+  if (passSync_(try_, plan, E)) p = passPut_(s, function (q) { return passSync_(q, plan, passEarned_(cls, plan, cm, me, q.d)); });
+  var checks = {}, L = passFile_('checks'), o = null;
+  ((L && L.list) || []).forEach(function (b) { b.k.forEach(function (k) { checks[k] = 1; }); });
+  try { var av = arcAvatarRow_(s).mine; o = av && arcOutfit_(av.r); } catch (e) { o = null; }
+  // what they wear in the Arcade was checked when they put it on
+  var out = { first: passName_(s.name), cls: cls, o: o || ARC_FREE, r: p.d.r || 0, n: passCount_(p.d.s), at: passAt_(plan.length), all: Math.max(PASS.per, plan.length * 3), own: p.d.o || 0, line: p.line, read: p.d.lr ? 1 : 0,
+    ch: plan.map(function (x) { var q = p.d.q[x.k] || {}; return { k: x.k, num: x.num, n: x.n, s: String(p.d.s[x.k] || '000'), has: E[x.k].has, q: x.on && checks[x.k] ? 1 : 0, t: q.n || 0, b: q.b || 0 }; }) };
+  if (res) out.mark = res;
+  return out;
+}
+
+/* ---------- the teacher's calls ---------- */
+function t_pass(token, cls) {
+  teacher_(token);
+  var c = hubNormClass_(cls), S = getStudents_().filter(function (s) { return s.cls === c; });
+  if (!passFor_(c)) return { cls: c, on: false, flag: passFlag_(), list: [] };
+  var cm = classModel_(c), plan = passPlan_(c, cm), rows = {};
+  rwRows_('passport').forEach(function (r) { rows[hubNormClass_(r[0]) + '|' + String(r[1]).trim()] = r; });
+  return { cls: c, on: true, flag: passFlag_(), all: Math.max(PASS.per, plan.length * 3), list: S.map(function (s) {
+    var p = passRead_(rows[passKey_(s)]); passSync_(p, plan, passEarned_(c, plan, cm, cm.students[hubNormName_(s.name)], p.d));
+    return { c: studentCode_(s), reg: s.reg || '', name: s.name, r: p.d.r || 0, n: passCount_(p.d.s), line: p.line, read: p.d.lr ? 1 : 0 };
+  }) };
+}
+function t_passLine(token, cls, code, text) {
+  teacher_(token);
+  var c = hubNormClass_(cls), s = getStudents_().filter(function (x) { return x.cls === c && studentCode_(x) === String(code); })[0];
+  if (!s) throw new Error('That student is not in the class any more.');
+  if (!passFor_(c)) throw new Error('Passports are not open for this class.');
+  var v = String(text == null ? '' : text).replace(/[\u0000-\u001f]+/g, ' ').replace(/\s+/g, ' ').trim().replace(/^[=+@-]+\s*/, '').slice(0, PASS.line);
+  var p = passPut_(s, function (p) { if (p.line === v) return false; p.line = v; p.d.lr = 0; });
+  try { verBump_('cls_' + c); } catch (e) { /* the front page shows it a minute later */ }
+  return { ok: true, line: p.line, read: p.d.lr ? 1 : 0 };
 }

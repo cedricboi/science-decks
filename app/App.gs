@@ -17,7 +17,7 @@
 //   /exec?phone           the teacher's phone during a lesson (release 34; paired with a code from the Hub)
 //   ?classic              any page as it was in release 33 (the fallback while the new pages settle in)
 
-var APP_BUILD = '2026-12-30-student-link';
+var APP_BUILD = '2027-01-01-passport';
 
 function doGet(e) {
   var p = (e && e.parameter) || {};
@@ -1102,7 +1102,7 @@ function showLinks() {
 // that changed server code, which of Code.gs, Hub.gs, App.gs and appsscript.json changed. Those are the only files
 // ever pasted by hand (Google lets a script change its own code only through a Cloud project). Setup check and the
 // Home card say which files to paste, with the code page's link; nothing else is ever pasted.
-var APP_SEQ = 58;   // the release number of this server code (newer releases have bigger numbers)
+var APP_SEQ = 63;   // the release number of this server code (newer releases have bigger numbers)
 /* The server files changed by releases newer than this one, and what those releases bring. */
 function updServerNeeded_(rel) {
   var files = {}, notes = [], latest = 0;
@@ -2234,7 +2234,7 @@ function nextFlag_() {
   }
   return /^(off|test|on)$/.test(v) ? v : 'test';
 }
-function t_flags(token) { teacher_(token); return { NEXT: nextFlag_(), BAY: bayFlag_() }; }
+function t_flags(token) { teacher_(token); return { NEXT: nextFlag_(), BAY: bayFlag_(), PASS: passFlag_() }; }
 /* Release 52: the seaplane bay, the Student Hub's new home. off, test (the TEST class only) or on (every class). */
 function bayFlag_() {
   var v = '';
@@ -2257,6 +2257,11 @@ function t_flag(token, name, value) {
     pr.setProperty('BAY', String(value));
     CacheService.getScriptCache().put('flag_bay', String(value), 600);
     return { NEXT: nextFlag_(), BAY: String(value) };
+  }
+  if (name === 'PASS' && /^(off|test|on)$/.test(String(value))) {
+    PropertiesService.getScriptProperties().setProperty('PASS', String(value));
+    CacheService.getScriptCache().put('flag_pass', String(value), 600);
+    return { PASS: String(value) };
   }
   if (name !== 'NEXT' || !/^(off|test|on)$/.test(String(value))) throw new Error('Unknown setting.');
   PropertiesService.getScriptProperties().setProperty('NEXT', String(value));
